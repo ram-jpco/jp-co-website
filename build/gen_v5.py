@@ -662,9 +662,7 @@ def home():
           <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation,</span> <span>product design and</span> <span>software studio</span></h1>
           <p class="hero-lead enter enter-3">{inline(p["lead"][0])}</p>
-          <p class="hero-clients enter enter-3">Built for MeeBuddy, LiveBreak, CareerCova and five more client apps.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "/contact/")}{btn("See our packages", "/packages/", "secondary", False)}</div>
-          <ul class="hero-facts enter enter-4" role="list"><li>Founder-led</li><li>Hyderabad, India</li><li>Fixed scope, fixed price</li><li>Your code, your accounts</li></ul>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""

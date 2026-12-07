@@ -10,11 +10,10 @@ Content updated: 2026-12-08
 
 Source revision: 7f10f5d+local
 
-JP & Co. Technologies is a technology company in Hyderabad, India. We automate repetitive business work with AI, design product interfaces, and build web apps and SaaS for teams in India, the US, the UK, Europe and the Middle East.
+We help founders and growing teams automate repetitive work, design clearer products and build software that lasts.
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
-Built for MeeBuddy, LiveBreak, CareerCova and five more client apps.
 
 ## What does JP & Co. do?
 

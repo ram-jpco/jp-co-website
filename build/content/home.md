@@ -2,7 +2,7 @@ Built on vision. Driven by innovation.
 
 # AI automation, product design and software studio
 
-JP & Co. Technologies is a technology company in Hyderabad, India. We automate repetitive business work with AI, design product interfaces, and build web apps and SaaS for teams in India, the US, the UK, Europe and the Middle East.
+We help founders and growing teams automate repetitive work, design clearer products and build software that lasts.
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
