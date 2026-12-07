@@ -453,9 +453,14 @@ def partner_section():
 
 
 APP_ICONS = {"mee24news": "/assets/clients/mee24news-icon"}
+APP_LOGOS = {"careercova": 142, "meebuddy": 187, "livebreak": 154}  # height at 560 px wide
 
 
 def app_media(slug_, name):
+    if slug_ in APP_LOGOS:
+        b = f"/assets/clients/{slug_}-logo"
+        return (f'<div class="product-icon-media"><div class="logo-plate"><picture><source srcset="{b}.webp" type="image/webp" />'
+                f'<img src="{b}.png" width="560" height="{APP_LOGOS[slug_]}" alt="{html.escape(name)} logo" loading="lazy" decoding="async" /></picture></div></div>')
     if slug_ in APP_ICONS:
         b = APP_ICONS[slug_]
         return (f'<div class="product-icon-media"><picture><source srcset="{b}.webp" type="image/webp" />'
