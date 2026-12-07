@@ -850,7 +850,9 @@ def packages_page():
     cards = []
     for n, k in enumerate(PACKAGES, 1):
         _, body, link = pkg_card(k)
-        cards.append(f'<li id="{k["slug"]}"><article class="card"><p class="card-num">{n:02d}</p><h2 class="h3-like">{html.escape(k["name"])}</h2>{body}'
+        meta = f'<p class="pkg-meta"><span>{html.escape(k["time"])}</span></p>'
+        body = body.replace(meta, "", 1)
+        cards.append(f'<li id="{k["slug"]}"><article class="card"><p class="card-num">{n:02d}</p><div class="pkg-head"><h2 class="h3-like">{html.escape(k["name"])}</h2>{meta}</div>{body}'
                      f'<div style="margin-top:auto;padding-top:24px">{btn(link[0], link[1])}</div></article></li>')
     grid = f'<section class="section" aria-label="Packages"><div class="container"><ul class="grid grid-2 pkg-grid" role="list">{"".join(cards)}</ul></div></section>'
     how = [("Scoping call", "<p>Thirty minutes to understand the problem, your tools and your data. If a package fits, we say which one.</p>", None),
