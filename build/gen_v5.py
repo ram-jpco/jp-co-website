@@ -17,7 +17,7 @@ SERVICES = [
     ("saas-software-engineering", "SaaS & Software Engineering"),
     ("product-strategy", "Product Strategy"),
 ]
-NAV = [("/", "Home"), ("/services/", "Services"), ("/packages/", "Packages"), ("/approach/", "Approach"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/", "Home"), ("/services/", "Services"), ("/packages/", "Packages"), ("/approach/", "Approach"), ("/guides/", "Guides"), ("/about/", "About"), ("/contact/", "Contact")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 ICON = {
@@ -480,6 +480,21 @@ LOOP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.4 7.5 9.5 4.3-1.1 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg>'
 
 
+def process_compact(process):
+    lk = first(process["blocks"], "links")[0]
+    steps = [(h, b) for h, b in groups(process["blocks"]) if h]
+    lis = []
+    for n, (h, b) in enumerate(steps, 1):
+        ps = [x[1] for x in b if x[0] == "p"]
+        lis.append(f'<li class="step-item"><p class="tl-meta"><span>Step {n:02d}</span><span class="tl-time">{html.escape(ps[0])}</span></p>'
+                   f'<h3>{html.escape(h)}</h3><p>{inline(ps[1])}</p></li>')
+    promises = "".join(f'<li><span class="tl-p-icon">{CHECK_ICON}</span><div><strong>{html.escape(t)}</strong><p>{html.escape(d)}</p></div></li>' for t, d in PROMISES)
+    return (f'<section class="section section-alt" id="process" aria-labelledby="process-title"><div class="container">'
+            f'{section_head(process["h2"], "The JP & Co.", paras(process["blocks"])[0], (lk[0], lk[1]), "process-title")}'
+            f'<ol class="step-strip" role="list">{"".join(lis)}</ol>'
+            f'<ul class="tl-promises" role="list">{promises}</ul></div></section>')
+
+
 def process_timeline(process):
     lk = first(process["blocks"], "links")[0]
     lis = []
@@ -513,7 +528,6 @@ def home():
     S = {x["h2"]: x for x in p["sections"]}
     glance = S["JP & Co. at a glance"]
     services = S["What does JP & Co. do?"]
-    industries = S["Which industries has JP & Co. built for?"]
     process = S["How does a project with JP & Co. work?"]
     why = S["Why do teams choose JP & Co.?"]
     questions = S["Questions about JP & Co."]
@@ -552,32 +566,12 @@ def home():
     svc_html = (f'<section class="section" id="services" aria-labelledby="services-title"><div class="container">'
                 f'{section_head(services["h2"], "Services", paras(services["blocks"])[0], ("See our services", "/services/"), "services-title")}'
                 f'{card_grid(items, 4, numbered=True)}</div></section>')
-    ind = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(industries["blocks"]) if h]
-    ind_html = (f'<section class="section" id="industries" aria-labelledby="industries-title"><div class="container">'
-                f'{section_head(industries["h2"], "Industries", paras(industries["blocks"])[0], hid="industries-title")}'
-                f'{card_grid(ind, 3, cls="card-rule")}</div></section>')
-    proc_html = process_timeline(process)
+    proc_html = process_compact(process)
     wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
-    cmp_rows = [
-        ("Who leads the work", "The founder, a product designer", "One person, usually design or code", "Account managers and rotating teams"),
-        ("Pricing", "Fixed price per package, in writing", "Often hourly", "Retainers or large fixed bids"),
-        ("Design and build", "Same team, start to finish", "Often split between people", "Separate departments"),
-        ("Ownership", "Your repository and accounts from day one", "Varies", "Varies, sometimes at handover"),
-        ("Time zones", "India, with calls in your business hours", "Varies", "Varies"),
-    ]
-    table = ('<div class="compare-wrap"><table class="compare"><caption>How JP &amp; Co. compares with typical alternatives</caption>'
-             '<thead><tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col" class="is-us">JP &amp; Co.</th>'
-             '<th scope="col">Typical freelancer</th><th scope="col">Typical large agency</th></tr></thead><tbody>'
-             + "".join(f'<tr><th scope="row">{html.escape(a)}</th><td class="is-us">{html.escape(b)}</td><td>{html.escape(c_)}</td><td>{html.escape(d)}</td></tr>' for a, b, c_, d in cmp_rows)
-             + '</tbody></table></div>')
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
-                f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}{table}</div></section>')
-    gitems = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
-    guides_html = (f'<section class="section" id="guides" aria-labelledby="guides-title"><div class="container">'
-                   f'{section_head("Guides for buyers", "Guides", "Plain answers to the questions businesses ask before hiring.", ("See all guides", "/guides/"), "guides-title")}'
-                   f'{card_grid(gitems, 2)}</div></section>')
-    return doc("index.html", "/", hero + glance_html + personas() + svc_html + products_section() + ind_html + proc_html + why_html
-               + checklist_teaser() + guides_html + faq(questions, alt=True) + partner_section() + cta_section(close))
+                f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
+    return doc("index.html", "/", hero + glance_html + svc_html + products_section() + partner_section() + proc_html + why_html
+               + checklist_teaser() + faq(questions) + cta_section(close))
 
 
 def services_hub():

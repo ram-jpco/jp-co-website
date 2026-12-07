@@ -220,11 +220,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mobile-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
 
 @media (min-width: 1024px) {
-  .header-cta { display: inline-flex; }
+  .header-cta { display: inline-flex; white-space: nowrap; }
   .menu-toggle, .mobile-nav { display: none !important; }
 }
 @media (max-width: 1023.98px) {
   .primary-nav { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .primary-nav ul { gap: 0; }
+  .primary-nav a { padding: 0 10px; }
+  .primary-nav a::after { left: 10px; right: 10px; }
 }
 
 /* ---------- 6. Hero (home) and page heroes ---------- */
@@ -646,3 +651,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tl-promises strong { display: block; font-weight: 600; color: var(--text); }
 .tl-promises p { margin-top: 4px; color: var(--muted); font-size: .9375rem; }
 .tl-cta { margin-top: 36px; }
+
+/* Compact four-step process strip (homepage) */
+.step-strip { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; counter-reset: none; }
+.step-item { background: var(--raised); border: 1px solid var(--border); border-top: 2px solid var(--gold); border-radius: 12px; padding: 24px; }
+.step-item h3 { margin-top: 12px; font-size: 1.375rem; }
+.step-item p:last-child { margin-top: 8px; color: var(--muted); }
+@media (min-width: 720px) { .step-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .step-strip { grid-template-columns: repeat(4, 1fr); } }

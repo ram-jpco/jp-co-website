@@ -94,34 +94,6 @@ Products JP & Co. designed and built for clients. All are live and in use. They 
 
 AZLogic Solutions (https://azlogicsolutions.com/), based in Mesa, Arizona, is JP & Co.'s core technology partner. It builds custom web and mobile software, AI agents, cloud and cybersecurity. The two companies work together on client projects.
 
-## Which industries has JP & Co. built for?
-
-Our client apps cover five industries. The patterns carry over: content feeds, catalogues, bookings, records and dashboards.
-
-### News and media
-
-Regional and personalised news apps with local feeds, video clips and reader-submitted stories. Andhrapatham, AP Dandora and LiveBreak.
-
-### Local commerce
-
-Shopping, daily needs, services and a farm market for towns and villages. MeeBuddy.
-
-### Healthcare
-
-Tools that streamline hospital and healthcare operations. Hospital Hub.
-
-### Inventory and operations
-
-Stock, orders, billing and daily operations for businesses that run a warehouse. GodownWala.
-
-### Careers and education
-
-Job listings, career guidance, resume tools and study-abroad support. CareerCova.
-
-### SaaS and B2B products
-
-Dashboards, admin tools and AI features for software companies, through our product design and engineering services.
-
 ## How does a project with JP & Co. work?
 
 Four steps. Each one ends with something you can see, test and approve before the next one starts, so you always know what happens next, what you will receive and what we need from you.
@@ -216,21 +188,7 @@ The same team designs the flows and builds them, so less gets lost between the m
 
 Code sits in your repository and tools run on accounts in your name from day one. You get documentation at handover.
 
-### How JP & Co. compares with typical alternatives
-
-| | JP & Co. | Typical freelancer | Typical large agency |
-|---|---|---|---|
-| Who leads the work | The founder, a product designer | One person, usually design or code | Account managers and rotating teams |
-| Pricing | Fixed price per package, in writing | Often hourly | Retainers or large fixed bids |
-| Design and build | Same team, start to finish | Often split between people | Separate departments |
-| Ownership | Your repository and accounts from day one | Varies | Varies, sometimes at handover |
-| Time zones | India, with calls in your business hours | Varies | Varies |
-
 ## Questions about JP & Co.
-
-### What services does JP & Co. offer?
-
-JP & Co. offers four services: AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. They are also sold as six fixed-scope packages, from a two-week UX audit to an eight-to-twelve-week MVP build.
 
 ### How much does a project cost?
 
@@ -248,29 +206,13 @@ Yes. Projects run remotely, in English, with weekly written updates. We share mo
 
 Yes. Code goes into your repository, automations run on accounts in your name, and all designs and documentation are yours.
 
-### Who founded JP & Co.?
-
-JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), who leads the company as CEO & Founder. He is a product designer who works on B2B, SaaS and AI products.
-
-### Where is JP & Co. based?
-
-JP & Co. is based in Hyderabad, Telangana, India.
-
 ### Who actually does the work?
 
 Ram leads every project and is your point of contact from the scoping call to handover. If a project needs a specialist, such as an extra developer, we name them and their role in the written outline before work starts.
 
-### Will you replace my team?
-
-No. We work alongside the people who already run the process or the product. They know the edge cases, and they will own the result after handover.
-
 ### What if it doesn't work?
 
 Every step ends with something you can review, so problems show up early, while they are still small and quick to fix. If the scoping call shows we are not the right fit, we say so.
-
-### How do I start a project with JP & Co.?
-
-Every project starts with a scoping call. Email info@jpandcotech.com or use the enquiry form on the Contact page. If the project is a good fit, JP & Co. follows up with a written outline of scope and next steps.
 
 ## Start a project with a scoping call. Tell us what you need and we will reply.
 
