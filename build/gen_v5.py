@@ -514,7 +514,8 @@ def proof_strip():
     ordered = [p for p in PRODUCTS if p[0] in APP_LOGOS or p[0] in APP_ICONS] + [p for p in PRODUCTS if p[0] not in APP_LOGOS and p[0] not in APP_ICONS]
     names = "".join(item(p) for p in ordered)
     return (f'<section class="proof-strip" aria-label="Clients and partner"><div class="container proof-inner">'
-            f'<div class="proof-clients"><p class="proof-label">Client apps we’ve built</p><ul class="proof-names" role="list">{names}</ul></div>'
+            f'<div class="proof-clients"><p class="proof-label">Client apps we’ve built</p><div class="proof-viewport"><div class="proof-track"><ul class="proof-names" role="list">{names}</ul>'
+            f'<ul class="proof-names proof-dup" role="list" aria-hidden="true">{re.sub(r' alt="[^"]*"', ' alt=""', names)}</ul></div></div></div>'
             f'<div class="proof-partner"><p class="proof-label">Core partner</p><a href="https://azlogicsolutions.com/" target="_blank" rel="noopener noreferrer">'
             f'<picture><source srcset="/assets/partners/azlogic-solutions-logo.webp" type="image/webp" /><img src="/assets/partners/azlogic-solutions-logo.png" width="168" height="37" alt="AZLogic Solutions (opens in a new tab)" loading="lazy" decoding="async" /></picture></a></div>'
             f'</div></section>')

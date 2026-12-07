@@ -677,7 +677,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .proof-logo img { transition: none; } }
 .proof-partner img { display: block; width: 168px; height: auto; }
 @media (min-width: 900px) {
-  .proof-inner { grid-template-columns: 1fr auto; gap: 48px; }
+  .proof-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
   .proof-partner { padding-left: 48px; border-left: 1px solid var(--border); }
 }
 .tag-list { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; gap: 6px; }
@@ -692,3 +692,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .product-icon-media img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
 .logo-plate { background: #FFFFFF; border-radius: 16px; padding: 22px 26px; width: min(72%, 260px); display: grid; place-items: center; box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
 .product-icon-media .logo-plate img { display: block; width: 100%; height: auto; max-height: 64px; object-fit: contain; border-radius: 0; box-shadow: none; }
+
+/* Client strip: auto-scrolling carousel on small screens */
+@media (max-width: 899.98px) { .proof-inner { grid-template-columns: minmax(0, 1fr); } }
+.proof-clients, .proof-viewport { min-width: 0; }
+.proof-dup { display: none; }
+@media (max-width: 899.98px) {
+  .proof-viewport { overflow: hidden; margin-inline: calc(var(--gutter, 20px) * -1); padding-inline: var(--gutter, 20px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .proof-track { display: flex; width: max-content; animation: proof-scroll 28s linear infinite; }
+  .proof-track .proof-names { flex-wrap: nowrap; gap: 0 28px; padding-right: 28px; }
+  .proof-track .proof-names li { white-space: nowrap; }
+  .proof-dup { display: flex; }
+  .proof-viewport:hover .proof-track, .proof-viewport:focus-within .proof-track { animation-play-state: paused; }
+}
+@keyframes proof-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 899.98px) and (prefers-reduced-motion: reduce) {
+  .proof-viewport { overflow-x: auto; scroll-snap-type: x proximity; -webkit-mask-image: none; mask-image: none; }
+  .proof-track { animation: none; }
+  .proof-dup { display: none; }
+  .proof-track .proof-names li { scroll-snap-align: start; }
+}
