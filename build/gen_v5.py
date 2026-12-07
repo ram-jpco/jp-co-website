@@ -677,7 +677,7 @@ def approach():
 
 def about():
     p = parse("about")
-    mission, founder, principles, direction, facts, close = p["sections"]
+    mission, founder, principles, facts, close = p["sections"]
     mp = paras(mission["blocks"])[0]
     card = ('<aside class="person-card on-dark" aria-label="Leadership">'
             '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
@@ -711,9 +711,6 @@ def about():
     principles_html = (f'<section class="section band-dark on-dark" aria-labelledby="principles-title"><div class="container">'
                        f'{section_head(principles["h2"], "How we design", paras(principles["blocks"])[0], hid="principles-title")}'
                        f'{card_grid(pitems, 3, cls="card-rule")}</div></section>')
-    direction_html = (f'<section class="section" aria-labelledby="direction-title"><div class="container split">'
-                      f'<div>{eyebrow("Direction")}<h2 id="direction-title">{inline(direction["h2"])}</h2></div>'
-                      f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in paras(direction["blocks"]))}</div></div></section>')
     fbk, rows, i = facts["blocks"], [], 0
     while i < len(fbk):
         if fbk[i][0] == "dt":
@@ -728,7 +725,7 @@ def about():
         i += 1
     facts_html = (f'<section class="section section-alt" aria-labelledby="facts-title"><div class="container split">'
                   f'<div>{eyebrow("At a glance")}<h2 id="facts-title">{inline(facts["h2"])}</h2></div><dl class="facts">{"".join(rows)}</dl></div></section>')
-    main = (page_hero("About", p["h1"], p["lead"]) + mission_html + founder_html + principles_html + direction_html
+    main = (page_hero("About", p["h1"], p["lead"]) + mission_html + founder_html + principles_html
             + facts_html + cta_section(close))
     return doc("about/index.html", "/about/", main)
 

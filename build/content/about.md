@@ -52,12 +52,6 @@ Show what the AI is doing, keep people in control and make its outputs traceable
 
 Plan for the moments when AI or software gets it wrong, so people can notice and recover.
 
-## From client work to our own products.
-
-Today, JP & Co. works with businesses on AI and workflow automation, product design, software engineering and product strategy.
-
-Client apps we have built, including Andhrapatham, AP Dandora, GodownWala, Hospital Hub, MeeBuddy, LiveBreak and CareerCova, are live and in use. Over time, we plan to develop our own B2B SaaS products, informed by the problems we see in that work.
-
 ## Company facts
 
 **Company**

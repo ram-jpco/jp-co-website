@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: What the company does, its four services, how projects run and answers to common questions
 
-Content updated: 2026-12-07
+Content updated: 2026-12-08
 
 Source revision: 7f10f5d+local
 
@@ -16,7 +16,7 @@ JP & Co. Technologies is a technology company in Hyderabad, India. We automate r
 
 ## JP & Co. at a glance
 
-JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer with three years of experience designing B2C, B2B and SaaS products, most recently AI software. Every project is led by him, from the first call to handover.
+JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer who works on B2B, SaaS and AI products. Every project is led by him, from the first call to handover.
 
 [Read about the founder](https://www.jpandcotech.com/about/)
 
@@ -228,14 +228,6 @@ Code sits in your repository and tools run on accounts in your name from day one
 
 ## Questions about JP & Co.
 
-### What is JP & Co. Technologies?
-
-JP & Co. Technologies, also written JP & Co. or JP&Co Tech, is a founder-led technology company based in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy.
-
-### Is jpandcotech the same as JP & Co. Technologies?
-
-Yes. jpandcotech is short for JP & Co. Technologies, and jpandcotech.com is the company's official website. Its LinkedIn page is JP & Co. Technologies. It is not connected to other businesses with similar names, such as JP Technologies or other firms called JP & Co.
-
 ### What services does JP & Co. offer?
 
 JP & Co. offers four services: AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. They are also sold as six fixed-scope packages, from a two-week UX audit to an eight-to-twelve-week MVP build.
@@ -258,15 +250,11 @@ Yes. Code goes into your repository, automations run on accounts in your name, a
 
 ### Who founded JP & Co.?
 
-JP & Co. was founded by Lakshmi Narayana (Ram), who leads the company as CEO & Founder. Ram is a product designer with three years of experience designing B2C, B2B and SaaS products, including generative and agentic AI.
+JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), who leads the company as CEO & Founder. He is a product designer who works on B2B, SaaS and AI products.
 
 ### Where is JP & Co. based?
 
 JP & Co. is based in Hyderabad, Telangana, India.
-
-### Does JP & Co. build its own products?
-
-Not yet. Today JP & Co. works on client projects, including live apps such as Andhrapatham, LiveBreak, MeeBuddy, CareerCova, GodownWala and Hospital Hub. Over time it plans to build its own B2B SaaS products, shaped by the problems it sees in that work.
 
 ### Who actually does the work?
 
