@@ -584,25 +584,16 @@ def services_hub():
     p = parse("services")
     blocks = p["sections"][:4]
     start, questions, close = p["sections"][4:]
-    index = "".join(f'<li><a href="#{s}"><span>{n:02d}</span>{html.escape(name)}</a></li>' for n, (s, name) in enumerate(SERVICES, 1))
-    out = []
-    for n, ((s, name), sec) in enumerate(zip(SERVICES, blocks), 1):
-        intro = paras([b for b in sec["blocks"] if True])[0]
-        acts = (arrow_link("Ask about this service", f"/contact/?service={s}", f": {name}")
-                + arrow_link("See what’s included", f"/services/{s}/", f"about {name}"))
-        lists = [b for b in sec["blocks"]]
-        # drop the intro paragraph and links; keep lists and note
-        rest = lists[2:] if lists and lists[0][0] == "p" else lists
-        out.append(f'<article class="service-block" id="{s}" aria-labelledby="{s}-title"><div>'
-                   f'<p class="card-num">{n:02d}</p><h2 id="{s}-title">{inline(sec["h2"])}</h2>'
-                   f'<p class="intro">{inline(intro)}</p><div class="actions">{acts}</div></div>{lists_block(rest)}</article>')
+    items = []
+    for (s, name), sec in zip(SERVICES, blocks):
+        intro = paras(sec["blocks"])[0]
+        items.append((sec["h2"], f"<p>{inline(intro)}</p>", ("See what’s included", f"/services/{s}/", f"about {name}")))
     sp = paras(start["blocks"])
     start_html = (f'<section class="section section-alt" aria-labelledby="start-title"><div class="container split">'
                   f'<div>{eyebrow("How engagements start")}<h2 id="start-title">{inline(start["h2"])}</h2></div>'
                   f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in sp)}</div></div></section>')
     main = (page_hero("Services", p["h1"], p["lead"])
-            + f'<nav class="service-index" aria-label="Services on this page"><div class="container"><ul>{index}</ul></div></nav>'
-            + f'<section class="section" aria-label="Services"><div class="container">{"".join(out)}</div></section>'
+            + f'<section class="section" aria-label="Services"><div class="container">{card_grid(items, 2, numbered=True)}</div></section>'
             + start_html + faq(questions) + cta_section(close))
     return doc("services/index.html", "/services/", main)
 

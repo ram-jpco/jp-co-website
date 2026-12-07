@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: Six fixed-scope packages with timelines and deliverables; prices are confirmed after a scoping call
 
-Content updated: 2026-12-03
+Content updated: 2026-12-08
 
 Source revision: growth-2026-12-03
 
@@ -159,10 +159,6 @@ Yes. If the work needs more than the package includes, we say so before starting
 ### Who owns the work?
 
 You do. Code goes into your repository, automations run on accounts in your name, and the documentation is yours.
-
-### Do you work with clients outside India?
-
-Yes. Packages are built to run remotely, in English, with weekly written updates and calls in your business hours.
 
 ### What happens after a package?
 

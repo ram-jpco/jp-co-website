@@ -118,8 +118,6 @@ PKG_FAQ = [
      "Yes. If the work needs more than the package includes, we say so before starting and either adjust the scope or plan a second package."),
     ("Who owns the work?",
      "You do. Code goes into your repository, automations run on accounts in your name, and the documentation is yours."),
-    ("Do you work with clients outside India?",
-     "Yes. Packages are built to run remotely, in English, with weekly written updates and calls in your business hours."),
     ("What happens after a package?",
      "Most packages end with a handover and a short period of fixes. If you want ongoing help, we agree it separately."),
 ]

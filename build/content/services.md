@@ -11,99 +11,29 @@ Four services you can use on their own or together. Each project starts with a s
 
 Most operational friction lives in hand-offs, copy-and-paste and manual checks. We start by mapping the current process with the people who run it, then design automations that fit your existing tools rather than replacing them by default.
 
-[Ask about this service](https://www.jpandcotech.com/contact/) · [See what’s included](https://www.jpandcotech.com/services/ai-workflow-automation/)
-
-### What it can include
-
-- Business process mapping of current and proposed workflows
-- Identifying steps suited to rules-based automation, AI assistance, or neither
-- AI-assisted workflows such as document handling, triage, summarisation and data extraction, with human review where needed
-- Integrations between the tools your team already uses
-- AI agents and assistants for defined tasks, with clear controls and a person in the loop
-
-### What you receive
-
-- A clear process map with agreed automation opportunities
-- A working automation or prototype for the selected workflow
-- Documentation and hand-over notes for your team
-
-Not every process benefits from AI. Part of the work is identifying where a simple rule, an integration, or no change at all is the better answer.
-
 ## Product Design & UX
 
 Good design makes a product easier to use and easier to keep building. We work from evidence where it exists, are explicit about assumptions where it does not, and design with engineering constraints in view.
-
-[Ask about this service](https://www.jpandcotech.com/contact/) · [See what’s included](https://www.jpandcotech.com/services/product-design-ux/)
-
-### What it can include
-
-- UX audits of existing products and journeys
-- User flows, information architecture and wireframes
-- Interactive prototypes for testing ideas before they are built
-- Design systems: components, tokens and usage guidance
-- Design for AI products: agent workflows, transparency, human control and failure states
-
-### What you receive
-
-- Audit findings, prioritised by impact and effort
-- Clickable prototypes for key journeys
-- A documented component library ready for development
-
-A prototype is a way to learn quickly. We will be clear about which decisions have been tested with users and which are still assumptions.
 
 ## SaaS & Software Engineering
 
 We build focused software with a clear scope, readable code and sensible infrastructure. For new products, that usually means an intentionally narrow MVP that tests the core idea before more is invested.
 
-[Ask about this service](https://www.jpandcotech.com/contact/) · [See what’s included](https://www.jpandcotech.com/services/saas-software-engineering/)
-
-### What it can include
-
-- MVP scoping and build for new products
-- Web applications and internal tools
-- SaaS foundations such as authentication, roles, admin and billing integration
-- APIs and integrations with third-party services
-
-### What you receive
-
-- Working software, deployed to an agreed environment
-- Source code and technical documentation, handed over as agreed
-- A short list of known limitations and recommended next steps
-
-An MVP is narrow by design. We agree what is in and out of scope before building, and flag trade-offs as they come up.
-
 ## Product Strategy
 
 Strategy work connects business goals to concrete product decisions. We help clarify the problem, weigh the options (build, buy or wait) and turn the result into a roadmap your team can act on.
-
-[Ask about this service](https://www.jpandcotech.com/contact/) · [See what’s included](https://www.jpandcotech.com/services/product-strategy/)
-
-### What it can include
-
-- Product discovery and problem definition
-- Product roadmapping and prioritisation
-- Requirement definition for upcoming work
-- Build-versus-buy and technical feasibility assessments
-
-### What you receive
-
-- A prioritised roadmap with clear rationale
-- A defined backlog for the next phase of work
-- Decision notes that record why choices were made
-
-A roadmap changes as you learn from users and the market, so we plan to revisit it.
 
 ## Every project begins with a scoping call.
 
 We use the first conversation to understand what you are trying to achieve, what already exists, and which constraints matter: budget, timing, systems and people.
 
-If the project suits us, we follow up with a written outline of scope and next steps. If it does not, we say so. Estimates are shared after discovery, once the problem is properly understood.
+If the project suits us, we follow up with a written outline of scope and next steps. If it does not, we say so. Packages are priced after the scoping call, and larger custom projects after discovery.
 
 ## Questions about cost, scope and handover
 
 ### How much does a project cost, and how long does it take?
 
-It depends on scope and complexity, so JP & Co. gives estimates after a discovery step, once the problem is properly understood, rather than before it. If scope changes during a project, you are told early and the adjustment to scope, time or budget is agreed together.
+Packages get a fixed price after a short scoping call and take two to twelve weeks; the [packages page](https://www.jpandcotech.com/packages/) lists each timeline. Larger custom projects get their price and timeline after discovery, once the problem is properly understood. If scope changes during a project, you hear about it early and we agree the change in writing first.
 
 ### Should every business process use AI?
 
