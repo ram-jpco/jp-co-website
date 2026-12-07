@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: What personal data is collected, how it is used and shared, and your rights (effective 30 November 2026)
 
-Content updated: 2026-11-30
+Content updated: 2026-12-08
 
 Source revision: 7f10f5d+local
 
@@ -16,7 +16,7 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 # Privacy Policy
 
-How JP & Co. handles the personal information you share with us through this website, by email or by phone. Effective from 30 November 2026.
+How JP & Co. handles the personal information you share with us through this website, by email or by phone. Effective from 8 December 2026.
 
 ## Who we are
 
@@ -32,7 +32,9 @@ We collect only what you choose to send us:
 - By email or phone: your email address or phone number, and whatever you include in your message or tell us on a call.
 - If we work together: the contact and business details needed to agree, deliver and invoice the work.
 
-This website does not use cookies, analytics, advertising or tracking tools, and it has no user accounts. Its fonts and images are served from our own site, so visiting a page does not send your information to other companies.
+This website does not use cookies, advertising or tracking tools, and it has no user accounts. Its fonts and images are served from our own site.
+
+We use Cloudflare Web Analytics to count visits and see which pages are read. It sets no cookies and does not identify you or follow you across other websites. Cloudflare receives basic technical details of each visit, such as the page address, your browser type and your approximate country, and gives us only totals. Cloudflare explains this in its [Web Analytics privacy notice](https://www.cloudflare.com/web-analytics/).
 
 Our website host, GitHub, may keep standard server logs, including visitors’ IP addresses, to run and secure its service. We do not receive these logs or use them to identify or track visitors.
 

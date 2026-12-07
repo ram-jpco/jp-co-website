@@ -323,6 +323,7 @@ def doc(path, active, main, extra_head=None):
     </main>
     {footer()}
     <script src="/js/main.js" defer></script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "f53c7a9c3ee34856ae9c9b719f8c4a26"}}'></script>
   </body>
 </html>
 """
