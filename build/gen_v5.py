@@ -499,7 +499,20 @@ def featured_work():
 
 
 def proof_strip():
-    names = "".join(f'<li>{html.escape(p[1])}</li>' for p in PRODUCTS)
+    def item(p):
+        s, n = p[0], p[1]
+        if s in APP_LOGOS:
+            b = f"/assets/clients/{s}-logo"
+            w = round(560 * 30 / APP_LOGOS[s])
+            return (f'<li class="proof-logo"><picture><source srcset="{b}.webp" type="image/webp" />'
+                    f'<img src="{b}.png" width="{w}" height="30" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>')
+        if s in APP_ICONS:
+            b = APP_ICONS[s]
+            return (f'<li class="proof-logo proof-icon"><picture><source srcset="{b}.webp" type="image/webp" />'
+                    f'<img src="{b}.png" width="36" height="36" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>')
+        return f'<li>{html.escape(n)}</li>'
+    ordered = [p for p in PRODUCTS if p[0] in APP_LOGOS or p[0] in APP_ICONS] + [p for p in PRODUCTS if p[0] not in APP_LOGOS and p[0] not in APP_ICONS]
+    names = "".join(item(p) for p in ordered)
     return (f'<section class="proof-strip" aria-label="Clients and partner"><div class="container proof-inner">'
             f'<div class="proof-clients"><p class="proof-label">Client apps we’ve built</p><ul class="proof-names" role="list">{names}</ul></div>'
             f'<div class="proof-partner"><p class="proof-label">Core partner</p><a href="https://azlogicsolutions.com/" target="_blank" rel="noopener noreferrer">'

@@ -669,7 +669,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .proof-inner { display: grid; gap: 24px; padding-block: 28px; align-items: center; }
 .proof-label { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .proof-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.proof-names li { font-family: var(--font-serif); font-size: 1.1875rem; color: var(--text); }
+.proof-names { align-items: center; }
+.proof-names li { font-family: var(--font-serif); font-size: 1.125rem; color: #6B7280; }
+.proof-logo img { display: block; height: 30px; width: auto; filter: grayscale(1); opacity: .7; mix-blend-mode: multiply; transition: filter .3s, opacity .3s; }
+.proof-icon img { height: 36px; border-radius: 8px; }
+.proof-logo:hover img { filter: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .proof-logo img { transition: none; } }
 .proof-partner img { display: block; width: 168px; height: auto; }
 @media (min-width: 900px) {
   .proof-inner { grid-template-columns: 1fr auto; gap: 48px; }
