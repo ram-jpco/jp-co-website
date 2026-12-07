@@ -601,6 +601,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .partner-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .partner-band h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .partner-mark { font-family: var(--font-sans); font-weight: 600; font-size: .6em; letter-spacing: .04em; color: var(--accent); }
+.partner-logo { margin-top: 8px; line-height: 0; }
+.partner-logo img { display: block; width: 240px; max-width: 100%; height: auto; }
+@media (min-width: 900px) { .partner-logo img { width: 280px; } }
 
 .product-next { border-style: dashed; border-color: var(--control-border); background: transparent; }
 .product-media-next { background: transparent; border-bottom: 1px dashed var(--control-border); }

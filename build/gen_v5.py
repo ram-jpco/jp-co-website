@@ -442,7 +442,7 @@ PRODUCT_ICON = {
 
 def partner_section():
     return (f'<section class="section partner-band" aria-labelledby="partner-title"><div class="container split">'
-            f'<div>{eyebrow("Core partner")}<h2 id="partner-title"><span class="partner-mark" aria-hidden="true">{{A·Z}}</span> AZLogic Solutions</h2></div>'
+            f'<div>{eyebrow("Core partner")}<h2 id="partner-title" class="partner-logo"><picture><source srcset="/assets/partners/azlogic-solutions-logo.webp" type="image/webp" /><img src="/assets/partners/azlogic-solutions-logo.png" width="280" height="61" alt="AZLogic Solutions" loading="lazy" decoding="async" /></picture></h2></div>'
             f'<div><p class="lead">AZLogic Solutions is our core technology partner, based in Mesa, Arizona. They build custom web and mobile software, AI agents, cloud and cybersecurity for startups and growing companies.</p>'
             f'<p class="muted" style="margin-top:16px">We work together on client projects.</p>'
             f'<div style="margin-top:24px"><a class="arrow-link" href="https://azlogicsolutions.com/" target="_blank" rel="noopener noreferrer">Visit AZLogic Solutions<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a></div></div>'
