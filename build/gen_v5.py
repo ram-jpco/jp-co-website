@@ -421,6 +421,9 @@ PRODUCTS = [
      "A digital platform that streamlines hospital and healthcare operations."),
     ("ap-dandora", "AP Dandora", "News app", "AD",
      "A news platform focused on timely regional news and updates from Andhra Pradesh."),
+    ("mee24news", "Mee24 News", "News app", "M24",
+     "Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper.",
+     "https://mee24news.com/"),
     ("meebuddy", "MeeBuddy", "Shopping", "MB",
      "Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh.",
      "https://meebuddy.com/"),
@@ -449,12 +452,23 @@ def partner_section():
             f'</div></section>')
 
 
+APP_ICONS = {"mee24news": "/assets/clients/mee24news-icon"}
+
+
+def app_media(slug_, name):
+    if slug_ in APP_ICONS:
+        b = APP_ICONS[slug_]
+        return (f'<div class="product-icon-media"><picture><source srcset="{b}.webp" type="image/webp" />'
+                f'<img src="{b}.png" width="128" height="128" alt="{html.escape(name)} app icon" loading="lazy" decoding="async" /></picture></div>')
+    return art_svg(slug_, name)
+
+
 def product_cards(items, with_next=True):
     cards = []
     for n, (slug_, name, cat, mono, desc, *url) in items:
         cards.append(
             f'<li id="product-{slug_}"><article class="card product-card card-linked">'
-            f'<div class="product-media on-dark">{art_svg(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
+            f'<div class="product-media on-dark">{app_media(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
             f'<div class="product-body"><p class="product-cat">{html.escape(cat)}</p><h3>{html.escape(name)}</h3>'
             f'<ul class="tag-list" role="list"><li>Design</li><li>Build</li></ul><p>{html.escape(desc)}</p>'
             + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
@@ -475,7 +489,7 @@ FEATURED = ("meebuddy", "livebreak", "careercova")
 def featured_work():
     items = list(enumerate([p for p in PRODUCTS if p[0] in FEATURED], 1))
     return (f'<section class="section section-alt" id="work" aria-labelledby="work-title"><div class="container">'
-            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. All of them are live and in use today.", ("See all seven apps", "/work/"), "work-title")}'
+            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. All of them are live and in use today.", ("See all eight apps", "/work/"), "work-title")}'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
 
@@ -532,9 +546,9 @@ def quick_contact():
 def work_page():
     items = list(enumerate(PRODUCTS, 1))
     grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
-            f'<ul class="grid grid-4 product-grid" role="list">{product_cards(items)}</ul></div></section>')
+            f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items)}</ul></div></section>')
     close = {"h2": "Have an app in mind? Tell us what you want to build.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]}
-    main = (page_hero("Work", "Apps we’ve built for clients", ["Seven apps JP & Co. designed and built for clients in news, local commerce, healthcare, inventory and careers. All of them are live and in use today. They belong to our clients."])
+    main = (page_hero("Work", "Apps we’ve built for clients", ["Eight apps JP & Co. designed and built for clients in news, local commerce, healthcare, inventory and careers. All of them are live and in use today. They belong to our clients."])
             + grid + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
 
@@ -545,7 +559,7 @@ def products_section():
         icon = f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{PRODUCT_ICON[cat]}</svg>'
         cards.append(
             f'<li id="product-{slug_}"><article class="card product-card card-linked">'
-            f'<div class="product-media on-dark">{art_svg(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
+            f'<div class="product-media on-dark">{app_media(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
             f'<div class="product-body"><p class="product-cat">Client project · {html.escape(cat)}</p><h3>{html.escape(name)}</h3><p>{html.escape(desc)}</p>'
             + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
                else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
@@ -630,7 +644,7 @@ def home():
           <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation,</span> <span>product design and</span> <span>software studio</span></h1>
           <p class="hero-lead enter enter-3">{inline(p["lead"][0])}</p>
-          <p class="hero-clients enter enter-3">Built for MeeBuddy, LiveBreak, CareerCova and four more client apps.</p>
+          <p class="hero-clients enter enter-3">Built for MeeBuddy, LiveBreak, CareerCova and five more client apps.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "/contact/")}{btn("See our packages", "/packages/", "secondary", False)}</div>
           <ul class="hero-facts enter enter-4" role="list"><li>Founder-led</li><li>Hyderabad, India</li><li>Fixed scope, fixed price</li><li>Your code, your accounts</li></ul>
         </div>

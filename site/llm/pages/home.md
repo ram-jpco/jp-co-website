@@ -14,7 +14,7 @@ JP & Co. Technologies is a technology company in Hyderabad, India. We automate r
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
-Built for MeeBuddy, LiveBreak, CareerCova and four more client apps.
+Built for MeeBuddy, LiveBreak, CareerCova and five more client apps.
 
 ## What does JP & Co. do?
 
@@ -54,6 +54,7 @@ Products JP & Co. designed and built for clients. All are live and in use. They 
 - GodownWala (inventory): Stock, orders, billing and day-to-day operations for businesses that run a godown or warehouse.
 - Hospital Hub (health app): A digital platform that streamlines hospital and healthcare operations.
 - AP Dandora (news app): Timely regional news and updates from Andhra Pradesh.
+- Mee24 News (news app): Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper. https://mee24news.com/
 - MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/
 - LiveBreak (news app): A personalised news feed with local and topic feeds, short video clips, groups and reader-submitted stories. https://livebreak.co/
 - CareerCova (careers): Job listings, career guidance, resume and interview tools, and study-abroad support. https://careercova.com/

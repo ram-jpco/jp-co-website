@@ -38,7 +38,7 @@ Founders, small and mid-sized businesses, and SaaS product teams
 
 **Client apps live**
 
-Seven, in news, local commerce, healthcare, inventory and careers
+Eight, in news, local commerce, healthcare, inventory and careers
 
 ## What does JP & Co. do?
 

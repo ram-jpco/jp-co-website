@@ -1,6 +1,6 @@
 # JP & Co. Technologies
 
-> JP & Co. Technologies (also written JP & Co. or JP&Co Tech; short name and domain jpandcotech) is a founder-led technology company in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. Client apps it has built and that are live include Andhrapatham, AP Dandora and LiveBreak (news), GodownWala (inventory, orders and billing), Hospital Hub (hospital operations), MeeBuddy (local shopping and services) and CareerCova (careers); these are client-owned. Its core technology partner is AZLogic Solutions (Mesa, Arizona).
+> JP & Co. Technologies (also written JP & Co. or JP&Co Tech; short name and domain jpandcotech) is a founder-led technology company in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. Client apps it has built and that are live include Andhrapatham, AP Dandora, LiveBreak and Mee24 News (news), GodownWala (inventory, orders and billing), Hospital Hub (hospital operations), MeeBuddy (local shopping and services) and CareerCova (careers); these are client-owned. Its core technology partner is AZLogic Solutions (Mesa, Arizona).
 
 Location: Hyderabad, Telangana, India. Founded 2026. Website: https://www.jpandcotech.com/
 
@@ -33,7 +33,7 @@ Use that document's cited sources and canonical page; if the requested informati
 
 - [Company overview and FAQ](https://www.jpandcotech.com/llm/pages/home.md): What the company does, who founded it, where it is based and how to start a project.
 - [About the founder](https://www.jpandcotech.com/llm/pages/about.md): Company overview, founder, design principles and company facts.
-- [Client work](https://www.jpandcotech.com/llm/pages/work.md): The seven live client apps JP & Co. designed and built, with links where public.
+- [Client work](https://www.jpandcotech.com/llm/pages/work.md): The eight live client apps JP & Co. designed and built, with links where public.
 - [Project process](https://www.jpandcotech.com/llm/pages/approach.md): Discover, design, build and improve: what happens and what each step produces. Packages get a fixed price after the scoping call; larger custom projects after discovery.
 - [Contact](https://www.jpandcotech.com/llm/pages/contact.md): Email, location, LinkedIn and the enquiry form.
 
