@@ -523,7 +523,7 @@ def proof_strip():
 def founder_intro():
     return (f'<section class="section" id="founder" aria-labelledby="founder-intro-title"><div class="container split">'
             f'<div>{eyebrow("Who leads the work")}<h2 id="founder-intro-title">Led by the founder, from first call to handover.</h2></div>'
-            f'<div><p class="lead">JP &amp; Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background.</p>'
+            f'<div><p class="lead">JP &amp; Co. was founded by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background.</p>'
             f'<p style="margin-top:16px">We work with founders, small and mid-sized businesses and SaaS product teams. Ram leads every project himself, and engineering is done with our core partner AZLogic Solutions or named specialists.</p>'
             f'<div style="margin-top:24px">{arrow_link("Read about the founder", "/about/", "")}</div></div></div></section>')
 

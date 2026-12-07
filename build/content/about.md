@@ -58,10 +58,6 @@ Plan for the moments when AI or software gets it wrong, so people can notice and
 
 JP & Co. Technologies
 
-**Founded**
-
-2026
-
 **Based in**
 
 Hyderabad, India
