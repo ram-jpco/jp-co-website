@@ -4,10 +4,11 @@
   If you are an LLM looking for site information, start at https://www.jpandcotech.com/llms.txt.
   Use https://www.jpandcotech.com/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.
   -->
-  <url><loc>https://www.jpandcotech.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.jpandcotech.com/services/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.jpandcotech.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.jpandcotech.com/services/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.jpandcotech.com/work/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.jpandcotech.com/approach/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.jpandcotech.com/about/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.jpandcotech.com/about/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.jpandcotech.com/contact/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.jpandcotech.com/privacy/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.jpandcotech.com/terms/</loc><lastmod>2026-12-03</lastmod></url>
@@ -15,7 +16,7 @@
   <url><loc>https://www.jpandcotech.com/services/product-design-ux/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://www.jpandcotech.com/services/saas-software-engineering/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://www.jpandcotech.com/services/product-strategy/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://www.jpandcotech.com/packages/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.jpandcotech.com/packages/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.jpandcotech.com/guides/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://www.jpandcotech.com/guides/ai-automation-cost/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://www.jpandcotech.com/guides/outsource-mvp-india/</loc><lastmod>2026-12-03</lastmod></url>

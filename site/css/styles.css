@@ -662,3 +662,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .step-item p:last-child { margin-top: 8px; color: var(--muted); }
 @media (min-width: 720px) { .step-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .step-strip { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- Redesign additions (Dec 2026) ---------- */
+.hero-clients { margin-top: 14px; font-size: .9375rem; color: var(--hero-muted); }
+.proof-strip { border-bottom: 1px solid var(--border); background: var(--bg); }
+.proof-inner { display: grid; gap: 24px; padding-block: 28px; align-items: center; }
+.proof-label { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.proof-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.proof-names li { font-family: var(--font-serif); font-size: 1.1875rem; color: var(--text); }
+.proof-partner img { display: block; width: 168px; height: auto; }
+@media (min-width: 900px) {
+  .proof-inner { grid-template-columns: 1fr auto; gap: 48px; }
+  .proof-partner { padding-left: 48px; border-left: 1px solid var(--border); }
+}
+.tag-list { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; gap: 6px; }
+.tag-list li { font-size: .75rem; font-weight: 600; letter-spacing: .04em; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; }
+.statement-band { background: var(--navy-deep); color: var(--ivory); padding-block: clamp(72px, 10vw, 128px); text-align: center; }
+.statement-band p { margin: 0 auto; max-width: 18ch; font-family: var(--font-serif); font-size: clamp(2.25rem, 5.5vw, 4.25rem); line-height: 1.1; color: var(--ivory); }
+.statement-band em { color: var(--gold); font-style: italic; }
+.js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js-reveal .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }

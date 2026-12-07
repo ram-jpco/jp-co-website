@@ -14,39 +14,7 @@ JP & Co. Technologies is a technology company in Hyderabad, India. We automate r
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
-## JP & Co. at a glance
-
-JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background. He leads every project, from the first call to handover.
-
-[Read about the founder](https://www.jpandcotech.com/about/)
-
-**Company**
-
-JP & Co. Technologies, also written JP & Co. or JP&Co Tech
-
-**Founded**
-
-2026, in Hyderabad, Telangana, India
-
-**Founder**
-
-Lakshmi Narayana (Ram), CEO & Founder
-
-**What we do**
-
-AI and workflow automation, product design and UX, SaaS and software engineering, product strategy
-
-**How we work**
-
-Fixed scope and fixed price, agreed in writing before work starts
-
-**Who we work with**
-
-Founders, small and mid-sized businesses, and SaaS product teams
-
-**Client apps live**
-
-Seven, in news, local commerce, healthcare, inventory and careers
+Built for MeeBuddy, LiveBreak, CareerCova and four more client apps.
 
 ## What does JP & Co. do?
 
@@ -169,6 +137,14 @@ What stays the same at every step:
 - A fixed price before work starts: we agree it in writing after the scoping call. Larger custom builds get it after discovery.
 - Nothing moves on without you: each step ends with something you approve before the next begins.
 - Changes agreed in writing: if scope, time or budget needs to change, we agree it first.
+
+## Led by the founder, from first call to handover
+
+JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background.
+
+We work with founders, small and mid-sized businesses and SaaS product teams. Ram leads every project himself, and engineering is done with our core partner AZLogic Solutions or named specialists.
+
+[Read about the founder](https://www.jpandcotech.com/about/)
 
 ## Why do teams choose JP & Co.?
 

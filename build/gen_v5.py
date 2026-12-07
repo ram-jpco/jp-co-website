@@ -17,7 +17,7 @@ SERVICES = [
     ("saas-software-engineering", "SaaS & Software Engineering"),
     ("product-strategy", "Product Strategy"),
 ]
-NAV = [("/", "Home"), ("/services/", "Services"), ("/packages/", "Packages"), ("/approach/", "Approach"), ("/guides/", "Guides"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/services/", "Services"), ("/work/", "Work"), ("/packages/", "Packages"), ("/guides/", "Guides"), ("/about/", "About")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 ICON = {
@@ -265,7 +265,7 @@ def header(active):
 
 
 def footer():
-    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV + [("/guides/", "Guides")])
+    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in [("/", "Home")] + NAV[:4] + [("/approach/", "Approach"), ("/about/", "About"), ("/contact/", "Contact")])
     svc = "".join(f'<li><a href="/services/{s}/">{html.escape(n)}</a></li>' for s, n in SERVICES)
     return f"""<footer class="site-footer on-dark">
       <div class="container">
@@ -449,6 +449,96 @@ def partner_section():
             f'</div></section>')
 
 
+def product_cards(items, with_next=True):
+    cards = []
+    for n, (slug_, name, cat, mono, desc, *url) in items:
+        cards.append(
+            f'<li id="product-{slug_}"><article class="card product-card card-linked">'
+            f'<div class="product-media on-dark">{art_svg(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
+            f'<div class="product-body"><p class="product-cat">{html.escape(cat)}</p><h3>{html.escape(name)}</h3>'
+            f'<ul class="tag-list" role="list"><li>Design</li><li>Build</li></ul><p>{html.escape(desc)}</p>'
+            + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
+               else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
+            + '</div></article></li>')
+    if with_next:
+        cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
+                     f'<span class="product-num">{len(PRODUCTS) + 1:02d}</span><span class="next-plus">+</span></div>'
+                     '<div class="product-body"><p class="product-cat">Your project</p><h3>Your app could be next</h3>'
+                     '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
+                     + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
+    return "".join(cards)
+
+
+FEATURED = ("meebuddy", "livebreak", "careercova")
+
+
+def featured_work():
+    items = list(enumerate([p for p in PRODUCTS if p[0] in FEATURED], 1))
+    return (f'<section class="section section-alt" id="work" aria-labelledby="work-title"><div class="container">'
+            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. All of them are live and in use today.", ("See all seven apps", "/work/"), "work-title")}'
+            f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
+
+
+def proof_strip():
+    names = "".join(f'<li>{html.escape(p[1])}</li>' for p in PRODUCTS)
+    return (f'<section class="proof-strip" aria-label="Clients and partner"><div class="container proof-inner">'
+            f'<div class="proof-clients"><p class="proof-label">Client apps we’ve built</p><ul class="proof-names" role="list">{names}</ul></div>'
+            f'<div class="proof-partner"><p class="proof-label">Core partner</p><a href="https://azlogicsolutions.com/" target="_blank" rel="noopener noreferrer">'
+            f'<picture><source srcset="/assets/partners/azlogic-solutions-logo.webp" type="image/webp" /><img src="/assets/partners/azlogic-solutions-logo.png" width="168" height="37" alt="AZLogic Solutions (opens in a new tab)" loading="lazy" decoding="async" /></picture></a></div>'
+            f'</div></section>')
+
+
+def founder_intro():
+    return (f'<section class="section" id="founder" aria-labelledby="founder-intro-title"><div class="container split">'
+            f'<div>{eyebrow("Who leads the work")}<h2 id="founder-intro-title">Led by the founder, from first call to handover.</h2></div>'
+            f'<div><p class="lead">JP &amp; Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background.</p>'
+            f'<p style="margin-top:16px">We work with founders, small and mid-sized businesses and SaaS product teams. Ram leads every project himself, and engineering is done with our core partner AZLogic Solutions or named specialists.</p>'
+            f'<div style="margin-top:24px">{arrow_link("Read about the founder", "/about/", "")}</div></div></div></section>')
+
+
+def guides_tools():
+    items = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
+    items.append(("Is your workflow worth automating?", "<p>Ten yes-or-no questions about one task your team repeats. You get a score, what to fix first and which package fits. No email needed.</p>", ("Take the checklist", "/checklist/", "")))
+    return (f'<section class="section" id="guides" aria-labelledby="guides-title"><div class="container">'
+            f'{section_head("Guides and tools for buyers", "Guides", "Plain answers to the questions businesses ask before hiring.", ("See all guides", "/guides/"), "guides-title")}'
+            f'{card_grid(items, 3)}</div></section>')
+
+
+def statement_band():
+    return ('<section class="statement-band on-dark" aria-label="Our promise"><div class="container">'
+            '<p>Built on vision.<br /><em>Driven by innovation.</em></p></div></section>')
+
+
+ENDPOINT = "https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usjD32BVrr5jE8A-ooOKffn0WNlXpHwS3hkiSFXtQ_1A/exec"
+
+
+def quick_contact():
+    req = '<span class="req" aria-hidden="true">*</span>'
+    return (f'<section class="section section-alt" id="start" aria-labelledby="start-title"><div class="container split">'
+            f'<div>{eyebrow("Start a project")}<h2 id="start-title">Tell us what you need.</h2>'
+            f'<p class="lead" style="margin-top:20px">Every project starts with a free scoping call. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
+            f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
+            f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
+            f'<p class="form-note" data-required-note>All fields are required.</p>'
+            f'<div class="form-row"><div class="field"><label for="contact-name">Name{req}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-invalid="false" /></div>'
+            f'<div class="field"><label for="contact-email">Email{req}</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-invalid="false" /></div></div>'
+            f'<div class="field"><label for="contact-details">What do you need help with?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
+            f'<div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>'
+            f'<p class="form-note">Used only to reply to you. See our <a href="/privacy/">Privacy Policy</a>.</p>'
+            f'<div><button type="submit" class="btn btn-primary"><span class="label">Send message</span>{ARROW}</button></div>'
+            f'<div class="status" tabindex="-1" aria-live="polite"></div></form></div></div></section>')
+
+
+def work_page():
+    items = list(enumerate(PRODUCTS, 1))
+    grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
+            f'<ul class="grid grid-4 product-grid" role="list">{product_cards(items)}</ul></div></section>')
+    close = {"h2": "Have an app in mind? Tell us what you want to build.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]}
+    main = (page_hero("Work", "Apps we’ve built for clients", ["Seven apps JP & Co. designed and built for clients in news, local commerce, healthcare, inventory and careers. All of them are live and in use today. They belong to our clients."])
+            + grid + partner_section() + cta_section(close))
+    return doc("work/index.html", "/work/", main)
+
+
 def products_section():
     cards = []
     for n, (slug_, name, cat, mono, desc, *url) in enumerate(PRODUCTS, 1):
@@ -540,8 +630,9 @@ def home():
           <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation,</span> <span>product design and</span> <span>software studio</span></h1>
           <p class="hero-lead enter enter-3">{inline(p["lead"][0])}</p>
+          <p class="hero-clients enter enter-3">Built for MeeBuddy, LiveBreak, CareerCova and four more client apps.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "/contact/")}{btn("See our packages", "/packages/", "secondary", False)}</div>
-          <ul class="hero-facts enter enter-4" role="list"><li>Founder-led</li><li>Hyderabad, India</li><li>Fixed scope, fixed price</li><li>Your code, your accounts</li><li>7 client apps live</li></ul>
+          <ul class="hero-facts enter enter-4" role="list"><li>Founder-led</li><li>Hyderabad, India</li><li>Fixed scope, fixed price</li><li>Your code, your accounts</li></ul>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
@@ -570,8 +661,8 @@ def home():
     wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
                 f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
-    return doc("index.html", "/", hero + glance_html + svc_html + products_section() + partner_section() + proc_html + why_html
-               + checklist_teaser() + faq(questions) + cta_section(close))
+    return doc("index.html", "/", hero + proof_strip() + featured_work() + svc_html + proc_html + founder_intro() + why_html
+               + guides_tools() + faq(questions, alt=True) + statement_band() + quick_contact())
 
 
 def services_hub():
@@ -874,6 +965,7 @@ def guide_page(s, src, title):
 
 PAGES = {
     "index.html": home,
+    "work/index.html": work_page,
     "services/index.html": services_hub,
     "approach/index.html": approach,
     "about/index.html": about,

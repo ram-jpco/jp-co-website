@@ -33,7 +33,8 @@ Use that document's cited sources and canonical page; if the requested informati
 
 - [Company overview and FAQ](https://www.jpandcotech.com/llm/pages/home.md): What the company does, who founded it, where it is based and how to start a project.
 - [About the founder](https://www.jpandcotech.com/llm/pages/about.md): Company overview, founder, design principles and company facts.
-- [Project process](https://www.jpandcotech.com/llm/pages/approach.md): Discover, design, build and improve: what happens and what each step produces. Estimates come after discovery.
+- [Client work](https://www.jpandcotech.com/llm/pages/work.md): The seven live client apps JP & Co. designed and built, with links where public.
+- [Project process](https://www.jpandcotech.com/llm/pages/approach.md): Discover, design, build and improve: what happens and what each step produces. Packages get a fixed price after the scoping call; larger custom projects after discovery.
 - [Contact](https://www.jpandcotech.com/llm/pages/contact.md): Email, location, LinkedIn and the enquiry form.
 
 ## Guides

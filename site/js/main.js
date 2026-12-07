@@ -150,14 +150,17 @@
     var status = form.querySelector('.status');
     var submit = form.querySelector('button[type="submit"]');
     var submitLabel = submit.querySelector('.label');
+    var submitText = submitLabel.textContent;
+    var hasType = !!field('projectType');
 
     var qs = new URLSearchParams(location.search);
     var preset = SERVICES[qs.get('service')] || PACKAGES[qs.get('package')];
-    if (preset) field('projectType').value = preset;
+    if (preset && hasType) field('projectType').value = preset;
 
     var values = function () {
       var v = {};
       ORDER.concat(EXTRA, 'hpField').forEach(function (n) { v[n] = (form.elements[n] && form.elements[n].value) || ''; });
+      if (!hasType) v.projectType = form.getAttribute('data-project-type') || 'General enquiry';
       return v;
     };
 
@@ -166,7 +169,7 @@
       if (!v.name.trim()) e.name = 'Please enter your name.';
       if (!v.email.trim()) e.email = 'Please enter your email address.';
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Please enter a valid email address, for example name@company.com.';
-      if (!v.projectType) e.projectType = 'Please choose the type of project.';
+      if (hasType && !v.projectType) e.projectType = 'Please choose the type of project.';
       if (v.details.trim().length < 20) e.details = 'Please add a few sentences about your project (at least 20 characters).';
       if (v.details.length > 5000) e.details = 'Please keep project details under 5,000 characters.';
       return e;
@@ -310,10 +313,25 @@
         .catch(function () {
           clearTimeout(timer);
           submit.disabled = false;
-          submitLabel.textContent = 'Send enquiry';
+          submitLabel.textContent = submitText;
           showStatus('Sorry, your enquiry could not be sent. Please try again, or email ' + emailLink + ' directly.', true);
         });
     });
+  }
+
+  /* ---------------------------------------------------------- Scroll reveal */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    var targets = document.querySelectorAll('main .section .card, main .step-item, main .section-head, main .statement-band p');
+    if (targets.length) {
+      document.documentElement.classList.add('js-reveal');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      Array.prototype.forEach.call(targets, function (el) { el.classList.add('reveal'); io.observe(el); });
+    }
   }
 
   /* ---------------------------------------------------------------- Footer */
