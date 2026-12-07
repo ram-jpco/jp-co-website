@@ -8,7 +8,7 @@ JP & Co. Technologies is a technology company in Hyderabad, India. We automate r
 
 ## JP & Co. at a glance
 
-JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer who works on B2B, SaaS and AI products. Every project is led by him, from the first call to handover.
+JP & Co. was founded in 2026 by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background. He leads every project, from the first call to handover.
 
 [Read about the founder](https://www.jpandcotech.com/about/)
 
@@ -144,7 +144,7 @@ Share feedback from the people using it. Then we go back to Discover for the nex
 
 ### You work with the founder
 
-A product designer leads every project from the first call to handover. Nobody hands you over to an account manager.
+A product designer with an engineering background leads every project from the first call to handover. Nobody hands you over to an account manager.
 
 ### Fixed scope, fixed price
 

@@ -12,7 +12,7 @@ Lakshmi Narayana (Ram)
 
 CEO & Founder
 
-Product design · AI · SaaS
+Product designer · Engineering background
 
 [info@jpandcotech.com](mailto:info@jpandcotech.com)
 
@@ -20,9 +20,9 @@ Product design · AI · SaaS
 
 ## About the founder
 
-Ram is a product designer who works on B2B and SaaS products, mostly AI software where people and AI agents work side by side.
+Ram is a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background. Much of his recent work is AI software, where people and AI agents work side by side.
 
-He works end to end, from research and wireframes to usability testing and working prototypes in React. JP & Co. brings that mix of design, engineering and AI directly to businesses.
+Because he comes from engineering, he designs with the build in mind and works closely with developers from the first sketch. He covers the whole process, from research and wireframes to usability testing and working prototypes in React. JP & Co. brings that mix of design, engineering and AI directly to businesses.
 
 ## Six design principles
 

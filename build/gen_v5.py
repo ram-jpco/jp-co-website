@@ -666,7 +666,7 @@ def about():
     mp = paras(mission["blocks"])[0]
     card = ('<aside class="person-card on-dark" aria-label="Leadership">'
             '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
-            '<p class="eyebrow">Leadership</p><h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product design · AI · SaaS</p><ul>'
+            '<p class="eyebrow">Leadership</p><h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product designer · Engineering background</p><ul>'
             '<li><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></li>'
             '<li><a href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">LinkedIn: in/uxram<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></aside>')
     mission_html = (f'<section class="section" aria-labelledby="mission-title"><div class="container split">'
