@@ -4,8 +4,6 @@ This is the website for **JP & Co. Technologies**, live at https://www.jpandcote
 
 The design follows **Hero Wave Brand Guidelines v5.0** (30 November 2026). The guidelines and website brief are in `brand-source/v5/`.
 
-> The original React + TypeScript + Tailwind source is kept on the **`react-source`** branch. It is not used to build the live site.
-
 ## Structure
 
 ```
