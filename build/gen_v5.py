@@ -311,7 +311,7 @@ def footer():
           </ul></div>
         </div>
         <div class="footer-bottom">
-          <p>© <span data-year>2026</span> JP &amp; Co. Technologies. All rights reserved.</p><p class="build-stamp">Designed and built by hand in Hyderabad · Set in Geist · build {BUILD}</p>
+          <p>© <span data-year>2026</span> JP &amp; Co. Technologies. All rights reserved.</p>
           <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · Hyderabad, Telangana, India</p>
         </div>
       </div>
