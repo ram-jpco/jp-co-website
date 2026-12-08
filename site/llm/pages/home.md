@@ -15,17 +15,21 @@ We help founders and growing teams automate repetitive work, design clearer prod
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
 
-## Don't rebuild. Reimagine what's possible.
+## Keep your tools. Do 10× the work with them.
 
-We add intelligence to the systems you already trust. With AI automation and agentic services, we take out the friction, extend what your team can do and make the whole operation faster.
+You don't need new software. We connect AI agents to the email, accounts, sheets and chat you already use, so work that takes your team hours moves on its own.
 
-The homepage shows this as a four-step animation. Your existing systems (email, CRM, ERP and accounts, spreadsheets, team chat and your people) stay in place throughout. First the friction appears: copying between tools, chasing updates, work waiting on someone. Then the JP & Co. intelligence layer (AI agents, automation and orchestration) connects to those same systems. In the last step, work moves between them on its own, with less manual work, faster execution and connected data.
+The homepage runs the same job two ways over a simulated morning (9:00 to 11:00 AM), on the same six tools. Example timings for a typical small business:
+
+- Order to invoice (email, ERP, stock sheet, credit check, invoice, team chat): 42 minutes each by hand, about 4 minutes with our agents. By 11:00 AM: 2 orders done by hand with 28 waiting, against 29 done with agents and none waiting.
+- New sales lead (web form, CRM, research, email reply, team chat, calendar): 36 minutes by hand, about 4 minutes with agents.
+- Support request (email, CRM, ERP, reply, tracker sheet, team chat): 30 minutes by hand, about 3 minutes with agents.
+
+A person still approves exceptions, such as a credit limit, a large-deal reply or a refund. No new tools for your team to learn. In the scoping call we time your real process, so you see your own numbers before you commit. Works with tools like Gmail, Outlook, Tally, Zoho, Google Sheets and WhatsApp.
 
 Your existing ecosystem. Our intelligence. Exponentially better outcomes.
 
-Up to 10× efficiency is the goal we design for on the work we automate, not a promise. We agree with you up front how it will be measured.
-
-[About AI workflow automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
+[See how we automate](https://www.jpandcotech.com/services/ai-workflow-automation/)
 
 ## Four services, one team
 

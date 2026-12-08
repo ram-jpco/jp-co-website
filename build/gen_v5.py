@@ -4,7 +4,8 @@ Content source: the reviewed Markdown bodies in seo-work/markdown/source (same r
 current HTML). Head metadata and JSON-LD are copied unchanged from the existing pages.
 Run once; the output HTML is the maintained source afterwards.
 """
-import html, re, sys
+import html
+import json, re, sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -518,43 +519,68 @@ def featured_work():
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
 
-VZ_ICONS = {
+UC_ICONS = {
     "mail": '<path d="M2.5 4.5h11v7h-11z"/><path d="M2.5 4.5 8 9l5.5-4.5"/>',
-    "crm": '<rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><circle cx="6" cy="7.2" r="1.4"/><path d="M4 10.5c.5-1 1.2-1.4 2-1.4s1.5.4 2 1.4M9.5 6.5h2.5M9.5 8.5h2"/>',
     "erp": '<path d="M2.5 13.5h11"/><path d="M4 11.5v-3M7 11.5v-6M10 11.5v-4M13 11.5v-7.5"/>',
     "sheet": '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v11"/>',
+    "check": '<path d="M8 2.2 13 4v4c0 3-2.2 5-5 5.8C5.2 13 3 11 3 8V4z"/><path d="m5.6 8 1.7 1.7L10.6 6.3"/>',
+    "invoice": '<path d="M4 2.5h6l2.5 2.5v8.5H4z"/><path d="M6 7h4.5M6 9.5h4.5M6 4.8h2"/>',
     "chat": '<path d="M3 3.5h10v7H7l-3 2.5v-2.5H3z"/>',
-    "team": '<circle cx="5.5" cy="5.5" r="2"/><circle cx="11" cy="6" r="1.6"/><path d="M2 13c.4-2.2 1.8-3.4 3.5-3.4S8.6 10.8 9 13M9.8 10c1.6-.4 3.6.4 4.2 2.6"/>',
+    "form": '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M5 6h6M5 8.5h6M5 11h3"/>',
+    "crm": '<rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><circle cx="6" cy="7.2" r="1.4"/><path d="M4 10.5c.5-1 1.2-1.4 2-1.4s1.5.4 2 1.4M9.5 6.5h2.5M9.5 8.5h2"/>',
+    "search": '<circle cx="7" cy="7" r="4"/><path d="m10 10 3.5 3.5"/>',
+    "cal": '<rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2.2v2.6M10.5 2.2v2.6"/>',
+    "reply": '<path d="M6.5 4 3 7.5 6.5 11"/><path d="M3 7.5h6.5c2 0 3.5 1.5 3.5 3.5v1"/>',
+    "person": '<circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4"/>',
+    "spark": '<path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.2 4.2l2 2M9.8 9.8l2 2M11.8 4.2l-2 2M6.2 9.8l-2 2"/>',
 }
-VZ_TILES = [("mail", "Email"), ("crm", "CRM"), ("erp", "ERP &amp; accounts"), ("sheet", "Spreadsheets"), ("chat", "Team chat"), ("team", "Your people")]
-VZ_STEPS = [("Your systems", "<b>Your existing systems.</b> The tools, data and people that already run the business."),
-            ("The friction", "<b>The friction.</b> Copying between tools, chasing updates, work waiting on someone."),
-            ("Intelligence layer", "<b>Our intelligence layer.</b> AI agents and automation connect to what you already use."),
-            ("The outcome", "<b>The outcome.</b> Same systems. Work now moves between them on its own.")]
+# (icon, station name, what a person does there, minutes by hand, minutes with agents)
+USECASES = [
+    {"id": "orders", "tab": "Order to invoice", "noun": "orders", "every": 4, "first": 1001,
+     "held": "waits for a person to approve the credit limit",
+     "steps": [("mail", "Email", "Reading the order email", 4, 0.4), ("erp", "ERP", "Typing the order into the ERP", 10, 0.8),
+               ("sheet", "Stock sheet", "Checking stock in the sheet", 6, 0.6), ("check", "Check", "Checking price and credit limit", 8, 1.0),
+               ("invoice", "Invoice", "Making the invoice", 9, 0.8), ("chat", "Team chat", "Telling the warehouse and the customer", 5, 0.6)]},
+    {"id": "leads", "tab": "New sales lead", "noun": "leads", "every": 5, "first": 2001,
+     "held": "waits for a person to approve the reply to a large deal",
+     "steps": [("form", "Web form", "Reading the enquiry", 5, 0.3), ("crm", "CRM", "Adding the lead to the CRM", 6, 0.4),
+               ("search", "Research", "Looking up the company", 10, 1.2), ("mail", "Email", "Writing a first reply", 8, 1.0),
+               ("chat", "Team chat", "Assigning a sales rep", 4, 0.4), ("cal", "Calendar", "Setting a follow-up reminder", 3, 0.3)]},
+    {"id": "support", "tab": "Support request", "noun": "requests", "every": 4, "first": 3001,
+     "held": "waits for a person to approve a refund",
+     "steps": [("mail", "Email", "Reading the request", 3, 0.3), ("crm", "CRM", "Finding the customer", 5, 0.3),
+               ("erp", "ERP", "Checking their order", 7, 0.5), ("reply", "Reply", "Writing the reply", 8, 1.2),
+               ("sheet", "Tracker", "Updating the tracker sheet", 3, 0.4), ("chat", "Team chat", "Telling the team", 4, 0.3)]},
+]
 
 
-def vision_section():
-    def ico(k):
-        return f'<span class="vz-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">{VZ_ICONS[k]}</svg></span>'
-    tiles = "".join(f'<li class="vz-tile" data-k="{k}">{ico(k)}<span class="vz-name">{n}</span><span class="vz-state" aria-hidden="true"><i class="m">Manual</i><i class="a">Connected</i></span></li>' for k, n in VZ_TILES)
-    steps = "".join(f'<li><button type="button" class="vz-step" data-step="{i}" data-caption="{html.escape(c)}" aria-pressed="{"true" if i == 4 else "false"}"><span>0{i}</span><em>{t}</em></button></li>' for i, (t, c) in enumerate(VZ_STEPS, 1))
-    play = ('<button type="button" class="vz-play" data-play aria-label="Pause the animation" hidden>'
+def uc_icon(k):
+    return f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{UC_ICONS[k]}</svg>'
+
+
+def usecase_section():
+    data = [{**u, "steps": [{"ico": uc_icon(i), "name": n, "act": a, "man": m, "ai": x} for i, n, a, m, x in u["steps"]]} for u in USECASES]
+    data_json = json.dumps({"cases": data, "icons": {"person": uc_icon("person"), "spark": uc_icon("spark")}}, ensure_ascii=False).replace("</", "<\\/")
+    tabs = "".join(f'<li><button type="button" class="uc-tab" data-uc="{i}" aria-pressed="{"true" if i == 0 else "false"}">{html.escape(u["tab"])}</button></li>' for i, u in enumerate(USECASES))
+    fb = "".join(f'<div><dt>{html.escape(u["tab"])}</dt><dd>By hand: {sum(s[3] for s in u["steps"])} minutes each. With our agents, using the same tools: about {sum(s[4] for s in u["steps"]):g} minutes.</dd></div>' for u in USECASES)
+    play = ('<button type="button" class="uc-play" data-play data-mode="pause" aria-label="Pause" hidden>'
             '<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-            '<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5l7.5 4.5L4 11.5z" fill="currentColor"/></svg></button>')
-    return (f'<section class="section vision" id="automation" aria-labelledby="vision-title"><div class="container">'
-            f'{section_head("Don’t rebuild. Reimagine what’s possible.", "", "We add intelligence to the systems you already trust. With AI automation and agentic services, we take out the friction, extend what your team can do and make the whole operation faster.", ("About AI workflow automation", "/services/ai-workflow-automation/"), "vision-title")}'
-            f'<div class="vz" id="vz" data-phase="4">'
-            f'<div class="vz-bar"><ol class="vz-steps" role="list" aria-label="Steps in the story">{steps}</ol>{play}</div>'
-            f'<div class="vz-stage">'
-            f'<svg class="vz-wires" aria-hidden="true" focusable="false"></svg>'
-            f'<p class="vz-caption" data-caption aria-live="polite">{VZ_STEPS[3][1]}</p>'
-            f'<div class="vz-eco" data-eco><span class="vz-label">Your existing systems</span><ul class="vz-tiles" role="list">{tiles}</ul></div>'
-            f'<div class="vz-layer" data-layer><span class="vz-label">JP &amp; Co. intelligence layer</span><ul role="list"><li>AI agents</li><li>Automation</li><li>Orchestration</li></ul></div>'
-            f'<ul class="vz-out" role="list" data-out><li><b>Less</b><span>manual work and copying</span></li><li><b>Faster</b><span>execution and decisions</span></li><li><b>Connected</b><span>systems and data</span></li></ul>'
-            f'</div></div>'
-            f'<p class="vz-motto">Your existing ecosystem. <em>Our intelligence.</em> Exponentially better outcomes.</p>'
-            f'<p class="vz-note">Up to 10× efficiency is the goal we design for on the work we automate, not a promise. We agree with you up front how it will be measured.</p>'
-            f'</div><script src="/js/vision.js" defer></script></section>')
+            '<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5l7.5 4.5L4 11.5z" fill="currentColor"/></svg>'
+            '<svg class="i-replay" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.8 7a4.2 4.2 0 1 0 1.3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.6 1.6v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
+    return (f'<section class="section uc-section" id="automation" aria-labelledby="uc-title"><div class="container">'
+            f'{section_head("Keep your tools. Do 10× the work with them.", "", "You don’t need new software. We connect AI agents to the email, accounts, sheets and chat you already use, so work that takes your team hours moves on its own. Watch the same job run both ways.", ("See how we automate", "/services/ai-workflow-automation/"), "uc-title")}'
+            f'<div class="uc" id="uc">'
+            f'<div class="uc-bar"><ul class="uc-tabs" role="list" aria-label="Pick an example">{tabs}</ul>'
+            f'<p class="uc-clock">Simulated morning <time data-clock>9:00 AM</time></p>{play}</div>'
+            f'<div class="uc-stage" data-stage><dl class="uc-fallback">{fb}</dl></div>'
+            f'<ul class="uc-stats" role="list">'
+            f'<li><b data-stat="speed">10×</b><span>faster per <span data-stat-noun-one>order</span>, same tools</span></li>'
+            f'<li><b data-stat="more">+0</b><span>more <span data-stat-noun>orders</span> done by <span data-stat-time>11:00 AM</span></span></li>'
+            f'<li><b>0</b><span>new tools for your team to learn</span></li></ul>'
+            f'<p class="uc-foot">Example timings for a typical small business. In the scoping call we time your real process, so you see your own numbers before you commit. Works with tools like Gmail, Outlook, Tally, Zoho, Google Sheets and WhatsApp.</p>'
+            f'</div>'
+            f'<p class="uc-motto">Your existing ecosystem. <em>Our intelligence.</em> Exponentially better outcomes.</p>'
+            f'</div><script type="application/json" id="uc-data">{data_json}</script><script src="/js/usecase.js" defer></script></section>')
 
 
 def proof_strip():
@@ -751,7 +777,7 @@ def home():
     wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
                 f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
-    return doc("index.html", "/", hero + proof_strip() + vision_section() + featured_work() + svc_html + proc_html + founder_intro() + why_html
+    return doc("index.html", "/", hero + proof_strip() + usecase_section() + svc_html + proc_html + founder_intro() + why_html
                + guides_tools() + faq(questions, alt=True) + quick_contact())
 
 
