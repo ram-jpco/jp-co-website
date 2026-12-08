@@ -22,12 +22,12 @@
 /* ---------- 1. Colour tokens (v5 light) ---------- */
 :root {
   color-scheme: light;
-  --bg: #FFFFFF;
-  --surface: #F8F5EB;
+  --bg: #FBFAF7;
+  --surface: #F2EFE7;
   --raised: #FFFFFF;
   --text: #0B1F3B;
   --muted: #5B6470;
-  --border: #D9DDE3;
+  --border: #E3DED3;
   --control-border: #788391;
   --accent: #876022;
   --gold: #D4B483;
@@ -334,7 +334,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- 7. Sections ---------- */
 .section { padding-block: var(--section); }
 .section-alt { background: var(--surface); }
-.section + .section:not(.section-alt):not(.cta-section) { border-top: 1px solid var(--border); }
+
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(36px, 5vw, 56px); }
 .section-head > div { max-width: 46rem; }
 .section-head h2, .section h2 { font-size: var(--fs-h2); }
@@ -446,9 +446,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .band-dark .card { background: #0B1F3B; border-color: #2C4159; }
 .band-dark .card h3 { color: var(--hero-text); }
 .band-dark .card p { color: #B8C3D0; }
+.band-dark p { color: #B8C3D0; }
+.band-dark .lead { color: var(--hero-text); }
+.band-dark .arrow-link, .band-dark .text-link { color: var(--gold); }
+.band-dark + .section, .section + .band-dark { border-top: 0; }
 
 /* Closing call to action */
-.cta-section { padding-block: var(--section); background: var(--surface); }
+.cta-section { padding-block: var(--section); background: var(--bg); }
+.cta-section.section-alt { background: var(--surface); }
+.cta-section.section-alt .cta-box { border-color: transparent; }
 .cta-box { text-align: center; padding: clamp(48px, 7vw, 88px) clamp(20px, 4vw, 48px); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .cta-box::before { content: ""; display: block; width: 1px; height: 48px; margin: 0 auto 36px; background: var(--gold); }
 .cta-box h2 { font-size: var(--fs-h2); max-width: 54rem; margin-inline: auto; }
@@ -763,7 +769,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.is-magnetic:active { transform: translate(var(--tx, 0), var(--ty, 0)) scale(.97); transition-duration: var(--dur-1); }
 
 /* Local time line in the footer */
-.local-time { font-variant-numeric: tabular-nums; }
+.local-time { font-variant-numeric: tabular-nums; color: var(--hero-muted); font-size: .875rem; margin-top: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }

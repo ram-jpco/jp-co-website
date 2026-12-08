@@ -194,6 +194,24 @@ def card_grid(items, cols, numbered=False, linked=False, cls=""):
     return f'<ul class="grid grid-{cols}" role="list">{"".join(lis)}</ul>'
 
 
+
+def rhythm(main):
+    """Alternate paper / stone backgrounds after the hero; a dark band resets the run."""
+    n = [0]
+    def fix(m):
+        cls = m.group(1).split()
+        if {"hero", "page-hero"} & set(cls):
+            return m.group(0)
+        if {"band-dark", "statement-band"} & set(cls):
+            n[0] = 0
+            return m.group(0)
+        cls = [c for c in cls if c != "section-alt"]
+        if n[0] % 2 == 1:
+            cls.append("section-alt")
+        n[0] += 1
+        return f'<section class="{" ".join(cls)}"'
+    return re.sub(r'<section class="([^"]*)"', fix, main)
+
 def faq(sec, eb="Questions", alt=False, split=True):
     items = [(h, paras(b)) for h, b in groups(sec["blocks"]) if h]
     body = "".join(f'<div class="faq-item"><h3>{inline(q)}</h3>{"".join(f"<p>{inline(a)}</p>" for a in ans)}</div>' for q, ans in items)
@@ -321,7 +339,7 @@ def doc(path, active, main, extra_head=None):
   <body>
     {header(active)}
     <main id="main" tabindex="-1">
-      {main}
+      {rhythm(main)}
     </main>
     {footer()}
     <script src="/js/main.js" defer></script>
@@ -553,7 +571,7 @@ def proof_strip():
 
 
 def founder_intro():
-    return (f'<section class="section" id="founder" aria-labelledby="founder-intro-title"><div class="container split">'
+    return (f'<section class="section band-dark on-dark" id="founder" aria-labelledby="founder-intro-title"><div class="container split">'
             f'<div>{eyebrow("Who leads the work")}<h2 id="founder-intro-title">Led by the founder, from first call to handover.</h2></div>'
             f'<div><p class="lead">JP &amp; Co. was founded by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background.</p>'
             f'<p style="margin-top:16px">We work with founders, small and mid-sized businesses and SaaS product teams. Ram leads every project himself, and engineering is done with our core partner AZLogic Solutions or named specialists.</p>'
