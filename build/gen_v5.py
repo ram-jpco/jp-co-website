@@ -558,17 +558,14 @@ JR_SCENE = {
            '<path class="w w1" d="M78 24v15"/><path class="w w2" d="M48 43h26"/><path class="w w3" d="M78 47v15"/><path class="w w4" d="M82 43h30"/>'
            '<path class="w w5" d="M98 15c22 0 34 6 34 20"/>'
            '<rect class="n ok" x="112" y="30" width="30" height="26" rx="6"/><path class="tick" d="m120 43 5 5 9-10"/></g>',
-    "grow": '<g class="sc-grow">'
-            '<rect class="b b1" x="14" y="62" width="16" height="12" rx="2"/><rect class="b b2" x="38" y="54" width="16" height="20" rx="2"/><rect class="b b3" x="62" y="44" width="16" height="30" rx="2"/>'
-            '<rect class="b b4" x="86" y="32" width="16" height="42" rx="2"/><rect class="b b5" x="110" y="18" width="16" height="56" rx="2"/>'
-            '<path class="arrow" d="M10 56C40 50 70 40 96 24c10-6 20-12 34-18"/><path class="arrow-h" d="m120 4 12 2-4 11"/></g>',
+    "grow": '<g class="sc-grow"><defs><linearGradient id="jr-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4B483" stop-opacity=".45"/><stop offset="1" stop-color="#D4B483" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M8 22h144M8 46h144M8 70h144"/><path class="axis" d="M8 80h144"/><path class="before" d="M8 72C50 71 100 69 152 66"/><path class="area" d="M8 72C52 70 82 60 106 42S138 14 152 10V80H8z"/><path class="after" d="M8 72C52 70 82 60 106 42S138 14 152 10"/><circle class="ring" cx="152" cy="10" r="7"/><circle class="end" cx="152" cy="10" r="3"/><text class="lbl" x="10" y="26">10×</text><text class="lbl-sm" x="10" y="38">after</text><text class="lbl-sm" x="150" y="62" text-anchor="end">before</text></g>',
 }
 JR_STAGES = [
     ("eco", "layers", "eco", "Your systems", "The software, data and teams you have", "0 0 170 80"),
     ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 170 80"),
     ("core", "node", "core", "Intelligence layer", "Agents and automation, added on top", "0 0 200 146"),
     ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 150 86"),
-    ("grow", "bars", "grow", "10× outcomes", "The goal on the work we automate", "0 0 140 80"),
+    ("grow", "bars", "grow", "10× outcomes", "The goal on the work we automate", "0 0 160 88"),
 ]
 
 

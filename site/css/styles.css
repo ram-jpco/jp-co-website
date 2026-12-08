@@ -870,13 +870,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .jr-flow.is-on .tick { stroke-dashoffset: 0; transition-delay: 700ms; stroke-width: 2; }
 .jr-flow.is-on .ok { fill: rgb(127 178 229 / .28); transition: fill 400ms 700ms; }
 
-/* 5. Outcomes: bars rise, the trend line draws */
-.sc-grow .b { fill: color-mix(in srgb, var(--gold) 30%, transparent); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.18); transition: transform 800ms var(--ease-out); }
-.sc-grow .arrow, .sc-grow .arrow-h { stroke-width: 2; stroke-dasharray: 180; stroke-dashoffset: 180; transition: stroke-dashoffset 1100ms var(--ease-out) 300ms; }
-.jr-grow.is-on .b { transform: none; }
-.jr-grow.is-on .b2 { transition-delay: 90ms; } .jr-grow.is-on .b3 { transition-delay: 180ms; }
-.jr-grow.is-on .b4 { transition-delay: 270ms; } .jr-grow.is-on .b5 { transition-delay: 360ms; }
-.jr-grow.is-on .arrow, .jr-grow.is-on .arrow-h { stroke-dashoffset: 0; }
+/* 5. Outcomes: the after-line pulls away from the before-line */
+.sc-grow .grid { stroke: rgb(173 197 222 / .12); stroke-width: 1; }
+.sc-grow .axis { stroke: rgb(173 197 222 / .35); stroke-width: 1; }
+.sc-grow .before { stroke: var(--silver); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .6; }
+.sc-grow .after { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1300ms var(--ease-out) 150ms; }
+.sc-grow .area { fill: url(#jr-area); stroke: none; opacity: 0; transition: opacity 900ms var(--ease-out) 700ms; }
+.sc-grow .end { fill: var(--gold); stroke: none; opacity: 0; transition: opacity 300ms 1300ms; }
+.sc-grow .ring { stroke: var(--gold); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sc-grow .lbl { fill: var(--ivory); stroke: none; font: 600 20px/1 var(--font-sans); letter-spacing: -.03em; opacity: 0; transition: opacity 400ms 1400ms; }
+.sc-grow .lbl-sm { fill: var(--silver); stroke: none; font: 500 7px/1 var(--font-mono); opacity: .7; }
+.jr-grow.is-on .after { stroke-dashoffset: 0; }
+.jr-grow.is-on .area { opacity: 1; }
+.jr-grow.is-on .end, .jr-grow.is-on .lbl { opacity: 1; }
+.jr-grow.is-on .ring { animation: jr-ring 2s var(--ease-out) 1.4s infinite; }
+@keyframes jr-ring { from { opacity: .8; transform: scale(.5); } to { opacity: 0; transform: scale(1.6); } }
 
 .jr-play { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgb(173 197 222 / .3); background: rgb(4 18 41 / .5); color: var(--ivory); cursor: pointer; transition: border-color var(--dur-2); }
 .jr-play:hover { border-color: var(--gold); }
