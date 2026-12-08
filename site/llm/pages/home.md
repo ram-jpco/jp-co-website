@@ -15,9 +15,15 @@ We help founders and growing teams automate repetitive work, design clearer prod
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
 
-## Run a sample automation
+## Don't rebuild. Reimagine what's possible.
 
-The homepage has an interactive sample of an inbox workflow. Pick a supplier invoice, a sales lead or a support request and run it: the message arrives, AI reads out the key details with a confidence score, anything unusual waits for a person to approve, and then it goes to the accounts sheet, the CRM or the help desk. The messages are samples and nothing is sent anywhere.
+We add intelligence to the systems you already trust. With AI automation and agentic services, we take out the friction, extend what your team can do and make the whole operation faster.
+
+The homepage shows this as a four-step animation. Your existing systems (email, CRM, ERP and accounts, spreadsheets, team chat and your people) stay in place throughout. First the friction appears: copying between tools, chasing updates, work waiting on someone. Then the JP & Co. intelligence layer (AI agents, automation and orchestration) connects to those same systems. In the last step, work moves between them on its own, with less manual work, faster execution and connected data.
+
+Your existing ecosystem. Our intelligence. Exponentially better outcomes.
+
+Up to 10× efficiency is the goal we design for on the work we automate, not a promise. We agree with you up front how it will be measured.
 
 [About AI workflow automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
 

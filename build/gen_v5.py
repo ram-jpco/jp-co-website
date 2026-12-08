@@ -518,33 +518,43 @@ def featured_work():
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
 
-def workflow_demo():
-    picks = "".join(
-        f'<label class="flow-chip"><input type="radio" name="flow-sample" value="{v}"{" checked" if i == 0 else ""} /><span>{l}</span></label>'
-        for i, (v, l) in enumerate([("invoice", "Supplier invoice"), ("lead", "Sales lead"), ("support", "Support request")]))
-    tick = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    node = f'<span class="flow-node" aria-hidden="true">{tick}</span>'
-    return (f'<section class="section flow-section" id="automation" aria-labelledby="flow-title"><div class="container">'
-            f'{section_head("Run a sample automation", "", "Pick a message that lands in an inbox. Watch the workflow read it, wait for a person to approve it, and send it where it belongs.", ("About AI workflow automation", "/services/ai-workflow-automation/"), "flow-title")}'
-            f'<div class="flow" id="flow-demo">'
-            f'<div class="flow-bar"><span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="flow-name">Inbox workflow</p>'
-            f'<p class="flow-status" data-status data-tone="idle" role="status">Ready</p></div>'
-            f'<div class="flow-grid">'
-            f'<div class="flow-in"><fieldset class="flow-pick"><legend>Pick a sample message</legend><div class="flow-chips">{picks}</div></fieldset>'
-            f'<article class="flow-msg" aria-label="Incoming message"><p class="flow-from"><span>From</span> <b data-msg-from>accounts@northwind-supplies.example</b></p>'
-            f'<p class="flow-subj" data-msg-subject>Invoice INV-2041 for November</p><p class="flow-body" data-msg-body>Hello, please find our invoice for 120 cartons delivered on 28 November. Total ₹48,600, due by 20 December.</p></article>'
-            f'<button type="button" class="btn btn-primary flow-run" data-run><span class="label">Run the workflow</span>{ARROW}</button>'
-            f'<p class="flow-note">Sample messages. Nothing is sent anywhere.</p></div>'
-            f'<ol class="flow-steps" role="list">'
-            f'<li data-step="receive" data-phase="waiting">{node}<div><h3>Receive</h3><p>The message arrives in a shared inbox.</p></div></li>'
-            f'<li data-step="read" data-phase="waiting">{node}<div><h3>Read with AI</h3><p>AI pulls out the details that matter.</p><dl class="flow-fields" data-fields></dl><p class="flow-conf tnum" data-confidence></p></div></li>'
-            f'<li data-step="check" data-phase="waiting">{node}<div><h3>A person checks</h3><p>Anything unusual waits for approval.</p><p class="flow-reason" data-reason></p>'
-            f'<button type="button" class="btn btn-primary flow-approve" data-approve hidden><span class="label">Approve</span>{ARROW}</button></div></li>'
-            f'<li data-step="deliver" data-phase="waiting">{node}<div><h3>Deliver</h3><p>It goes to the right place, and the team hears about it.</p>'
-            f'<ul class="flow-dests" role="list"><li data-dest="sheet">Accounts sheet</li><li data-dest="crm">CRM</li><li data-dest="desk">Help desk</li></ul></div></li>'
-            f'</ol>'
-            f'<div class="flow-log"><h3>Activity</h3><ol class="tnum" data-log aria-live="polite" role="list"></ol></div>'
-            f'</div></div></div><script src="/js/demo.js" defer></script></section>')
+VZ_ICONS = {
+    "mail": '<path d="M2.5 4.5h11v7h-11z"/><path d="M2.5 4.5 8 9l5.5-4.5"/>',
+    "crm": '<rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><circle cx="6" cy="7.2" r="1.4"/><path d="M4 10.5c.5-1 1.2-1.4 2-1.4s1.5.4 2 1.4M9.5 6.5h2.5M9.5 8.5h2"/>',
+    "erp": '<path d="M2.5 13.5h11"/><path d="M4 11.5v-3M7 11.5v-6M10 11.5v-4M13 11.5v-7.5"/>',
+    "sheet": '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v11"/>',
+    "chat": '<path d="M3 3.5h10v7H7l-3 2.5v-2.5H3z"/>',
+    "team": '<circle cx="5.5" cy="5.5" r="2"/><circle cx="11" cy="6" r="1.6"/><path d="M2 13c.4-2.2 1.8-3.4 3.5-3.4S8.6 10.8 9 13M9.8 10c1.6-.4 3.6.4 4.2 2.6"/>',
+}
+VZ_TILES = [("mail", "Email"), ("crm", "CRM"), ("erp", "ERP &amp; accounts"), ("sheet", "Spreadsheets"), ("chat", "Team chat"), ("team", "Your people")]
+VZ_STEPS = [("Your systems", "<b>Your existing systems.</b> The tools, data and people that already run the business."),
+            ("The friction", "<b>The friction.</b> Copying between tools, chasing updates, work waiting on someone."),
+            ("Intelligence layer", "<b>Our intelligence layer.</b> AI agents and automation connect to what you already use."),
+            ("The outcome", "<b>The outcome.</b> Same systems. Work now moves between them on its own.")]
+
+
+def vision_section():
+    def ico(k):
+        return f'<span class="vz-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">{VZ_ICONS[k]}</svg></span>'
+    tiles = "".join(f'<li class="vz-tile" data-k="{k}">{ico(k)}<span class="vz-name">{n}</span><span class="vz-state" aria-hidden="true"><i class="m">Manual</i><i class="a">Connected</i></span></li>' for k, n in VZ_TILES)
+    steps = "".join(f'<li><button type="button" class="vz-step" data-step="{i}" data-caption="{html.escape(c)}" aria-pressed="{"true" if i == 4 else "false"}"><span>0{i}</span><em>{t}</em></button></li>' for i, (t, c) in enumerate(VZ_STEPS, 1))
+    play = ('<button type="button" class="vz-play" data-play aria-label="Pause the animation" hidden>'
+            '<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+            '<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5l7.5 4.5L4 11.5z" fill="currentColor"/></svg></button>')
+    return (f'<section class="section vision" id="automation" aria-labelledby="vision-title"><div class="container">'
+            f'{section_head("Don’t rebuild. Reimagine what’s possible.", "", "We add intelligence to the systems you already trust. With AI automation and agentic services, we take out the friction, extend what your team can do and make the whole operation faster.", ("About AI workflow automation", "/services/ai-workflow-automation/"), "vision-title")}'
+            f'<div class="vz" id="vz" data-phase="4">'
+            f'<div class="vz-bar"><ol class="vz-steps" role="list" aria-label="Steps in the story">{steps}</ol>{play}</div>'
+            f'<div class="vz-stage">'
+            f'<svg class="vz-wires" aria-hidden="true" focusable="false"></svg>'
+            f'<p class="vz-caption" data-caption aria-live="polite">{VZ_STEPS[3][1]}</p>'
+            f'<div class="vz-eco" data-eco><span class="vz-label">Your existing systems</span><ul class="vz-tiles" role="list">{tiles}</ul></div>'
+            f'<div class="vz-layer" data-layer><span class="vz-label">JP &amp; Co. intelligence layer</span><ul role="list"><li>AI agents</li><li>Automation</li><li>Orchestration</li></ul></div>'
+            f'<ul class="vz-out" role="list" data-out><li><b>Less</b><span>manual work and copying</span></li><li><b>Faster</b><span>execution and decisions</span></li><li><b>Connected</b><span>systems and data</span></li></ul>'
+            f'</div></div>'
+            f'<p class="vz-motto">Your existing ecosystem. <em>Our intelligence.</em> Exponentially better outcomes.</p>'
+            f'<p class="vz-note">Up to 10× efficiency is the goal we design for on the work we automate, not a promise. We agree with you up front how it will be measured.</p>'
+            f'</div><script src="/js/vision.js" defer></script></section>')
 
 
 def proof_strip():
@@ -741,7 +751,7 @@ def home():
     wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
                 f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
-    return doc("index.html", "/", hero + proof_strip() + workflow_demo() + featured_work() + svc_html + proc_html + founder_intro() + why_html
+    return doc("index.html", "/", hero + proof_strip() + vision_section() + featured_work() + svc_html + proc_html + founder_intro() + why_html
                + guides_tools() + faq(questions, alt=True) + quick_contact())
 
 
