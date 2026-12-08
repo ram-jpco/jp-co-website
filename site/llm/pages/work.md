@@ -20,7 +20,7 @@ Eight apps JP & Co. designed and built for clients in news, local commerce, heal
 
 - Andhrapatham (news app): A digital news platform for regional news and information, designed for quick reading on mobile.
 - GodownWala (inventory): Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse.
-- Hospital Hub (health app): A digital platform that streamlines hospital and healthcare operations.
+- Hospital Hub (health app): A platform for running hospital and healthcare operations.
 - AP Dandora (news app): A news platform focused on timely regional news and updates from Andhra Pradesh.
 - Mee24 News (news app): Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper. https://mee24news.com/
 - MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/

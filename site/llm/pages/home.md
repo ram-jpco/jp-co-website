@@ -15,7 +15,7 @@ We help founders and growing teams automate repetitive work, design clearer prod
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
 
-## What does JP & Co. do?
+## Four services, one team
 
 Four services. Use one on its own or combine them. We recommend only what the problem needs.
 
@@ -51,7 +51,7 @@ Products JP & Co. designed and built for clients. All are live and in use. They 
 
 - Andhrapatham (news app): A digital news platform for regional news and information.
 - GodownWala (inventory): Stock, orders, billing and day-to-day operations for businesses that run a godown or warehouse.
-- Hospital Hub (health app): A digital platform that streamlines hospital and healthcare operations.
+- Hospital Hub (health app): A platform for running hospital and healthcare operations.
 - AP Dandora (news app): Timely regional news and updates from Andhra Pradesh.
 - Mee24 News (news app): Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper. https://mee24news.com/
 - MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/
@@ -62,7 +62,7 @@ Products JP & Co. designed and built for clients. All are live and in use. They 
 
 AZLogic Solutions (https://azlogicsolutions.com/), based in Mesa, Arizona, is JP & Co.'s core technology partner. It builds custom web and mobile software, AI agents, cloud and cybersecurity. The two companies work together on client projects.
 
-## How does a project with JP & Co. work?
+## How a project runs
 
 Four steps. Each one ends with something you can see, test and approve before the next one starts, so you always know what happens next, what you will receive and what we need from you.
 
@@ -146,7 +146,7 @@ We work with founders, small and mid-sized businesses and SaaS product teams. Ra
 
 [Read about the founder](https://www.jpandcotech.com/about/)
 
-## Why do teams choose JP & Co.?
+## Why clients pick JP & Co.
 
 ### You work with the founder
 
@@ -182,7 +182,7 @@ Yes. Projects run remotely, in English, with weekly written updates. We share mo
 
 Yes. Code goes into your repository, automations run on accounts in your name, and all designs and documentation are yours.
 
-### Who actually does the work?
+### Who does the work?
 
 Ram leads every project and is your point of contact from the scoping call to handover. If a project needs a specialist, such as an extra developer, we name them and their role in the written outline before work starts.
 

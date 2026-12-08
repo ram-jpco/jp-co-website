@@ -319,21 +319,6 @@
     });
   }
 
-  /* ---------------------------------------------------------- Scroll reveal */
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reduce) {
-    var targets = document.querySelectorAll('main .section .card, main .step-item, main .section-head, main .statement-band p');
-    if (targets.length) {
-      document.documentElement.classList.add('js-reveal');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      Array.prototype.forEach.call(targets, function (el) { el.classList.add('reveal'); io.observe(el); });
-    }
-  }
-
   /* ---------------------------------------------------------------- Footer */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());

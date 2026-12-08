@@ -350,7 +350,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card .arrow-link { margin-top: auto; padding-top: 20px; }
 .card-linked:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--control-border); }
 .card-linked .arrow-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.card-rule::before { content: ""; display: block; width: 1px; height: 32px; background: var(--gold); margin-bottom: 20px; }
+.card-rule::before { content: none; }
 
 /* Process steps */
 
@@ -685,9 +685,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .statement-band { background: var(--navy-deep); color: var(--ivory); padding-block: clamp(72px, 10vw, 128px); text-align: center; }
 .statement-band p { margin: 0 auto; max-width: 18ch; font-family: var(--font-serif); font-size: clamp(2.25rem, 5.5vw, 4.25rem); line-height: 1.1; color: var(--ivory); }
 .statement-band em { color: var(--gold); font-style: italic; }
-.js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.js-reveal .reveal.is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; transition: none; } }
 .product-icon-media { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 110% at 85% 12%, #16396A 0%, #041229 62%); }
 .product-icon-media img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
 .logo-plate { background: #FFFFFF; border-radius: 16px; padding: 22px 26px; width: min(72%, 260px); display: grid; place-items: center; box-shadow: 0 12px 32px rgb(0 0 0 / .35); }

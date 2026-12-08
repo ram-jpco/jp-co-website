@@ -36,7 +36,7 @@ Founders, small and mid-sized businesses, and SaaS product teams
 
 Eight, in news, local commerce, healthcare, inventory and careers
 
-## What does JP & Co. do?
+## Four services, one team
 
 Four services. Use one on its own or combine them. We recommend only what the problem needs.
 
@@ -66,7 +66,7 @@ Roadmaps and priorities grounded in what your users need and what your team can 
 
 Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
 
-## How does a project with JP & Co. work?
+## How a project runs
 
 Four steps. Each one ends with something you can see, test and approve before the next one starts, so you always know what happens next, what you will receive and what we need from you.
 
@@ -136,7 +136,7 @@ We watch how it performs in real use and refine it based on evidence.
 
 Share feedback from the people using it. Then we go back to Discover for the next release.
 
-## Why do teams choose JP & Co.?
+## Why clients pick JP & Co.
 
 ### You work with the founder
 
@@ -172,7 +172,7 @@ Yes. Projects run remotely, in English, with weekly written updates. We share mo
 
 Yes. Code goes into your repository, automations run on accounts in your name, and all designs and documentation are yours.
 
-### Who actually does the work?
+### Who does the work?
 
 Ram leads every project and is your point of contact from the scoping call to handover. If a project needs a specialist, such as an extra developer, we name them and their role in the written outline before work starts.
 

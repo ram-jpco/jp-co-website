@@ -50,4 +50,4 @@ A lower rate only helps if the project finishes. Most failed outsourcing project
 
 We are a technology company in Hyderabad, led by a product designer. A [Product Discovery Sprint](https://www.jpandcotech.com/packages/#discovery-sprint) gives you an agreed scope and a clickable prototype in two weeks. An [MVP Build](https://www.jpandcotech.com/packages/#mvp-build) takes eight to twelve weeks, with code in your repository from day one.
 
-[Book a scoping call](https://www.jpandcotech.com/contact/?package=discovery-sprint) and we will tell you honestly whether we are a good fit.
+[Book a scoping call](https://www.jpandcotech.com/contact/?package=discovery-sprint) and we will tell you whether we are a good fit.

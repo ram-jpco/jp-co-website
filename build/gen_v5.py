@@ -155,7 +155,8 @@ def arrow_link(label, href, sr=""):
 
 
 def eyebrow(text):
-    return f'<p class="eyebrow">{html.escape(text)}</p>' if text else ""
+    # Section labels removed site-wide (Dec 2026): they read as a template. Only the guide contents label stays.
+    return f'<p class="eyebrow">{html.escape(text)}</p>' if text == "On this page" else ""
 
 
 def section_head(h2, eb="", lead="", link=None, hid=None):
@@ -187,7 +188,7 @@ def cta_section(sec, page_service=None):
 def card_grid(items, cols, numbered=False, linked=False, cls=""):
     lis = []
     for n, (h3, body, link) in enumerate(items, 1):
-        num = f'<p class="card-num">{n:02d}</p>' if numbered else ""
+        num = ""
         ln = arrow_link(*link) if link else ""
         lis.append(f'<li><article class="card{" card-linked" if link else ""}{(" " + cls) if cls else ""}">{num}<h3>{inline(h3)}</h3>{body}{ln}</article></li>')
     return f'<ul class="grid grid-{cols}" role="list">{"".join(lis)}</ul>'
@@ -302,7 +303,7 @@ def page_hero(eb, h1, lead, crumbs=None):
     return f"""<section class="page-hero on-dark" aria-labelledby="page-title">
         <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/jp-co-hero-wave-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
         <div class="container page-hero-content">
-          {bc}<p class="eyebrow enter">{html.escape(eb)}</p>
+          {bc}
           <h1 id="page-title" class="enter enter-2">{inline(h1)}</h1>
           {leads}
         </div>
@@ -418,7 +419,7 @@ PRODUCTS = [
     ("godownwala", "GodownWala", "Inventory", "GW",
      "Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse."),
     ("hospital-hub", "Hospital Hub", "Health app", "HH",
-     "A digital platform that streamlines hospital and healthcare operations."),
+     "A platform for running hospital and healthcare operations."),
     ("ap-dandora", "AP Dandora", "News app", "AD",
      "A news platform focused on timely regional news and updates from Andhra Pradesh."),
     ("mee24news", "Mee24 News", "News app", "M24",
@@ -473,7 +474,7 @@ def product_cards(items, with_next=True):
     for n, (slug_, name, cat, mono, desc, *url) in items:
         cards.append(
             f'<li id="product-{slug_}"><article class="card product-card card-linked">'
-            f'<div class="product-media on-dark">{app_media(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
+            f'<div class="product-media on-dark">{app_media(slug_, name)}</div>'
             f'<div class="product-body"><p class="product-cat">{html.escape(cat)}</p><h3>{html.escape(name)}</h3>'
             f'<ul class="tag-list" role="list"><li>Design</li><li>Build</li></ul><p>{html.escape(desc)}</p>'
             + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
@@ -481,7 +482,7 @@ def product_cards(items, with_next=True):
             + '</div></article></li>')
     if with_next:
         cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
-                     f'<span class="product-num">{len(PRODUCTS) + 1:02d}</span><span class="next-plus">+</span></div>'
+                     f'<span class="next-plus">+</span></div>'
                      '<div class="product-body"><p class="product-cat">Your project</p><h3>Your app could be next</h3>'
                      '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
                      + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
@@ -533,7 +534,7 @@ def guides_tools():
     items = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
     items.append(("Is your workflow worth automating?", "<p>Ten yes-or-no questions about one task your team repeats. You get a score, what to fix first and which package fits. No email needed.</p>", ("Take the checklist", "/checklist/", "")))
     return (f'<section class="section" id="guides" aria-labelledby="guides-title"><div class="container">'
-            f'{section_head("Guides and tools for buyers", "Guides", "Plain answers to the questions businesses ask before hiring.", ("See all guides", "/guides/"), "guides-title")}'
+            f'{section_head("Guides and tools for buyers", "Guides", "Cost, timelines and what to check before you hire.", ("See all guides", "/guides/"), "guides-title")}'
             f'{card_grid(items, 3)}</div></section>')
 
 
@@ -578,13 +579,13 @@ def products_section():
         icon = f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{PRODUCT_ICON[cat]}</svg>'
         cards.append(
             f'<li id="product-{slug_}"><article class="card product-card card-linked">'
-            f'<div class="product-media on-dark">{app_media(slug_, name)}<span class="product-num" aria-hidden="true">{n:02d}</span></div>'
+            f'<div class="product-media on-dark">{app_media(slug_, name)}</div>'
             f'<div class="product-body"><p class="product-cat">Client project · {html.escape(cat)}</p><h3>{html.escape(name)}</h3><p>{html.escape(desc)}</p>'
             + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
                else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
             + '</div></article></li>')
     cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
-                 f'<span class="product-num">{len(PRODUCTS) + 1:02d}</span><span class="next-plus">+</span></div>'
+                 f'<span class="next-plus">+</span></div>'
                  '<div class="product-body"><p class="product-cat">Your project</p><h3>Your app could be next</h3>'
                  '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
                  + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
@@ -650,9 +651,9 @@ def home():
     p = parse("home")
     S = {x["h2"]: x for x in p["sections"]}
     glance = S["JP & Co. at a glance"]
-    services = S["What does JP & Co. do?"]
-    process = S["How does a project with JP & Co. work?"]
-    why = S["Why do teams choose JP & Co.?"]
+    services = S["Four services, one team"]
+    process = S["How a project runs"]
+    why = S["Why clients pick JP & Co."]
     questions = S["Questions about JP & Co."]
     close = p["sections"][-1]
     hero = f"""<section class="hero on-dark" aria-labelledby="hero-title">
@@ -693,7 +694,7 @@ def home():
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
                 f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
     return doc("index.html", "/", hero + proof_strip() + featured_work() + svc_html + proc_html + founder_intro() + why_html
-               + guides_tools() + faq(questions, alt=True) + statement_band() + quick_contact())
+               + guides_tools() + faq(questions, alt=True) + quick_contact())
 
 
 def services_hub():
@@ -788,7 +789,7 @@ def about():
     mp = paras(mission["blocks"])[0]
     card = ('<aside class="person-card on-dark" aria-label="Leadership">'
             '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
-            '<p class="eyebrow">Leadership</p><h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product designer · Engineering background</p><ul>'
+            '<h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product designer · Engineering background</p><ul>'
             '<li><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></li>'
             '<li><a href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">LinkedIn: in/uxram<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></aside>')
     mission_html = (f'<section class="section" aria-labelledby="mission-title"><div class="container split">'
@@ -956,7 +957,7 @@ def packages_page():
         _, body, link = pkg_card(k)
         meta = f'<p class="pkg-meta"><span>{html.escape(k["time"])}</span></p>'
         body = body.replace(meta, "", 1)
-        cards.append(f'<li id="{k["slug"]}"><article class="card"><p class="card-num">{n:02d}</p><div class="pkg-head"><h2 class="h3-like">{html.escape(k["name"])}</h2>{meta}</div>{body}'
+        cards.append(f'<li id="{k["slug"]}"><article class="card"><div class="pkg-head"><h2 class="h3-like">{html.escape(k["name"])}</h2>{meta}</div>{body}'
                      f'<div style="margin-top:auto;padding-top:24px">{btn(link[0], link[1])}</div></article></li>')
     grid = f'<section class="section" aria-label="Packages"><div class="container"><ul class="grid grid-2 pkg-grid" role="list">{"".join(cards)}</ul></div></section>'
     how = [("Scoping call", "<p>Thirty minutes to understand the problem, your tools and your data. If a package fits, we say which one.</p>", None),
