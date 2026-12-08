@@ -551,7 +551,7 @@ JR_SCENE = {
            '<g class="globe"><circle cx="100" cy="62" r="46"/><ellipse cx="100" cy="62" rx="46" ry="16"/><ellipse cx="100" cy="62" rx="18" ry="46"/><path d="M54 62h92"/></g>'
            '<g class="orbit o1"><ellipse cx="100" cy="66" rx="76" ry="18"/><circle class="sat s1" cx="0" cy="0" r="3"/></g>'
            '<g class="orbit o2"><ellipse cx="100" cy="66" rx="64" ry="24"/><circle class="sat s2" cx="0" cy="0" r="2.5"/></g>'
-           '<rect class="chip" x="34" y="44" width="132" height="38" rx="10"/><image class="chip-logo" href="/assets/brand/jp-co-lockup-on-dark.png" x="42" y="47" width="116" height="32" preserveAspectRatio="xMidYMid meet"/><path class="port" d="M34 63h-8M166 63h8"/></g>',
+           '<circle class="core-dot" cx="100" cy="62" r="5"/></g>',
     "flow": '<g class="sc-flow">'
            '<rect class="n n1" x="58" y="6" width="40" height="18" rx="5"/><rect class="n n2" x="8" y="34" width="40" height="18" rx="5"/><rect class="n n3" x="58" y="62" width="40" height="18" rx="5"/>'
            '<circle class="hub" cx="78" cy="43" r="4"/>'
@@ -572,11 +572,15 @@ JR_STAGES = [
 ]
 
 
+JR_LOGO = ('<picture class="jr-logo"><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" />'
+           '<img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture>')
+
+
 def journey():
     def ico(k):
         return f'<svg class="jr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SVG[k]}</svg>'
     cards = "".join(
-        f'<li class="jr-card jr-{k}" data-i="{i}"><div class="jr-glass">{ico(icon)}<h3 class="jr-title">{t}</h3><p class="jr-sub">{sub}</p>'
+        f'<li class="jr-card jr-{k}" data-i="{i}"><div class="jr-glass">{ico(icon)}<h3 class="jr-title">{t}</h3><p class="jr-sub">{sub}</p>{JR_LOGO if k == "core" else ""}'
         f'<svg class="jr-scene" viewBox="{vb}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SCENE[scene]}</svg></div>'
         f'<span class="jr-base" aria-hidden="true"></span></li>'
         for i, (k, icon, scene, t, sub, vb) in enumerate(JR_STAGES, 1))

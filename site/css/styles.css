@@ -1068,3 +1068,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .jr-core.is-on .chip-logo { opacity: 1; filter: drop-shadow(0 0 6px rgb(212 180 131 / .5)); }
 .sc-core .chip { fill: rgb(4 18 41 / .82); }
 .jr-core.is-on .sc-core .chip { fill: rgb(4 18 41 / .88); }
+.jr-logo { display: block; margin-top: 18px; }
+.jr-logo img { display: block; width: 132px; height: auto; opacity: .55; transition: opacity 900ms, filter 900ms; }
+.jr-core.is-on .jr-logo img { opacity: 1; filter: drop-shadow(0 0 8px rgb(212 180 131 / .35)); }
+.sc-core .core-dot { fill: currentColor; stroke: none; opacity: .5; transition: opacity 900ms; }
+.jr-core.is-on .core-dot { opacity: 1; filter: drop-shadow(0 0 6px rgb(212 180 131 / .8)); }
+@media (max-width: 899.98px) { .jr-logo { grid-column: 2; margin-top: 8px; } .jr-logo img { width: 112px; } }
+@media (max-width: 479.98px) { .jr-logo { grid-column: 1 / -1; justify-self: center; } }
