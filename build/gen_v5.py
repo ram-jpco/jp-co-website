@@ -798,22 +798,17 @@ def capabilities():
 
 def how_we_work():
     steps = [
-        ("01", "Discover", "Typically 1–2 weeks", "We map your tools, your data and the work that slows your team down, then agree what to improve first and how we will measure it."),
-        ("02", "Design", "Typically 1–3 weeks", "We decide what agents handle, what people approve, and how it fits your current screens and habits. You see a prototype before anything is built."),
-        ("03", "Integrate", "Typically 2–12 weeks", "We connect the intelligence layer to your existing systems in small, tested steps, with your team using it as we go."),
-        ("04", "Optimise", "From launch", "We track the numbers we agreed, tune the agents, and extend automation to the next workflow."),
+        ("01", "Discover", "1–2 weeks", "Map your tools and the work that slows your team down."),
+        ("02", "Design", "1–3 weeks", "Decide what agents handle and what people approve."),
+        ("03", "Integrate", "2–12 weeks", "Connect it to your systems in small, tested steps."),
+        ("04", "Optimise", "Ongoing", "Measure, tune, then move to the next workflow."),
     ]
-    items = "".join(f'<li class="how-step"><div class="how-top"><span class="how-num">{n}</span><span class="how-time">{tm}</span></div>'
-                    f'<h3>{h}</h3><p>{d}</p></li>' for n, h, tm, d in steps)
-    promises = [("A fixed price before work starts", "Agreed in writing after the scoping call."),
-                ("Nothing moves without you", "Each step ends with something you can see and approve."),
-                ("Your systems stay yours", "Code, accounts and documentation belong to you.")]
-    pr = "".join(f'<li><h3>{h}</h3><p>{d}</p></li>' for h, d in promises)
+    items = "".join(f'<li class="how-step"><span class="how-num">{n}</span><h3>{h}</h3><p>{d}</p><span class="how-time">{tm}</span></li>'
+                    for n, h, tm, d in steps)
     return (f'<section class="section how" id="process" aria-labelledby="how-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>04</span>How we work</p><h2 id="how-title">How a project runs.</h2>'
-            f'<p class="lead">Small steps, and each one ends with something you can see and approve. The price is fixed in writing before we start.</p></div>'
+            f'<p class="lead">Four steps. The price is fixed in writing before we start.</p></div>'
             f'<ol class="how-steps" role="list">{items}</ol>'
-            f'<ul class="how-promises" role="list">{pr}</ul>'
             f'<p class="how-more"><a class="arrow-link" href="/approach/">See the full process{ARROW}</a></p></div></section>')
 
 

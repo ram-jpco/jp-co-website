@@ -1100,3 +1100,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* All stages shown together; the pause button freezes every loop */
 .jr.is-frozen *, .jr.is-frozen *::before, .jr.is-frozen *::after { animation-play-state: paused !important; }
+
+/* How we work: lighter */
+.how .how-step h3 { margin-top: var(--s-3); font-size: clamp(1.5rem, 2vw, 1.875rem); }
+.how .how-step p { margin-top: var(--s-2); max-width: 26ch; }
+.how .how-time { display: inline-block; margin-top: var(--s-4); padding: 0; border: 0; background: none; font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+.how .how-more { margin-top: var(--s-7); }

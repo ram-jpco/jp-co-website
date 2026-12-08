@@ -54,16 +54,16 @@ Interfaces for AI-powered products and internal tools that people trust and actu
 
 Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver. Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
 
-## How we work: discover, integrate, optimise
+## How we work: how a project runs
 
-A clear path from the way you work today to the way it could work, with no rebuild in between.
+Four steps. The price is fixed in writing before we start.
 
-1. Discover (typically 1–2 weeks): we map your tools, your data and the work that slows your team down, then agree what to improve first and how we will measure it.
-2. Design (typically 1–3 weeks): we decide what agents handle, what people approve, and how it fits your current screens and habits. You see a prototype before anything is built.
-3. Integrate (typically 2–12 weeks): we connect the intelligence layer to your existing systems in small, tested steps, with your team using it as we go.
-4. Optimise (from launch): we track the numbers we agreed, tune the agents, and extend automation to the next workflow.
+1. Discover (1–2 weeks): map your tools and the work that slows your team down.
+2. Design (1–3 weeks): decide what agents handle and what people approve.
+3. Integrate (2–12 weeks): connect it to your systems in small, tested steps.
+4. Optimise (ongoing): measure, tune, then move to the next workflow.
 
-A fixed price before work starts, agreed in writing after the scoping call. Nothing moves without you: each step ends with something you can see and approve. Your systems stay yours: code, accounts and documentation belong to you. [See the full process](https://www.jpandcotech.com/approach/)
+[See the full process](https://www.jpandcotech.com/approach/)
 
 ## Business outcomes: value you can see, impact you can measure
 
