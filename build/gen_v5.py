@@ -559,8 +559,8 @@ JR_STAGES = [
 ]
 
 
-JR_LOGO = ('<picture class="jr-logo"><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" />'
-           '<img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture>')
+JR_LOGO = ('<picture class="jr-logo"><source srcset="/assets/brand/jp-co-wordmark-on-dark.webp" type="image/webp" />'
+           '<img src="/assets/brand/jp-co-wordmark-on-dark.png" width="298" height="124" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture>')
 
 
 def journey():
