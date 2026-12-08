@@ -319,6 +319,62 @@
     });
   }
 
+  /* ------------------------------------------------------------ Craft layer */
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header tucks away while reading down and returns on the way up.
+  var head = document.querySelector('.site-header');
+  if (head && !calm) {
+    var lastY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY;
+        var mb = document.querySelector('[aria-controls][aria-expanded]'); var menuOpen = (mb && mb.getAttribute('aria-expanded') === 'true') || head.contains(document.activeElement);
+        head.classList.toggle('is-tucked', !menuOpen && y > 480 && y > lastY + 4);
+        if (y < lastY - 4 || y < 480) head.classList.remove('is-tucked');
+        lastY = y; ticking = false;
+      });
+    }, { passive: true });
+    head.addEventListener('focusin', function () { head.classList.remove('is-tucked'); });
+  }
+
+  if (fine && !calm) {
+    // Pointer light on linked cards.
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.card-linked');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
+    // Primary buttons lean a few pixels toward the pointer.
+    Array.prototype.forEach.call(document.querySelectorAll('.hero .btn-primary, .header-cta, .quick-cta .btn-primary'), function (b) {
+      b.classList.add('is-magnetic');
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        var tx = ((e.clientX - r.left) / r.width - .5) * 8, ty = ((e.clientY - r.top) / r.height - .5) * 6;
+        b.style.setProperty('--tx', tx.toFixed(1) + 'px'); b.style.setProperty('--ty', ty.toFixed(1) + 'px');
+        b.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  // Local time in Hyderabad, for visitors working across time zones.
+  var clocks = document.querySelectorAll('[data-local-time]');
+  if (clocks.length && window.Intl) {
+    var fmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+    var tick = function () {
+      var t = fmt.format(new Date()).toUpperCase();
+      Array.prototype.forEach.call(clocks, function (c) { c.textContent = 'It\u2019s ' + t + ' in Hyderabad'; });
+    };
+    tick(); setInterval(tick, 30000);
+  }
+
   /* ---------------------------------------------------------------- Footer */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());

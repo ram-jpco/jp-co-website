@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: What the company does, its four services, how projects run and answers to common questions
 
-Content updated: 2026-12-08
+Content updated: 2026-12-09
 
 Source revision: 7f10f5d+local
 
@@ -14,6 +14,12 @@ We help founders and growing teams automate repetitive work, design clearer prod
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
+
+## Run a sample automation
+
+The homepage has an interactive sample of an inbox workflow. Pick a supplier invoice, a sales lead or a support request and run it: the message arrives, AI reads out the key details with a confidence score, anything unusual waits for a person to approve, and then it goes to the accounts sheet, the CRM or the help desk. The messages are samples and nothing is sent anywhere.
+
+[About AI workflow automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
 
 ## Four services, one team
 

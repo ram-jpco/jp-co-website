@@ -281,6 +281,7 @@ def footer():
             <li><a href="mailto:info@jpandcotech.com">{ICON["mail"]}info@jpandcotech.com</a></li>
             <li><a href="https://www.linkedin.com/company/jp-co-technologies/" target="_blank" rel="noopener noreferrer">{ICON["linkedin"]}LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><a href="/contact/">{ICON["pin"]}Hyderabad, Telangana, India</a></li>
+            <li class="local-time" data-local-time aria-live="off">Hyderabad, India (IST, UTC+5:30)</li>
           </ul></div>
         </div>
         <div class="footer-bottom">
@@ -499,6 +500,35 @@ def featured_work():
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
 
+def workflow_demo():
+    picks = "".join(
+        f'<label class="flow-chip"><input type="radio" name="flow-sample" value="{v}"{" checked" if i == 0 else ""} /><span>{l}</span></label>'
+        for i, (v, l) in enumerate([("invoice", "Supplier invoice"), ("lead", "Sales lead"), ("support", "Support request")]))
+    tick = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    node = f'<span class="flow-node" aria-hidden="true">{tick}</span>'
+    return (f'<section class="section flow-section" id="automation" aria-labelledby="flow-title"><div class="container">'
+            f'{section_head("Run a sample automation", "", "Pick a message that lands in an inbox. Watch the workflow read it, wait for a person to approve it, and send it where it belongs.", ("About AI workflow automation", "/services/ai-workflow-automation/"), "flow-title")}'
+            f'<div class="flow" id="flow-demo">'
+            f'<div class="flow-bar"><span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="flow-name">Inbox workflow</p>'
+            f'<p class="flow-status" data-status data-tone="idle" role="status">Ready</p></div>'
+            f'<div class="flow-grid">'
+            f'<div class="flow-in"><fieldset class="flow-pick"><legend>Pick a sample message</legend><div class="flow-chips">{picks}</div></fieldset>'
+            f'<article class="flow-msg" aria-label="Incoming message"><p class="flow-from"><span>From</span> <b data-msg-from>accounts@northwind-supplies.example</b></p>'
+            f'<p class="flow-subj" data-msg-subject>Invoice INV-2041 for November</p><p class="flow-body" data-msg-body>Hello, please find our invoice for 120 cartons delivered on 28 November. Total ₹48,600, due by 20 December.</p></article>'
+            f'<button type="button" class="btn btn-primary flow-run" data-run><span class="label">Run the workflow</span>{ARROW}</button>'
+            f'<p class="flow-note">Sample messages. Nothing is sent anywhere.</p></div>'
+            f'<ol class="flow-steps" role="list">'
+            f'<li data-step="receive" data-phase="waiting">{node}<div><h3>Receive</h3><p>The message arrives in a shared inbox.</p></div></li>'
+            f'<li data-step="read" data-phase="waiting">{node}<div><h3>Read with AI</h3><p>AI pulls out the details that matter.</p><dl class="flow-fields" data-fields></dl><p class="flow-conf tnum" data-confidence></p></div></li>'
+            f'<li data-step="check" data-phase="waiting">{node}<div><h3>A person checks</h3><p>Anything unusual waits for approval.</p><p class="flow-reason" data-reason></p>'
+            f'<button type="button" class="btn btn-primary flow-approve" data-approve hidden><span class="label">Approve</span>{ARROW}</button></div></li>'
+            f'<li data-step="deliver" data-phase="waiting">{node}<div><h3>Deliver</h3><p>It goes to the right place, and the team hears about it.</p>'
+            f'<ul class="flow-dests" role="list"><li data-dest="sheet">Accounts sheet</li><li data-dest="crm">CRM</li><li data-dest="desk">Help desk</li></ul></div></li>'
+            f'</ol>'
+            f'<div class="flow-log"><h3>Activity</h3><ol class="tnum" data-log aria-live="polite" role="list"></ol></div>'
+            f'</div></div></div><script src="/js/demo.js" defer></script></section>')
+
+
 def proof_strip():
     def item(p):
         s, n = p[0], p[1]
@@ -693,7 +723,7 @@ def home():
     wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
                 f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
-    return doc("index.html", "/", hero + proof_strip() + featured_work() + svc_html + proc_html + founder_intro() + why_html
+    return doc("index.html", "/", hero + proof_strip() + workflow_demo() + featured_work() + svc_html + proc_html + founder_intro() + why_html
                + guides_tools() + faq(questions, alt=True) + quick_contact())
 
 
