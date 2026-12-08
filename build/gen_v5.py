@@ -766,7 +766,7 @@ def home():
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
-    return doc("index.html", "/", hero + proof_strip() + vision_intro() + capabilities() + how_we_work() + outcomes() + quick_contact())
+    return doc("index.html", "/", hero + vision_intro() + capabilities() + how_we_work() + outcomes() + quick_contact())
 
 
 CAPS = [

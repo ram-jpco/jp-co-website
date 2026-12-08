@@ -18,8 +18,6 @@ We connect AI agents and automation to the software, teams and processes you alr
 
 [Book a scoping call](https://www.jpandcotech.com/#contact) · [See how it works](https://www.jpandcotech.com/#vision)
 
-Client apps we've built: Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWala, Hospital Hub and AP Dandora. Core partner: AZLogic Solutions.
-
 ## Our vision: don't rebuild your business. Reimagine what's possible.
 
 We believe businesses don't need to rebuild everything from scratch to embrace AI. They already have established software, tools, workflows, teams, and operational processes.
