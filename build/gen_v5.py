@@ -663,7 +663,7 @@ def quick_contact():
             f'<div class="field"><label for="contact-details">What would you like to improve?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
             f'<div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>'
             f'<p class="form-note">Used only to reply to you. See our <a href="/privacy/">Privacy Policy</a>.</p>'
-            f'<div><button type="submit" class="btn btn-primary"><span class="label">Book my scoping call</span>{ARROW}</button></div>'
+            f'<div><button type="submit" class="btn btn-primary"><span class="label">Book a scoping call</span>{ARROW}</button></div>'
             f'<div class="status" tabindex="-1" aria-live="polite"></div></form></div></div></section>')
 
 
@@ -759,8 +759,8 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-1080p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
-          <h1 id="hero-title" class="hero-title enter enter-2"><span>Intelligence for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">We connect AI agents and automation to the software, teams and processes you already have, so your business moves faster without starting over.</p>
+          <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
+          <p class="hero-lead enter enter-3">We connect AI agents and automation to the software and teams you already have. Based in Hyderabad, working with teams worldwide.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See how it works", "#vision", "secondary", False)}</div>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
@@ -788,7 +788,7 @@ def capabilities():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h3 class="cap-title">{t}</h3>'
         f'<div class="cap-body"><p>{d}</p><p class="cap-eg"><span>e.g.</span>{tags}</p></div>'
-        f'<a class="cap-link" href="/services/{sl}/" aria-label="Explore {t}"><span>Explore</span>{ARROW}</a></li>'
+        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
         for n, t, sl, d, tags in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>03</span>Capabilities</p><h2 id="caps-title">What we build.</h2>'

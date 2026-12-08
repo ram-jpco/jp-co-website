@@ -12,9 +12,9 @@ Source revision: homepage restructure, December 2026
 
 Built on vision. Driven by innovation.
 
-# Intelligence for the business you already run.
+# AI automation for the business you already run.
 
-We connect AI agents and automation to the software, teams and processes you already have, so your business moves faster without starting over.
+We connect AI agents and automation to the software and teams you already have. Based in Hyderabad, working with teams worldwide.
 
 [Book a scoping call](https://www.jpandcotech.com/#contact) · [See how it works](https://www.jpandcotech.com/#vision)
 
