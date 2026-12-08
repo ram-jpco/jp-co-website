@@ -568,7 +568,7 @@ JR_STAGES = [
     ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 170 80"),
     ("core", "node", "core", "Intelligence layer", "Agents and automation, added on top", "0 0 200 146"),
     ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 150 86"),
-    ("grow", "bars", "grow", "Business outcomes", "Faster, leaner, growing", "0 0 140 80"),
+    ("grow", "bars", "grow", "10× outcomes", "The goal on the work we automate", "0 0 140 80"),
 ]
 
 
