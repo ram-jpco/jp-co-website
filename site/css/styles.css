@@ -843,22 +843,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes jr-spin { to { transform: rotate(360deg); } }
 @keyframes jr-bob { to { transform: translate(2px, -3px); } }
 
-/* 3. Core: the intelligence layer powers up */
-.sc-core .globe { opacity: .35; transition: opacity 900ms; }
-.sc-core .orbit ellipse { opacity: .4; }
-.sc-core .pod { opacity: .35; transition: opacity 900ms, filter 900ms; }
-.sc-core .chip { fill: rgb(212 180 131 / .08); transition: fill 900ms, filter 900ms; }
-.sc-core .chip-t { fill: currentColor; stroke: none; font: 600 26px/1 var(--font-sans); letter-spacing: .02em; }
-.sc-core .sat { fill: currentColor; stroke: none; opacity: 0; }
-.sc-core .s1 { offset-path: path("M24 66a76 18 0 1 0 152 0a76 18 0 1 0 -152 0"); }
-.sc-core .s2 { offset-path: path("M36 66a64 24 0 1 0 128 0a64 24 0 1 0 -128 0"); }
-.jr-core.is-on .sat { opacity: 1; animation: jr-orbit 7s linear infinite; }
-.jr-core.is-on .s2 { animation-duration: 10s; animation-direction: reverse; }
-.jr-core.is-on .globe { opacity: .7; animation: jr-breathe 4s var(--ease-in-out) infinite alternate; }
-.jr-core.is-on .pod { opacity: 1; filter: drop-shadow(0 0 6px rgb(212 180 131 / .7)); }
-.jr-core.is-on .chip { fill: rgb(212 180 131 / .2); filter: drop-shadow(0 0 10px rgb(212 180 131 / .55)); }
-@keyframes jr-orbit { to { offset-distance: 100%; } }
-@keyframes jr-breathe { from { opacity: .5; } to { opacity: .85; } }
+/* 3. Core: a layer settles on top of the systems and wires into them */
+.sc-core .plate-b { fill: rgb(173 197 222 / .05); stroke: rgb(173 197 222 / .45); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.sc-core .tile { fill: rgb(127 178 229 / .16); stroke: var(--blue); stroke-width: 1; }
+.sc-core .top { opacity: .18; transform: translateY(-10px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); }
+.sc-core .plate-t { fill: rgb(212 180 131 / .1); stroke: var(--gold); stroke-width: 1.4; }
+.sc-core .mesh { stroke: var(--gold); stroke-width: .9; opacity: .55; }
+.sc-core .node { fill: var(--gold); stroke: none; }
+.sc-core .wire { stroke: var(--gold); stroke-width: 1; stroke-dasharray: 48; stroke-dashoffset: 48; opacity: .7; transition: stroke-dashoffset 700ms var(--ease-out); }
+.sc-core .pulse { fill: var(--ivory); stroke: none; opacity: 0; }
+.sc-core .tag { fill: var(--silver); stroke: none; font: 500 8px/1 var(--font-mono); }
+.sc-core .tag:not(.tag-b) { fill: var(--gold); opacity: 0; transition: opacity 500ms 700ms; }
+.jr-core.is-on .top { opacity: 1; transform: none; }
+.jr-core.is-on .wire { stroke-dashoffset: 0; transition-delay: 600ms; }
+.jr-core.is-on .w2 { transition-delay: 700ms; } .jr-core.is-on .w3 { transition-delay: 800ms; } .jr-core.is-on .w4 { transition-delay: 900ms; }
+.jr-core.is-on .tag { opacity: 1; }
+.jr-core.is-on .node { filter: drop-shadow(0 0 4px rgb(212 180 131 / .9)); animation: jr-node 2.4s var(--ease-in-out) infinite alternate; }
+.jr-core.is-on .node:nth-of-type(2) { animation-delay: .6s; } .jr-core.is-on .node:nth-of-type(3) { animation-delay: 1.2s; }
+.jr-core.is-on .pulse { animation: jr-pulse-v 1.6s var(--ease-in-out) 1.2s infinite; }
+.jr-core.is-on .p2 { animation-delay: 1.6s; animation-direction: reverse; } .jr-core.is-on .p3 { animation-delay: 2s; } .jr-core.is-on .p4 { animation-delay: 2.4s; animation-direction: reverse; }
+@keyframes jr-node { from { opacity: .6; } to { opacity: 1; } }
+@keyframes jr-pulse-v { 0% { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 
 /* 4. Transformation: four steps connect and run on their own */
 .sc-flow .rail-off { stroke: rgb(173 197 222 / .35); stroke-width: 1.2; stroke-dasharray: 2 4; }
