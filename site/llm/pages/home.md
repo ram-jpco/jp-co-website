@@ -29,20 +29,6 @@ We integrate AI-powered workflow automation, intelligent agents, and agentic ser
 
 Your existing ecosystem. Our intelligence. Exponential possibilities.
 
-## Keep your tools. Do 10× the work with them.
-
-You don't need new software. We connect AI agents to the email, accounts, sheets and chat you already use, so work that takes your team hours moves on its own.
-
-The homepage runs the same job two ways over a simulated morning (9:00 to 11:00 AM), on the same six tools. Example timings for a typical small business:
-
-- Order to invoice (email, ERP, stock sheet, credit check, invoice, team chat): 42 minutes each by hand, about 4 minutes with our agents. By 11:00 AM: 2 orders done by hand with 28 waiting, against 29 done with agents and none waiting.
-- New sales lead (web form, CRM, research, email reply, team chat, calendar): 36 minutes by hand, about 4 minutes with agents.
-- Support request (email, CRM, ERP, reply, tracker sheet, team chat): 30 minutes by hand, about 3 minutes with agents.
-
-A person still approves exceptions, such as a credit limit, a large-deal reply or a refund. No new tools for your team to learn. In the scoping call we time your real process, so you see your own numbers before you commit. Works with tools like Gmail, Outlook, Tally, Zoho, Google Sheets and WhatsApp.
-
-[See how we automate](https://www.jpandcotech.com/services/ai-workflow-automation/)
-
 ## Four services, one team
 
 Four services. Use one on its own or combine them. We recommend only what the problem needs.
