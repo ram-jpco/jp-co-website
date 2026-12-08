@@ -522,17 +522,69 @@ def featured_work():
 VISION_IMG = "/assets/vision/jp-co-ai-transformation-journey"
 
 
+JR_SVG = {
+    # small heading icons
+    "layers": '<path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+    "alert": '<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
+    "spark": '<path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/><path d="M18.5 16.5c.2 1.6 1 2.3 2.5 2.5-1.5.2-2.3.9-2.5 2.5-.2-1.6-1-2.3-2.5-2.5 1.5-.2 2.3-.9 2.5-2.5z"/>',
+    "bolt": '<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/>',
+    "bars": '<path d="M4 20.5h16"/><path d="M6 17v-3M10 17v-6M14 17v-8.5M18 17V5"/>',
+}
+JR_SCENE = {
+    "eco": '<g class="sc-eco">'
+           '<rect x="18" y="22" width="56" height="36" rx="4"/><path d="M12 62h68l-6 6H18z"/><rect class="led" x="24" y="28" width="22" height="3" rx="1.5"/><rect class="led l2" x="24" y="35" width="34" height="3" rx="1.5"/><rect class="led l3" x="24" y="42" width="16" height="3" rx="1.5"/>'
+           '<ellipse cx="104" cy="26" rx="18" ry="6"/><path d="M86 26v12c0 3.3 8 6 18 6s18-2.7 18-6V26"/><path d="M86 38v12c0 3.3 8 6 18 6s18-2.7 18-6V38"/>'
+           '<rect x="128" y="34" width="30" height="34" rx="4"/><circle cx="143" cy="46" r="5"/><path d="M134 62c1.5-4.5 5-6.5 9-6.5s7.5 2 9 6.5"/></g>',
+    "friction": '<g class="sc-fr">'
+           '<g class="papers"><path d="M22 58h54l4-6H26z"/><path class="p2" d="M24 50h54l4-6H28z"/><path class="p3" d="M26 42h54l4-6H30z"/><path class="p4" d="M28 34h54l4-6H32z"/><path class="p5" d="M30 26h54l4-6H34z"/></g>'
+           '<circle cx="124" cy="42" r="22"/><path class="hand-m" d="M124 42V27"/><path class="hand-h" d="M124 42h9"/><circle cx="124" cy="42" r="1.6" fill="currentColor"/>'
+           '<g class="fixed"><circle cx="124" cy="42" r="22"/><path d="m114 42 7 7 13-14"/></g></g>',
+    "core": '<g class="sc-core">'
+           '<ellipse class="pod p1" cx="100" cy="128" rx="92" ry="14"/><ellipse class="pod p2" cx="100" cy="118" rx="72" ry="11"/>'
+           '<g class="globe"><circle cx="100" cy="62" r="46"/><ellipse cx="100" cy="62" rx="46" ry="16"/><ellipse cx="100" cy="62" rx="18" ry="46"/><path d="M54 62h92"/></g>'
+           '<g class="orbit o1"><ellipse cx="100" cy="66" rx="76" ry="18"/><circle class="sat s1" cx="0" cy="0" r="3"/></g>'
+           '<g class="orbit o2"><ellipse cx="100" cy="66" rx="64" ry="24"/><circle class="sat s2" cx="0" cy="0" r="2.5"/></g>'
+           '<rect class="chip" x="72" y="40" width="56" height="48" rx="10"/><text class="chip-t" x="100" y="72" text-anchor="middle">AI</text></g>',
+    "flow": '<g class="sc-flow">'
+           '<rect class="n n1" x="58" y="6" width="40" height="18" rx="5"/><rect class="n n2" x="8" y="34" width="40" height="18" rx="5"/><rect class="n n3" x="58" y="62" width="40" height="18" rx="5"/>'
+           '<circle class="hub" cx="78" cy="43" r="4"/>'
+           '<path class="w w1" d="M78 24v15"/><path class="w w2" d="M48 43h26"/><path class="w w3" d="M78 47v15"/><path class="w w4" d="M82 43h30"/>'
+           '<path class="w w5" d="M98 15c22 0 34 6 34 20"/>'
+           '<rect class="n ok" x="112" y="30" width="30" height="26" rx="6"/><path class="tick" d="m120 43 5 5 9-10"/></g>',
+    "grow": '<g class="sc-grow">'
+            '<rect class="b b1" x="14" y="62" width="16" height="12" rx="2"/><rect class="b b2" x="38" y="54" width="16" height="20" rx="2"/><rect class="b b3" x="62" y="44" width="16" height="30" rx="2"/>'
+            '<rect class="b b4" x="86" y="32" width="16" height="42" rx="2"/><rect class="b b5" x="110" y="18" width="16" height="56" rx="2"/>'
+            '<path class="arrow" d="M10 56C40 50 70 40 96 24c10-6 20-12 34-18"/><path class="arrow-h" d="m120 4 12 2-4 11"/></g>',
+}
+JR_STAGES = [
+    ("eco", "layers", "eco", "Existing ecosystem", "Your software, data and teams", "0 0 170 80"),
+    ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 170 80"),
+    ("core", "spark", "core", "Intelligence integration", "JP &amp; Co. agents and automation", "0 0 200 146"),
+    ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 150 86"),
+    ("grow", "bars", "grow", "Business outcomes", "Faster, leaner, growing", "0 0 140 80"),
+]
+
+
+def journey():
+    def ico(k):
+        return f'<svg class="jr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SVG[k]}</svg>'
+    cards = "".join(
+        f'<li class="jr-card jr-{k}" data-i="{i}"><div class="jr-glass">{ico(icon)}<h3 class="jr-title">{t}</h3><p class="jr-sub">{sub}</p>'
+        f'<svg class="jr-scene" viewBox="{vb}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SCENE[scene]}</svg></div>'
+        f'<span class="jr-base" aria-hidden="true"></span></li>'
+        for i, (k, icon, scene, t, sub, vb) in enumerate(JR_STAGES, 1))
+    return (f'<div class="jr" id="jr" data-step="5">'
+            f'<canvas class="jr-canvas" aria-hidden="true"></canvas>'
+            f'<p class="jr-kicker" aria-hidden="true"><span>Integrate</span><i></i><span>Automate</span><i></i><span>Connect</span><i></i><span>Transform</span></p>'
+            f'<ol class="jr-cards" role="list" aria-label="How we transform a business, in five stages">{cards}</ol>'
+            f'<button type="button" class="jr-play" data-play aria-label="Pause the animation" hidden>'
+            f'<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+            f'<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5l7.5 4.5L4 11.5z" fill="currentColor"/></svg></button>'
+            f'</div>')
+
+
 def vision_intro():
-    base = SITE / VISION_IMG.lstrip("/")
-    png, webp = base.with_suffix(".png"), base.with_suffix(".webp")
-    if png.exists():
-        from PIL import Image
-        w, h = Image.open(png).size
-        src = f'<source srcset="{VISION_IMG}.webp" type="image/webp" />' if webp.exists() else ""
-        art = (f'<picture>{src}<img src="{VISION_IMG}.png" width="{w}" height="{h}" loading="lazy" decoding="async" '
-               f'alt="Your existing software, teams and processes stay in place while the JP &amp; Co. intelligence layer connects them, turning manual, disconnected work into connected workflows and faster outcomes." /></picture>')
-    else:
-        art = '<div class="vis-slot"><p>Illustration: jp_co._ai_transformation_journey.png</p></div>'
+    art = journey()
     pillars = [("01", "Preserve", "Keep the systems, tools, and workflows you already trust."),
                ("02", "Integrate", "Connect your ecosystem with intelligent agents and AI-powered automation."),
                ("03", "Amplify", "Unlock greater efficiency, productivity, and business growth.")]
@@ -545,7 +597,7 @@ def vision_intro():
             f'<p class="vis-mission">Our mission is to make what already exists work exponentially better.</p>'
             f'<p>We seamlessly integrate AI-powered workflow automation, intelligent agents, and agentic services into your existing ecosystem, eliminating operational friction, reducing repetitive work, connecting disconnected systems, and accelerating decision-making.</p>'
             f'</div></div>'
-            f'<figure class="vis-art" data-reveal style="--d:80ms">{art}<span class="vis-glow" aria-hidden="true"></span><span class="vis-sweep" aria-hidden="true"></span></figure>'
+            f'<div class="vis-art" data-reveal style="--d:80ms">{art}</div>'
             f'<ol class="vis-pillars" role="list">{pill}</ol>'
             f'<div class="vis-close" data-reveal><p class="vis-statement">Your existing ecosystem. <em>Our intelligence.</em><br />Exponential possibilities.</p>'
             f'<a class="btn btn-primary" href="#start"><span class="label">Transform your business</span>{ARROW}</a></div>'
