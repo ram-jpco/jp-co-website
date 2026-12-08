@@ -12,12 +12,12 @@
 /* ---------- 1. Colour tokens (v5 light) ---------- */
 :root {
   color-scheme: light;
-  --bg: #FBFAF7;
-  --surface: #F2EFE7;
-  --raised: #FFFFFF;
+  --bg: #FAFAFA;
+  --surface: #F5F5F5;
+  --raised: #FDFDFD;
   --text: #0B1F3B;
   --muted: #5B6470;
-  --border: #E3DED3;
+  --border: #E5E5E5;
   --control-border: #788391;
   --accent: #876022;
   --gold: #D4B483;
@@ -39,6 +39,8 @@
   --navy: #0B1F3B;
   --navy-deep: #041229;
   --ivory: #F8F5EB;
+  --paper-warm: #FFFDF7;
+  --paper-cool: #F9FAFB;
 
   /* Type */
   --font-serif: var(--font-sans);
@@ -180,7 +182,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- 5. Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  background: color-mix(in srgb, var(--paper-cool) 92%, transparent);
   -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
   border-bottom: 1px solid transparent;
   transition: border-color .3s var(--ease), background-color .3s var(--ease);
@@ -490,7 +492,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field .hint { margin-top: 4px; font-size: .875rem; color: var(--muted); }
 .field input, .field select, .field textarea {
   display: block; width: 100%; margin-top: 8px; min-height: 48px; padding: 12px 14px;
-  border: 1px solid var(--control-border); border-radius: 8px; background: var(--bg); color: var(--text);
+  border: 1px solid var(--control-border); border-radius: 8px; background: var(--paper-cool); color: var(--text);
   transition: border-color .2s, box-shadow .2s;
 }
 .field textarea { resize: vertical; min-height: 150px; }
@@ -771,7 +773,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* ---------- Our vision (homepage) ---------- */
-.section.vis { background: var(--ivory); --vis-blue: #397DBA; --vis-silver: #ADC5DE; }
+.section.vis { background: var(--paper-warm); --vis-blue: #397DBA; --vis-silver: #ADC5DE; }
 .vis-head { display: grid; gap: var(--s-6); align-items: start; }
 .vis-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--s-4); }
 .vis-eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
