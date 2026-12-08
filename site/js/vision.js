@@ -48,7 +48,7 @@
     ['09:41:14', 'outcome', 'done in minutes \u00b7 1 exception sent to a person']
   ];
   var logEl = jr.querySelector('[data-log]'), hudStage = jr.querySelector('[data-hud-stage]'), hudClock = jr.querySelector('[data-hud-clock]');
-  var runStart = performance.now();
+  var runStart = performance.now(), logIdx = 0;
   function setLog(n) {
     if (!logEl) return;
     var l = LOG[Math.max(0, Math.min(LOG.length - 1, n))];
@@ -56,15 +56,14 @@
     logEl.querySelector('.k').textContent = l[1];
     logEl.querySelector('.v').textContent = l[2];
     logEl.classList.remove('is-swap'); void logEl.offsetWidth; logEl.classList.add('is-swap');
-    if (hudStage) hudStage.textContent = 'stage ' + n + '/5';
+    if (hudStage) hudStage.textContent = '5 stages \u00b7 live';
   }
   function tickClock(now) {
     if (hudClock) hudClock.textContent = 't+' + ((now - runStart) / 1000).toFixed(1).padStart(4, '0') + 's';
   }
 
   function setStep(n) {
-    if (n === 0) runStart = performance.now();
-    setLog(n);
+    setLog(logIdx);
     step = n;
     jr.setAttribute('data-step', String(n));
     Array.prototype.forEach.call(cards, function (c, i) {
@@ -72,7 +71,8 @@
       c.classList.toggle('is-on', k <= n);
       c.classList.toggle('is-now', k === n);
     });
-    cards[1] && cards[1].classList.toggle('is-fixed', n >= 3);
+    cards[1] && cards[1].classList.remove('is-fixed');
+    Array.prototype.forEach.call(cards, function (c) { c.classList.remove('is-now'); });
   }
 
   /* geometry: one axis the light travels along, with marks at each panel */
@@ -204,10 +204,10 @@
     clearTimeout(timer);
     if (!playing || !inView) return;
     timer = setTimeout(function () {
-      if (step >= 5) { particles = []; setStep(0); }
-      else setStep(step + 1);
+      logIdx = (logIdx + 1) % LOG.length;
+      setLog(logIdx);
       next();
-    }, DWELL[step === 5 ? 6 : step]);
+    }, 2600);
   }
   function start() {
     if (!raf && playing && inView) { last = performance.now(); raf = requestAnimationFrame(frame); }
@@ -229,7 +229,7 @@
     return;
   }
 
-  setStep(0);
+  setStep(5);
   playing = true;
   playBtn.hidden = false;
   playBtn.addEventListener('click', function () {
@@ -237,6 +237,7 @@
     jr.classList.toggle('is-paused', !playing);
     playBtn.setAttribute('aria-label', playing ? 'Pause the animation' : 'Play the animation');
     playing ? start() : stop();
+    jr.classList.toggle('is-frozen', !playing);
   });
   new IntersectionObserver(function (entries) {
     inView = entries[0].isIntersecting;

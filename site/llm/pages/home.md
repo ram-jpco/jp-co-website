@@ -26,7 +26,7 @@ Our mission is to make what already exists work exponentially better.
 
 We integrate AI-powered workflow automation, intelligent agents, and agentic services into your existing ecosystem, eliminating operational friction, reducing repetitive work, connecting disconnected systems, and accelerating decision-making.
 
-The section shows a five-stage animation: existing ecosystem (your software, data and teams), operational friction (manual steps, waiting, rework), intelligence integration (JP & Co. agents and automation), transformation (connected, autonomous workflows) and 10× outcomes, the goal on the work we automate. The existing ecosystem stays in place throughout; the friction clears once the intelligence layer is connected.
+The section shows five stages side by side, with data flowing through them: existing ecosystem (your software, data and teams), operational friction (manual steps, waiting, rework), intelligence integration (JP & Co. agents and automation), transformation (connected, autonomous workflows) and 10× outcomes, the goal on the work we automate. Your existing systems stay in place throughout.
 
 - Preserve: keep the systems, tools, and workflows you already trust.
 - Integrate: connect your ecosystem with intelligent agents and AI-powered automation.

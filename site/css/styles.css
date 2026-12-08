@@ -1097,3 +1097,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .jr-core.is-on .core-dot { opacity: 1; filter: drop-shadow(0 0 6px rgb(212 180 131 / .8)); }
 @media (max-width: 899.98px) { .jr-logo { grid-column: 2; margin-top: 8px; } .jr-logo img { width: 84px; } }
 @media (max-width: 479.98px) { .jr-logo { grid-column: 1 / -1; justify-self: center; } }
+
+/* All stages shown together; the pause button freezes every loop */
+.jr.is-frozen *, .jr.is-frozen *::before, .jr.is-frozen *::after { animation-play-state: paused !important; }
