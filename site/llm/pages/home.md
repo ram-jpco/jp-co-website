@@ -15,6 +15,20 @@ We help founders and growing teams automate repetitive work, design clearer prod
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 
 
+## Our vision: don't rebuild your business. Reimagine what's possible.
+
+We believe businesses don't need to rebuild everything from scratch to embrace AI. They already have established software, tools, workflows, teams, and operational processes.
+
+Our mission is to make what already exists work exponentially better.
+
+We integrate AI-powered workflow automation, intelligent agents, and agentic services into your existing ecosystem, eliminating operational friction, reducing repetitive work, connecting disconnected systems, and accelerating decision-making.
+
+- Preserve: keep the systems, tools, and workflows you already trust.
+- Integrate: connect your ecosystem with intelligent agents and AI-powered automation.
+- Amplify: greater efficiency, productivity, and business growth.
+
+Your existing ecosystem. Our intelligence. Exponential possibilities.
+
 ## Keep your tools. Do 10× the work with them.
 
 You don't need new software. We connect AI agents to the email, accounts, sheets and chat you already use, so work that takes your team hours moves on its own.
@@ -26,8 +40,6 @@ The homepage runs the same job two ways over a simulated morning (9:00 to 11:00 
 - Support request (email, CRM, ERP, reply, tracker sheet, team chat): 30 minutes by hand, about 3 minutes with agents.
 
 A person still approves exceptions, such as a credit limit, a large-deal reply or a refund. No new tools for your team to learn. In the scoping call we time your real process, so you see your own numbers before you commit. Works with tools like Gmail, Outlook, Tally, Zoho, Google Sheets and WhatsApp.
-
-Your existing ecosystem. Our intelligence. Exponentially better outcomes.
 
 [See how we automate](https://www.jpandcotech.com/services/ai-workflow-automation/)
 

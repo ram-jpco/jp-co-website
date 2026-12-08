@@ -558,6 +558,39 @@ def uc_icon(k):
     return f'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{UC_ICONS[k]}</svg>'
 
 
+VISION_IMG = "/assets/vision/jp-co-ai-transformation-journey"
+
+
+def vision_intro():
+    base = SITE / VISION_IMG.lstrip("/")
+    png, webp = base.with_suffix(".png"), base.with_suffix(".webp")
+    if png.exists():
+        from PIL import Image
+        w, h = Image.open(png).size
+        src = f'<source srcset="{VISION_IMG}.webp" type="image/webp" />' if webp.exists() else ""
+        art = (f'<picture>{src}<img src="{VISION_IMG}.png" width="{w}" height="{h}" loading="lazy" decoding="async" '
+               f'alt="Your existing software, teams and processes stay in place while the JP &amp; Co. intelligence layer connects them, turning manual, disconnected work into connected workflows and faster outcomes." /></picture>')
+    else:
+        art = '<div class="vis-slot"><p>Illustration: jp_co._ai_transformation_journey.png</p></div>'
+    pillars = [("01", "Preserve", "Keep the systems, tools, and workflows you already trust."),
+               ("02", "Integrate", "Connect your ecosystem with intelligent agents and AI-powered automation."),
+               ("03", "Amplify", "Unlock greater efficiency, productivity, and business growth.")]
+    pill = "".join(f'<li data-reveal style="--d:{i * 140}ms"><span class="vis-num">{n}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(pillars))
+    return (f'<section class="section vis" id="vision" aria-labelledby="vision-title"><div class="container">'
+            f'<div class="vis-head">'
+            f'<div data-reveal><p class="vis-eyebrow">Our vision</p><h2 id="vision-title">Don’t rebuild your business.<br />Reimagine what’s possible.</h2></div>'
+            f'<div class="vis-copy" data-reveal style="--d:120ms">'
+            f'<p>We believe businesses don’t need to rebuild everything from scratch to embrace AI. They already have established software, tools, workflows, teams, and operational processes.</p>'
+            f'<p class="vis-mission">Our mission is to make what already exists work exponentially better.</p>'
+            f'<p>We seamlessly integrate AI-powered workflow automation, intelligent agents, and agentic services into your existing ecosystem, eliminating operational friction, reducing repetitive work, connecting disconnected systems, and accelerating decision-making.</p>'
+            f'</div></div>'
+            f'<figure class="vis-art" data-reveal style="--d:80ms">{art}<span class="vis-glow" aria-hidden="true"></span><span class="vis-sweep" aria-hidden="true"></span></figure>'
+            f'<ol class="vis-pillars" role="list">{pill}</ol>'
+            f'<div class="vis-close" data-reveal><p class="vis-statement">Your existing ecosystem. <em>Our intelligence.</em><br />Exponential possibilities.</p>'
+            f'<a class="btn btn-primary" href="#start"><span class="label">Transform your business</span>{ARROW}</a></div>'
+            f'</div><script src="/js/vision.js" defer></script></section>')
+
+
 def usecase_section():
     data = [{**u, "steps": [{"ico": uc_icon(i), "name": n, "act": a, "man": m, "ai": x} for i, n, a, m, x in u["steps"]]} for u in USECASES]
     data_json = json.dumps({"cases": data, "icons": {"person": uc_icon("person"), "spark": uc_icon("spark")}}, ensure_ascii=False).replace("</", "<\\/")
@@ -579,7 +612,7 @@ def usecase_section():
             f'<li><b>0</b><span>new tools for your team to learn</span></li></ul>'
             f'<p class="uc-foot">Example timings for a typical small business. In the scoping call we time your real process, so you see your own numbers before you commit. Works with tools like Gmail, Outlook, Tally, Zoho, Google Sheets and WhatsApp.</p>'
             f'</div>'
-            f'<p class="uc-motto">Your existing ecosystem. <em>Our intelligence.</em> Exponentially better outcomes.</p>'
+            
             f'</div><script type="application/json" id="uc-data">{data_json}</script><script src="/js/usecase.js" defer></script></section>')
 
 
@@ -777,7 +810,7 @@ def home():
     wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
     why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
                 f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
-    return doc("index.html", "/", hero + proof_strip() + usecase_section() + svc_html + proc_html + founder_intro() + why_html
+    return doc("index.html", "/", hero + proof_strip() + vision_intro() + usecase_section() + svc_html + proc_html + founder_intro() + why_html
                + guides_tools() + faq(questions, alt=True) + quick_contact())
 
 
