@@ -1063,3 +1063,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .jr-log .v { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .jr-live i { animation: none; } }
+
+.sc-core .chip-logo { opacity: .55; transition: opacity 900ms, filter 900ms; }
+.jr-core.is-on .chip-logo { opacity: 1; filter: drop-shadow(0 0 6px rgb(212 180 131 / .5)); }
