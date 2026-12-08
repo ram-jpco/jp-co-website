@@ -1024,3 +1024,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-tagline, .footer-brand p { letter-spacing: -.01em; }
 .proof-names li { font-weight: 500; letter-spacing: -.01em; }
 .hero-title { font-weight: 500; letter-spacing: -.04em; line-height: 1.02; }
+
+/* ---------- Engineer's details ---------- */
+.sec-index { display: flex; align-items: baseline; gap: 14px; margin-bottom: var(--s-5); font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); }
+.sec-index span { color: var(--accent); }
+.sec-index::after { content: ""; flex: 1; max-width: 120px; height: 1px; background: var(--border); transform: translateY(-.3em); }
+.on-dark .sec-index { color: #9FB0C3; }
+.on-dark .sec-index span { color: var(--gold); }
+.on-dark .sec-index::after { background: #2C4159; }
+
+.cap-eg { margin-top: var(--s-4); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; font-size: .875rem; color: var(--text); max-width: 46ch; }
+.cap-eg span { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); padding-top: .15em; }
+
+.out-metrics { font-family: var(--font-mono); font-size: .875rem; line-height: 1.8; color: var(--ivory); }
+.out-metrics i { font-style: normal; color: var(--gold); margin: 0 .35em; }
+
+.build-stamp { font-family: var(--font-mono); font-size: .75rem; color: rgb(248 245 235 / .55); }
+
+/* Journey HUD + run log */
+.jr-hud { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-family: var(--font-mono); font-size: .75rem; color: var(--silver); }
+.jr-live { display: inline-flex; align-items: center; gap: 8px; color: var(--ivory); }
+.jr-live i { width: 7px; height: 7px; border-radius: 50%; background: #5FD08A; box-shadow: 0 0 0 3px rgb(95 208 138 / .18); }
+.jr:not(.is-paused) .jr-live i { animation: jr-pulse 1.6s var(--ease-in-out) infinite; }
+@keyframes jr-pulse { 50% { box-shadow: 0 0 0 6px rgb(95 208 138 / 0); } }
+.jr-hud [data-hud-clock] { margin-left: auto; font-variant-numeric: tabular-nums; }
+.jr-log { position: relative; z-index: 1; margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 18px; font-family: var(--font-mono); font-size: .8125rem; color: var(--silver); }
+.jr-log time { color: rgb(173 197 222 / .6); font-variant-numeric: tabular-nums; }
+.jr-log .k { color: var(--gold); min-width: 9ch; }
+.jr-log .v { color: var(--ivory); }
+.jr-log.is-swap .v { animation: jr-type 500ms steps(20, end) both; }
+@keyframes jr-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.sc-core .chip-t { font: 600 15px/1 var(--font-mono); letter-spacing: 0; }
+.sc-core .port { opacity: .6; }
+@media (max-width: 599.98px) {
+  .jr-log { grid-template-columns: auto minmax(0, 1fr); font-size: .75rem; }
+  .jr-log .v { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .jr-live i { animation: none; } }

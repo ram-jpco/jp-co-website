@@ -39,7 +39,32 @@
   var step = 5, timer = null, raf = null, playing = false, inView = false, t0 = performance.now();
   var W = 0, H = 0, dpr = 1, vertical = false, axis = {}, particles = [];
 
+  var LOG = [
+    ['09:41:02', 'inbox', '12 new items \u00b7 3 tools \u00b7 4 people'],
+    ['09:41:02', 'systems', 'gmail, tally, sheets, whatsapp \u00b7 all unchanged'],
+    ['09:41:05', 'friction', 'invoice waiting 2 days \u00b7 retyped by hand into tally'],
+    ['09:41:08', 'agent', 'connected to existing tools \u00b7 no migration'],
+    ['09:41:11', 'workflow', 'invoice \u2192 read \u2192 checked \u2192 entered \u2192 team notified'],
+    ['09:41:14', 'outcome', 'done in minutes \u00b7 1 exception sent to a person']
+  ];
+  var logEl = jr.querySelector('[data-log]'), hudStage = jr.querySelector('[data-hud-stage]'), hudClock = jr.querySelector('[data-hud-clock]');
+  var runStart = performance.now();
+  function setLog(n) {
+    if (!logEl) return;
+    var l = LOG[Math.max(0, Math.min(LOG.length - 1, n))];
+    logEl.querySelector('time').textContent = l[0];
+    logEl.querySelector('.k').textContent = l[1];
+    logEl.querySelector('.v').textContent = l[2];
+    logEl.classList.remove('is-swap'); void logEl.offsetWidth; logEl.classList.add('is-swap');
+    if (hudStage) hudStage.textContent = 'stage ' + n + '/5';
+  }
+  function tickClock(now) {
+    if (hudClock) hudClock.textContent = 't+' + ((now - runStart) / 1000).toFixed(1).padStart(4, '0') + 's';
+  }
+
   function setStep(n) {
+    if (n === 0) runStart = performance.now();
+    setLog(n);
     step = n;
     jr.setAttribute('data-step', String(n));
     Array.prototype.forEach.call(cards, function (c, i) {
@@ -164,6 +189,7 @@
     var t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     render(t, dt);
+    tickClock(now);
     if (playing && inView) raf = requestAnimationFrame(frame);
   }
   function render(t, dt) {
@@ -198,6 +224,7 @@
 
   if (calm || !('IntersectionObserver' in window)) {
     setStep(5);
+    if (hudClock) hudClock.textContent = 't+08.9s';
     render(1.2, 0);
     return;
   }

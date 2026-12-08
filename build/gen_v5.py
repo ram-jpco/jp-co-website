@@ -284,6 +284,13 @@ def header(active):
       </nav>"""
 
 
+import subprocess as _sp
+try:
+    BUILD = _sp.run(["git", "rev-parse", "--short", "HEAD"], cwd=str(SITE.parent), capture_output=True, text=True).stdout.strip() or "local"
+except Exception:
+    BUILD = "local"
+
+
 def footer():
     explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in [("/", "Home")] + NAV[:4] + [("/approach/", "Approach"), ("/about/", "About"), ("/contact/", "Contact")])
     svc = "".join(f'<li><a href="/services/{s}/">{html.escape(n)}</a></li>' for s, n in SERVICES)
@@ -304,7 +311,7 @@ def footer():
           </ul></div>
         </div>
         <div class="footer-bottom">
-          <p>© <span data-year>2026</span> JP &amp; Co. Technologies. All rights reserved.</p>
+          <p>© <span data-year>2026</span> JP &amp; Co. Technologies. All rights reserved.</p><p class="build-stamp">Designed and built by hand in Hyderabad · Set in Geist · build {BUILD}</p>
           <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · Hyderabad, Telangana, India</p>
         </div>
       </div>
@@ -526,7 +533,7 @@ JR_SVG = {
     # small heading icons
     "layers": '<path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
     "alert": '<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
-    "spark": '<path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/><path d="M18.5 16.5c.2 1.6 1 2.3 2.5 2.5-1.5.2-2.3.9-2.5 2.5-.2-1.6-1-2.3-2.5-2.5 1.5-.2 2.3-.9 2.5-2.5z"/>',
+    "node": '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2.5V7M12 17v4.5M2.5 12H7M17 12h4.5"/>',
     "bolt": '<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/>',
     "bars": '<path d="M4 20.5h16"/><path d="M6 17v-3M10 17v-6M14 17v-8.5M18 17V5"/>',
 }
@@ -544,7 +551,7 @@ JR_SCENE = {
            '<g class="globe"><circle cx="100" cy="62" r="46"/><ellipse cx="100" cy="62" rx="46" ry="16"/><ellipse cx="100" cy="62" rx="18" ry="46"/><path d="M54 62h92"/></g>'
            '<g class="orbit o1"><ellipse cx="100" cy="66" rx="76" ry="18"/><circle class="sat s1" cx="0" cy="0" r="3"/></g>'
            '<g class="orbit o2"><ellipse cx="100" cy="66" rx="64" ry="24"/><circle class="sat s2" cx="0" cy="0" r="2.5"/></g>'
-           '<rect class="chip" x="72" y="40" width="56" height="48" rx="10"/><text class="chip-t" x="100" y="72" text-anchor="middle">AI</text></g>',
+           '<rect class="chip" x="68" y="42" width="64" height="44" rx="8"/><text class="chip-t" x="100" y="69" text-anchor="middle">JP&amp;Co</text><path class="port" d="M68 54h-8M68 74h-8M132 54h8M132 74h8"/></g>',
     "flow": '<g class="sc-flow">'
            '<rect class="n n1" x="58" y="6" width="40" height="18" rx="5"/><rect class="n n2" x="8" y="34" width="40" height="18" rx="5"/><rect class="n n3" x="58" y="62" width="40" height="18" rx="5"/>'
            '<circle class="hub" cx="78" cy="43" r="4"/>'
@@ -557,9 +564,9 @@ JR_SCENE = {
             '<path class="arrow" d="M10 56C40 50 70 40 96 24c10-6 20-12 34-18"/><path class="arrow-h" d="m120 4 12 2-4 11"/></g>',
 }
 JR_STAGES = [
-    ("eco", "layers", "eco", "Existing ecosystem", "Your software, data and teams", "0 0 170 80"),
+    ("eco", "layers", "eco", "Your systems", "The software, data and teams you have", "0 0 170 80"),
     ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 170 80"),
-    ("core", "spark", "core", "Intelligence integration", "JP &amp; Co. agents and automation", "0 0 200 146"),
+    ("core", "node", "core", "Intelligence layer", "Agents and automation, added on top", "0 0 200 146"),
     ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 150 86"),
     ("grow", "bars", "grow", "Business outcomes", "Faster, leaner, growing", "0 0 140 80"),
 ]
@@ -575,8 +582,9 @@ def journey():
         for i, (k, icon, scene, t, sub, vb) in enumerate(JR_STAGES, 1))
     return (f'<div class="jr" id="jr" data-step="5">'
             f'<canvas class="jr-canvas" aria-hidden="true"></canvas>'
-            f'<p class="jr-kicker" aria-hidden="true"><span>Integrate</span><i></i><span>Automate</span><i></i><span>Connect</span><i></i><span>Transform</span></p>'
-            f'<ol class="jr-cards" role="list" aria-label="How we transform a business, in five stages">{cards}</ol>'
+            f'<div class="jr-hud" aria-hidden="true"><span class="jr-live"><i></i>agent run</span><span data-hud-stage>stage 0/5</span><span data-hud-clock>t+00.0s</span></div>'
+            f'<ol class="jr-cards" role="list" aria-label="How a business changes, in five stages">{cards}</ol>'
+            f'<p class="jr-log" data-log aria-hidden="true"><time>09:41:02</time><span class="k">inbox</span><span class="v">12 new items · 3 tools · 4 people</span></p>'
             f'<button type="button" class="jr-play" data-play aria-label="Pause the animation" hidden>'
             f'<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
             f'<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5l7.5 4.5L4 11.5z" fill="currentColor"/></svg></button>'
@@ -585,22 +593,22 @@ def journey():
 
 def vision_intro():
     art = journey()
-    pillars = [("01", "Preserve", "Keep the systems, tools, and workflows you already trust."),
-               ("02", "Integrate", "Connect your ecosystem with intelligent agents and AI-powered automation."),
-               ("03", "Amplify", "Unlock greater efficiency, productivity, and business growth.")]
+    pillars = [("01", "Keep", "Your software, data and workflows stay where they are. Nothing to migrate, nothing to retrain."),
+               ("02", "Connect", "We wire agents and automations into those tools. Anything unusual still goes to a person."),
+               ("03", "Grow", "The same team gets through more work, faster, with fewer mistakes.")]
     pill = "".join(f'<li data-reveal style="--d:{i * 140}ms"><span class="vis-num">{n}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(pillars))
     return (f'<section class="section vis" id="vision" aria-labelledby="vision-title"><div class="container">'
             f'<div class="vis-head">'
-            f'<div data-reveal><p class="vis-eyebrow">Our vision</p><h2 id="vision-title">Don’t rebuild your business.<br />Reimagine what’s possible.</h2></div>'
+            f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Don’t rebuild your business.<br />Reimagine what’s possible.</h2></div>'
             f'<div class="vis-copy" data-reveal style="--d:120ms">'
-            f'<p>We believe businesses don’t need to rebuild everything from scratch to embrace AI. They already have established software, tools, workflows, teams, and operational processes.</p>'
-            f'<p class="vis-mission">Our mission is to make what already exists work exponentially better.</p>'
-            f'<p>We seamlessly integrate AI-powered workflow automation, intelligent agents, and agentic services into your existing ecosystem, eliminating operational friction, reducing repetitive work, connecting disconnected systems, and accelerating decision-making.</p>'
+            f'<p>Most businesses don’t need new software to use AI. They already have tools that work, people who know the job, and processes that took years to get right.</p>'
+            f'<p class="vis-mission">What slows them down is the gaps in between: data copied from one system to another, approvals chased over chat, emails waiting for someone to read them.</p>'
+            f'<p>We close those gaps. We connect AI agents and automation to the tools you already use, so routine work moves on its own and your team spends its time on decisions.</p>'
             f'</div></div>'
             f'<div class="vis-art" data-reveal style="--d:80ms">{art}</div>'
             f'<ol class="vis-pillars" role="list">{pill}</ol>'
-            f'<div class="vis-close" data-reveal><p class="vis-statement">Your existing ecosystem. <em>Our intelligence.</em><br />Exponential possibilities.</p>'
-            f'<a class="btn btn-primary" href="#contact"><span class="label">Transform your business</span>{ARROW}</a></div>'
+            f'<div class="vis-close" data-reveal><p class="vis-statement">Your systems. <em>Our intelligence.</em><br />Much better results.</p>'
+            f'<a class="btn btn-primary" href="#contact"><span class="label">Talk to us about your setup</span>{ARROW}</a></div>'
             f'</div><script src="/js/vision.js" defer></script></section>')
 
 
@@ -654,7 +662,7 @@ ENDPOINT = "https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usj
 def quick_contact():
     req = '<span class="req" aria-hidden="true">*</span>'
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
-            f'<div><p class="home-eyebrow">Contact and consultation</p><h2 id="start-title">Let’s look at how your business runs today.</h2>'
+            f'<div><p class="sec-index"><span>06</span>Contact</p><h2 id="start-title">Let’s look at how your business runs today.</h2>'
             f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us about your tools and the work that slows your team down, and we’ll show you where intelligence fits. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
             f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written outline with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
@@ -772,28 +780,28 @@ def home():
 CAPS = [
     ("01", "AI agents and workflow automation", "ai-workflow-automation",
      "Agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions.",
-     ["AI agents", "Workflow automation", "Integrations"]),
+     "Supplier invoices read from email and entered into Tally, with anything over ₹25,000 sent to a person for approval."),
     ("02", "Integration and software engineering", "saas-software-engineering",
      "Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts.",
-     ["APIs and connectors", "Internal tools", "MVPs and SaaS"]),
+     "Your CRM, billing and support desk working from one customer record instead of three."),
     ("03", "Product design and UX", "product-design-ux",
      "Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems.",
-     ["UX audits", "Prototypes", "Design systems"]),
+     "An approval screen your finance team can clear between meetings, on a phone."),
     ("04", "Product and AI strategy", "product-strategy",
      "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver.",
-     ["AI roadmap", "Discovery", "Prioritisation"]),
+     "A one-page plan that ranks your automation ideas by effort and payoff."),
 ]
 
 
 def capabilities():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h3 class="cap-title">{t}</h3>'
-        f'<div class="cap-body"><p>{d}</p><ul class="cap-tags" role="list">{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>'
+        f'<div class="cap-body"><p>{d}</p><p class="cap-eg"><span>e.g.</span>{tags}</p></div>'
         f'<a class="cap-link" href="/services/{sl}/" aria-label="Explore {t}"><span>Explore</span>{ARROW}</a></li>'
         for n, t, sl, d, tags in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
-            f'<div class="home-head"><p class="home-eyebrow">Our capabilities</p><h2 id="caps-title">AI agents, automation and the engineering behind them.</h2>'
-            f'<p class="lead">Use one capability or combine them. Every one is built around the tools you already run.</p></div>'
+            f'<div class="home-head"><p class="sec-index"><span>03</span>Capabilities</p><h2 id="caps-title">What we build.</h2>'
+            f'<p class="lead">Four kinds of work, often combined in one project. All of it fits around the tools you already run.</p></div>'
             f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
 
 
@@ -811,8 +819,8 @@ def how_we_work():
                 ("Your systems stay yours", "Code, accounts and documentation belong to you.")]
     pr = "".join(f'<li><h3>{h}</h3><p>{d}</p></li>' for h, d in promises)
     return (f'<section class="section how" id="process" aria-labelledby="how-title"><div class="container">'
-            f'<div class="home-head"><p class="home-eyebrow">How we work</p><h2 id="how-title">Discover, integrate, optimise.</h2>'
-            f'<p class="lead">A clear path from the way you work today to the way it could work, with no rebuild in between.</p></div>'
+            f'<div class="home-head"><p class="sec-index"><span>04</span>How we work</p><h2 id="how-title">How a project runs.</h2>'
+            f'<p class="lead">Small steps, and each one ends with something you can see and approve. The price is fixed in writing before we start.</p></div>'
             f'<ol class="how-steps" role="list">{items}</ol>'
             f'<ul class="how-promises" role="list">{pr}</ul>'
             f'<p class="how-more"><a class="arrow-link" href="/approach/">See the full process{ARROW}</a></p></div></section>')
@@ -826,10 +834,10 @@ def outcomes():
     items = "".join(f'<li data-out><span class="out-mark" aria-hidden="true"></span><h3>{h}</h3><p>{d}</p></li>' for h, d in outs)
     measures = ["Hours per task", "Turnaround time", "Error rate", "Volume handled", "Cost per transaction"]
     return (f'<section class="section band-dark on-dark outcomes" id="outcomes" aria-labelledby="out-title"><div class="container">'
-            f'<div class="home-head"><p class="home-eyebrow">Business outcomes</p><h2 id="out-title">Value you can see, impact you can measure.</h2>'
-            f'<p class="lead">We agree the numbers before we build, track them after launch, and show you what changed.</p></div>'
+            f'<div class="home-head"><p class="sec-index"><span>05</span>Outcomes</p><h2 id="out-title">What changes when it works.</h2>'
+            f'<p class="lead">We agree what to measure before we build, then check it after launch. These are the changes we aim for.</p></div>'
             f'<ul class="out-grid" role="list">{items}</ul>'
-            f'<div class="out-measure"><p class="out-label">What we measure with you</p><ul class="out-chips" role="list">{"".join(f"<li>{m}</li>" for m in measures)}</ul>'
+            f'<div class="out-measure"><p class="out-label">Measured with you</p><p class="out-metrics">{" <i>/</i> ".join(measures)}</p>'
             f'<p class="out-note">Results depend on your workflow, your data and how much of it we automate. We set targets with you, never for you.</p></div>'
             f'</div></section>')
 
