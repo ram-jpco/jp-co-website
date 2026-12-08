@@ -4,16 +4,21 @@ Canonical: [JP & Co. Technologies: overview](https://www.jpandcotech.com/)
 
 Locale: en-IN
 
-Purpose: What the company does, its four services, how projects run and answers to common questions
+Purpose: Our vision, what we do, how we work, the outcomes we aim for and how to start
 
 Content updated: 2026-12-09
 
-Source revision: 7f10f5d+local
+Source revision: homepage restructure, December 2026
 
-We help founders and growing teams automate repetitive work, design clearer products and build software that lasts.
+Built on vision. Driven by innovation.
 
-[Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
+# Intelligence for the business you already run.
 
+We connect AI agents and automation to the software, teams and processes you already have, so your business moves faster without starting over.
+
+[Book a scoping call](https://www.jpandcotech.com/#contact) · [See how it works](https://www.jpandcotech.com/#vision)
+
+Client apps we've built: Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWala, Hospital Hub and AP Dandora. Core partner: AZLogic Solutions.
 
 ## Our vision: don't rebuild your business. Reimagine what's possible.
 
@@ -31,181 +36,54 @@ The section shows a five-stage animation: existing ecosystem (your software, dat
 
 Your existing ecosystem. Our intelligence. Exponential possibilities.
 
-## Four services, one team
+## Our capabilities: AI agents, automation and the engineering behind them
 
-Four services. Use one on its own or combine them. We recommend only what the problem needs.
+Use one capability or combine them. Every one is built around the tools you already run.
 
-[See our services](https://www.jpandcotech.com/services/)
+### AI agents and workflow automation
 
-### AI & Workflow Automation
+Agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions. Details: [https://www.jpandcotech.com/services/ai-workflow-automation/](https://www.jpandcotech.com/services/ai-workflow-automation/)
 
-We map how work moves through your team, then automate the repetitive steps. AI reads and sorts where it helps, and a person reviews the result.
+### Integration and software engineering
 
-Details: [https://www.jpandcotech.com/services/ai-workflow-automation/](https://www.jpandcotech.com/services/ai-workflow-automation/)
+Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts. Details: [https://www.jpandcotech.com/services/saas-software-engineering/](https://www.jpandcotech.com/services/saas-software-engineering/)
 
-### Product Design & UX
+### Product design and UX
 
-Audits, flows, prototypes and design systems that make products easier to understand, use and extend.
+Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems. Details: [https://www.jpandcotech.com/services/product-design-ux/](https://www.jpandcotech.com/services/product-design-ux/)
 
-Details: [https://www.jpandcotech.com/services/product-design-ux/](https://www.jpandcotech.com/services/product-design-ux/)
+### Product and AI strategy
 
-### SaaS & Software Engineering
+Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver. Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
 
-MVPs, web applications and SaaS foundations, with readable code and documentation your team can maintain.
+## How we work: discover, integrate, optimise
 
-Details: [https://www.jpandcotech.com/services/saas-software-engineering/](https://www.jpandcotech.com/services/saas-software-engineering/)
+A clear path from the way you work today to the way it could work, with no rebuild in between.
 
-### Product Strategy
+1. Discover (typically 1–2 weeks): we map your tools, your data and the work that slows your team down, then agree what to improve first and how we will measure it.
+2. Design (typically 1–3 weeks): we decide what agents handle, what people approve, and how it fits your current screens and habits. You see a prototype before anything is built.
+3. Integrate (typically 2–12 weeks): we connect the intelligence layer to your existing systems in small, tested steps, with your team using it as we go.
+4. Optimise (from launch): we track the numbers we agreed, tune the agents, and extend automation to the next workflow.
 
-Roadmaps and priorities grounded in what your users need and what your team can realistically deliver.
+A fixed price before work starts, agreed in writing after the scoping call. Nothing moves without you: each step ends with something you can see and approve. Your systems stay yours: code, accounts and documentation belong to you. [See the full process](https://www.jpandcotech.com/approach/)
 
-Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
+## Business outcomes: value you can see, impact you can measure
 
-## Apps we've built for clients
+We agree the numbers before we build, track them after launch, and show you what changed.
 
-Products JP & Co. designed and built for clients. All are live and in use. They are client-owned, not JP & Co. products.
+- Faster execution: work moves the moment it arrives, instead of waiting in someone's inbox.
+- Lower operational overhead: fewer hours spent copying, chasing and checking between systems.
+- Fewer errors: data is entered once and passed along, not retyped at every step.
+- Room to grow: handle more orders, leads and requests without adding headcount at the same rate.
 
-- Andhrapatham (news app): A digital news platform for regional news and information.
-- GodownWala (inventory): Stock, orders, billing and day-to-day operations for businesses that run a godown or warehouse.
-- Hospital Hub (health app): A platform for running hospital and healthcare operations.
-- AP Dandora (news app): Timely regional news and updates from Andhra Pradesh.
-- Mee24 News (news app): Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper. https://mee24news.com/
-- MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/
-- LiveBreak (news app): A personalised news feed with local and topic feeds, short video clips, groups and reader-submitted stories. https://livebreak.co/
-- CareerCova (careers): Job listings, career guidance, resume and interview tools, and study-abroad support. https://careercova.com/
+What we measure with you: hours per task, turnaround time, error rate, volume handled and cost per transaction. Results depend on your workflow, your data and how much of it we automate. We set targets with you, never for you.
 
-## Core partner
+## Contact and consultation: let's look at how your business runs today
 
-AZLogic Solutions (https://azlogicsolutions.com/), based in Mesa, Arizona, is JP & Co.'s core technology partner. It builds custom web and mobile software, AI agents, cloud and cybersecurity. The two companies work together on client projects.
+Book a free scoping call. Tell us about your tools and the work that slows your team down, and we'll show you where intelligence fits. Prefer email? Write to info@jpandcotech.com.
 
-## How a project runs
+1. We reply by email to set up a call.
+2. A 30-minute scoping call about your tools and workflows.
+3. A written outline with a fixed price.
 
-Four steps. Each one ends with something you can see, test and approve before the next one starts, so you always know what happens next, what you will receive and what we need from you.
-
-[See the full process](https://www.jpandcotech.com/approach/)
-
-### Discover
-
-Typically 1–2 weeks
-
-We learn how the work really runs: the people, the tools, the data and the constraints.
-
-**You receive**
-
-- A written problem statement and scope
-- Key risks and open questions
-- An estimate for the next step
-
-**Your part**
-
-Two or three conversations, and access to the people who run the process.
-
-### Design
-
-Typically 1–3 weeks
-
-We design the flows, screens and system, and prototype the riskiest parts first.
-
-**You receive**
-
-- Flows, wireframes or a clickable prototype
-- The technical approach
-- The agreed scope for the build
-
-**Your part**
-
-Review sessions and feedback on the prototype.
-
-### Build
-
-Typically 2–12 weeks
-
-We build in small increments you can try as we go, with testing at every stage.
-
-**You receive**
-
-- Working software or automations
-- Weekly written updates
-- Documentation and handover notes
-
-**Your part**
-
-Try each release and tell us what to change.
-
-### Improve
-
-From launch
-
-We watch how it performs in real use and refine it based on evidence.
-
-**You receive**
-
-- A short review of what is working and what is not
-- A prioritised list of next steps
-- Fixes during the support period
-
-**Your part**
-
-Share feedback from the people using it. Then we go back to Discover for the next release.
-
-What stays the same at every step:
-
-- A fixed price before work starts: we agree it in writing after the scoping call. Larger custom builds get it after discovery.
-- Nothing moves on without you: each step ends with something you approve before the next begins.
-- Changes agreed in writing: if scope, time or budget needs to change, we agree it first.
-
-## Led by the founder, from first call to handover
-
-JP & Co. was founded by Lakshmi Narayana (Ram), a product designer with industry experience across B2B, B2C and AI SaaS products, and an engineering background.
-
-We work with founders, small and mid-sized businesses and SaaS product teams. Ram leads every project himself, and engineering is done with our core partner AZLogic Solutions or named specialists.
-
-[Read about the founder](https://www.jpandcotech.com/about/)
-
-## Why clients pick JP & Co.
-
-### You work with the founder
-
-A product designer with an engineering background leads every project from the first call to handover. Nobody hands you over to an account manager.
-
-### Fixed scope, fixed price
-
-You get the scope, timeline and price in writing before any work starts. If something needs to change, we agree it first.
-
-### Design and engineering together
-
-The same team designs the flows and builds them, so less gets lost between the mockup and the working product.
-
-### You own everything
-
-Code sits in your repository and tools run on accounts in your name from day one. You get documentation at handover.
-
-## Questions about JP & Co.
-
-### How much does a project cost?
-
-Prices depend on your tools, data and scope, so we confirm them after a short scoping call. You then get a written outline with a fixed price before any work starts. For typical market ranges, see [our guide to AI workflow automation costs](https://www.jpandcotech.com/guides/ai-automation-cost/).
-
-### How long does a project take?
-
-Most packages take two to six weeks. A UX audit or a product discovery sprint takes two weeks, an AI workflow pilot two to three weeks, and an MVP build eight to twelve weeks.
-
-### Do you work with clients outside India?
-
-Yes. Projects run remotely, in English, with weekly written updates. We share most of the working day with the Middle East, three to four hours with the UK and Europe, and hold calls in the US morning.
-
-### Do I own the code and designs?
-
-Yes. Code goes into your repository, automations run on accounts in your name, and all designs and documentation are yours.
-
-### Who does the work?
-
-Ram leads every project and is your point of contact from the scoping call to handover. If a project needs a specialist, such as an extra developer, we name them and their role in the written outline before work starts.
-
-### What if it doesn't work?
-
-Every step ends with something you can review, so problems show up early, while they are still small and quick to fix. If the scoping call shows we are not the right fit, we say so.
-
-## Start a project with a scoping call. Tell us what you need and we will reply.
-
-[Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
+[Use the full enquiry form](https://www.jpandcotech.com/contact/)

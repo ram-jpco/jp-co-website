@@ -4,10 +4,9 @@ SITE = __import__('os').path.join(__import__('os').path.dirname(__import__('os')
 SRC = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'content','home.md')
 O = 'https://www.jpandcotech.com'
 md = open(SRC).read()
-faq_part = md.split('## Questions about JP & Co.')[1].split('\n## ')[0]
-qs = re.findall(r'### (.+?)\n\n(.+?)(?=\n\n### |\Z)', faq_part.strip() + '\n', re.S)
+qs = []
 strip = lambda t: re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t.strip())
-faq = {"@type": "FAQPage", "@id": O + "/#faq", "mainEntity": [{"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qs]}
+faq = None and {"@type": "FAQPage", "@id": O + "/#faq", "mainEntity": [{"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qs]}
 svc = [("AI & Workflow Automation", "ai-workflow-automation"), ("Product Design & UX", "product-design-ux"),
        ("SaaS & Software Engineering", "saas-software-engineering"), ("Product Strategy", "product-strategy")]
 items = {"@type": "ItemList", "@id": O + "/#services", "name": "Services offered by JP & Co. Technologies",
@@ -23,9 +22,9 @@ def rep(m):
             n['contactPoint'] = {"@type": "ContactPoint", "contactType": "sales", "email": "info@jpandcotech.com", "availableLanguage": ["English"]}
         if n.get('@type') == 'WebPage' and n.get('@id') == O + '/#webpage':
             n['mainEntity'] = {"@id": O + "/#organization"}
-            n['hasPart'] = [{"@id": O + "/#faq"}, {"@id": O + "/#services"}]
-    g += [faq, items]
+            n['hasPart'] = [{"@id": O + "/#services"}]
+    g += [items]
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 h = re.sub(r'<script type="application/ld\+json">(.*?)</script>', rep, h, count=1, flags=re.S)
 open(SITE, 'w').write(h)
-print(len(qs), 'FAQs')
+print('home schema: services list, no FAQ')

@@ -51,5 +51,5 @@ Use that document's cited sources and canonical page; if the requested informati
 
 ## Optional
 
-- [Homepage](https://www.jpandcotech.com/): The human-readable site.
+- [Homepage](https://www.jpandcotech.com/): Our vision of adding AI agents and automation to the systems a business already runs, our capabilities, how we work, the outcomes we measure, and how to book a scoping call.
 - [XML sitemap](https://www.jpandcotech.com/sitemap.xml): Canonical HTML URLs for search engines.

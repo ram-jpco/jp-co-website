@@ -1,8 +1,8 @@
 Built on vision. Driven by innovation.
 
-# AI automation, product design and software studio
+# Intelligence for the business you already run.
 
-We help founders and growing teams automate repetitive work, design clearer products and build software that lasts.
+We connect AI agents and automation to the software, teams and processes you already have, so your business moves faster without starting over.
 
 [Book a scoping call](https://www.jpandcotech.com/contact/) · [See our packages](https://www.jpandcotech.com/packages/)
 

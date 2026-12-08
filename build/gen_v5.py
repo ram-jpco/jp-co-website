@@ -600,7 +600,7 @@ def vision_intro():
             f'<div class="vis-art" data-reveal style="--d:80ms">{art}</div>'
             f'<ol class="vis-pillars" role="list">{pill}</ol>'
             f'<div class="vis-close" data-reveal><p class="vis-statement">Your existing ecosystem. <em>Our intelligence.</em><br />Exponential possibilities.</p>'
-            f'<a class="btn btn-primary" href="#start"><span class="label">Transform your business</span>{ARROW}</a></div>'
+            f'<a class="btn btn-primary" href="#contact"><span class="label">Transform your business</span>{ARROW}</a></div>'
             f'</div><script src="/js/vision.js" defer></script></section>')
 
 
@@ -653,18 +653,18 @@ ENDPOINT = "https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usj
 
 def quick_contact():
     req = '<span class="req" aria-hidden="true">*</span>'
-    return (f'<section class="section section-alt" id="start" aria-labelledby="start-title"><div class="container split">'
-            f'<div>{eyebrow("Start a project")}<h2 id="start-title">Tell us what you need.</h2>'
-            f'<p class="lead" style="margin-top:20px">Every project starts with a free scoping call. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
-            f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
+    return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
+            f'<div><p class="home-eyebrow">Contact and consultation</p><h2 id="start-title">Let’s look at how your business runs today.</h2>'
+            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us about your tools and the work that slows your team down, and we’ll show you where intelligence fits. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
+            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written outline with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'
             f'<div class="form-row"><div class="field"><label for="contact-name">Name{req}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-invalid="false" /></div>'
             f'<div class="field"><label for="contact-email">Email{req}</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-invalid="false" /></div></div>'
-            f'<div class="field"><label for="contact-details">What do you need help with?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
+            f'<div class="field"><label for="contact-details">What would you like to improve?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
             f'<div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>'
             f'<p class="form-note">Used only to reply to you. See our <a href="/privacy/">Privacy Policy</a>.</p>'
-            f'<div><button type="submit" class="btn btn-primary"><span class="label">Send message</span>{ARROW}</button></div>'
+            f'<div><button type="submit" class="btn btn-primary"><span class="label">Book my scoping call</span>{ARROW}</button></div>'
             f'<div class="status" tabindex="-1" aria-live="polite"></div></form></div></div></section>')
 
 
@@ -754,52 +754,84 @@ def process_timeline(process):
 
 def home():
     p = parse("home")
-    S = {x["h2"]: x for x in p["sections"]}
-    glance = S["JP & Co. at a glance"]
-    services = S["Four services, one team"]
-    process = S["How a project runs"]
-    why = S["Why clients pick JP & Co."]
-    questions = S["Questions about JP & Co."]
-    close = p["sections"][-1]
     hero = f"""<section class="hero on-dark" aria-labelledby="hero-title">
         <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/jp-co-hero-wave-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
         <video id="hero-video" class="hero-media" aria-hidden="true" hidden muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-1080p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
-          <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation,</span> <span>product design and</span> <span>software studio</span></h1>
-          <p class="hero-lead enter enter-3">{inline(p["lead"][0])}</p>
-          <div class="actions enter enter-4">{btn("Book a scoping call", "/contact/")}{btn("See our packages", "/packages/", "secondary", False)}</div>
+          <h1 id="hero-title" class="hero-title enter enter-2"><span>Intelligence for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
+          <p class="hero-lead enter enter-3">We connect AI agents and automation to the software, teams and processes you already have, so your business moves faster without starting over.</p>
+          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See how it works", "#vision", "secondary", False)}</div>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
-    gb = glance["blocks"]
-    rows, i = [], 0
-    while i < len(gb):
-        if gb[i][0] == "dt" and i + 1 < len(gb):
-            rows.append(f'<div><dt>{html.escape(gb[i][1])}</dt><dd>{inline(gb[i + 1][1])}</dd></div>')
-            i += 2
-            continue
-        i += 1
-    gp = [b[1] for b in gb if b[0] == "p"][0]
-    gl = first(gb, "links")
-    glance_html = (f'<section class="section" id="at-a-glance" aria-labelledby="glance-title"><div class="container split">'
-                   f'<div class="sticky">{eyebrow("Who we are")}<h2 id="glance-title">{inline(glance["h2"])}</h2>'
-                   f'<p class="lead" style="margin-top:20px">{inline(gp)}</p><div style="margin-top:20px">{arrow_link(*gl[0])}</div></div>'
-                   f'<dl class="facts">{"".join(rows)}</dl></div></section>')
-    items = []
-    for (slugname, name), (h, b) in zip(SERVICES, [g for g in groups(services["blocks"]) if g[0]]):
-        body = "".join(f"<p>{inline(x)}</p>" for x in paras(b) if not x.startswith("Details:"))
-        items.append((h, body, ("See what’s included", f"/services/{slugname}/", f"about {name}")))
-    svc_html = (f'<section class="section" id="services" aria-labelledby="services-title"><div class="container">'
-                f'{section_head(services["h2"], "Services", paras(services["blocks"])[0], ("See our services", "/services/"), "services-title")}'
-                f'{card_grid(items, 4, numbered=True)}</div></section>')
-    proc_html = process_compact(process)
-    wy = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(why["blocks"]) if h]
-    why_html = (f'<section class="section" id="why" aria-labelledby="why-title"><div class="container">'
-                f'{section_head(why["h2"], "Why JP & Co.", hid="why-title")}{card_grid(wy, 4, cls="card-rule")}</div></section>')
-    return doc("index.html", "/", hero + proof_strip() + vision_intro() + svc_html + proc_html + founder_intro() + why_html
-               + guides_tools() + faq(questions, alt=True) + quick_contact())
+    return doc("index.html", "/", hero + proof_strip() + vision_intro() + capabilities() + how_we_work() + outcomes() + quick_contact())
+
+
+CAPS = [
+    ("01", "AI agents and workflow automation", "ai-workflow-automation",
+     "Agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions.",
+     ["AI agents", "Workflow automation", "Integrations"]),
+    ("02", "Integration and software engineering", "saas-software-engineering",
+     "Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts.",
+     ["APIs and connectors", "Internal tools", "MVPs and SaaS"]),
+    ("03", "Product design and UX", "product-design-ux",
+     "Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems.",
+     ["UX audits", "Prototypes", "Design systems"]),
+    ("04", "Product and AI strategy", "product-strategy",
+     "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver.",
+     ["AI roadmap", "Discovery", "Prioritisation"]),
+]
+
+
+def capabilities():
+    rows = "".join(
+        f'<li class="cap-row"><span class="cap-num">{n}</span><h3 class="cap-title">{t}</h3>'
+        f'<div class="cap-body"><p>{d}</p><ul class="cap-tags" role="list">{"".join(f"<li>{x}</li>" for x in tags)}</ul></div>'
+        f'<a class="cap-link" href="/services/{sl}/" aria-label="Explore {t}"><span>Explore</span>{ARROW}</a></li>'
+        for n, t, sl, d, tags in CAPS)
+    return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
+            f'<div class="home-head"><p class="home-eyebrow">Our capabilities</p><h2 id="caps-title">AI agents, automation and the engineering behind them.</h2>'
+            f'<p class="lead">Use one capability or combine them. Every one is built around the tools you already run.</p></div>'
+            f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
+
+
+def how_we_work():
+    steps = [
+        ("01", "Discover", "Typically 1–2 weeks", "We map your tools, your data and the work that slows your team down, then agree what to improve first and how we will measure it."),
+        ("02", "Design", "Typically 1–3 weeks", "We decide what agents handle, what people approve, and how it fits your current screens and habits. You see a prototype before anything is built."),
+        ("03", "Integrate", "Typically 2–12 weeks", "We connect the intelligence layer to your existing systems in small, tested steps, with your team using it as we go."),
+        ("04", "Optimise", "From launch", "We track the numbers we agreed, tune the agents, and extend automation to the next workflow."),
+    ]
+    items = "".join(f'<li class="how-step"><div class="how-top"><span class="how-num">{n}</span><span class="how-time">{tm}</span></div>'
+                    f'<h3>{h}</h3><p>{d}</p></li>' for n, h, tm, d in steps)
+    promises = [("A fixed price before work starts", "Agreed in writing after the scoping call."),
+                ("Nothing moves without you", "Each step ends with something you can see and approve."),
+                ("Your systems stay yours", "Code, accounts and documentation belong to you.")]
+    pr = "".join(f'<li><h3>{h}</h3><p>{d}</p></li>' for h, d in promises)
+    return (f'<section class="section how" id="process" aria-labelledby="how-title"><div class="container">'
+            f'<div class="home-head"><p class="home-eyebrow">How we work</p><h2 id="how-title">Discover, integrate, optimise.</h2>'
+            f'<p class="lead">A clear path from the way you work today to the way it could work, with no rebuild in between.</p></div>'
+            f'<ol class="how-steps" role="list">{items}</ol>'
+            f'<ul class="how-promises" role="list">{pr}</ul>'
+            f'<p class="how-more"><a class="arrow-link" href="/approach/">See the full process{ARROW}</a></p></div></section>')
+
+
+def outcomes():
+    outs = [("Faster execution", "Work moves the moment it arrives, instead of waiting in someone’s inbox."),
+            ("Lower operational overhead", "Fewer hours spent copying, chasing and checking between systems."),
+            ("Fewer errors", "Data is entered once and passed along, not retyped at every step."),
+            ("Room to grow", "Handle more orders, leads and requests without adding headcount at the same rate.")]
+    items = "".join(f'<li data-out><span class="out-mark" aria-hidden="true"></span><h3>{h}</h3><p>{d}</p></li>' for h, d in outs)
+    measures = ["Hours per task", "Turnaround time", "Error rate", "Volume handled", "Cost per transaction"]
+    return (f'<section class="section band-dark on-dark outcomes" id="outcomes" aria-labelledby="out-title"><div class="container">'
+            f'<div class="home-head"><p class="home-eyebrow">Business outcomes</p><h2 id="out-title">Value you can see, impact you can measure.</h2>'
+            f'<p class="lead">We agree the numbers before we build, track them after launch, and show you what changed.</p></div>'
+            f'<ul class="out-grid" role="list">{items}</ul>'
+            f'<div class="out-measure"><p class="out-label">What we measure with you</p><ul class="out-chips" role="list">{"".join(f"<li>{m}</li>" for m in measures)}</ul>'
+            f'<p class="out-note">Results depend on your workflow, your data and how much of it we automate. We set targets with you, never for you.</p></div>'
+            f'</div></section>')
 
 
 def services_hub():

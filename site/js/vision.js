@@ -16,6 +16,18 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-reveal]'), function (el) { rio.observe(el); });
   }
 
+  /* outcome lines draw in as the cards arrive */
+  var outs = document.querySelectorAll('[data-out]');
+  if (outs.length) {
+    if (calm || !('IntersectionObserver' in window)) Array.prototype.forEach.call(outs, function (o) { o.classList.add('is-in'); });
+    else {
+      var oio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e, i) { if (e.isIntersecting) { var el = e.target; setTimeout(function () { el.classList.add('is-in'); }, 120 * Array.prototype.indexOf.call(outs, el)); oio.unobserve(el); } });
+      }, { threshold: 0.4 });
+      Array.prototype.forEach.call(outs, function (o) { oio.observe(o); });
+    }
+  }
+
   /* ---------- journey ---------- */
   var jr = document.getElementById('jr');
   if (!jr) return;
