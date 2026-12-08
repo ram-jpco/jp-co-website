@@ -551,7 +551,7 @@ JR_SCENE = {
            '<g class="globe"><circle cx="100" cy="62" r="46"/><ellipse cx="100" cy="62" rx="46" ry="16"/><ellipse cx="100" cy="62" rx="18" ry="46"/><path d="M54 62h92"/></g>'
            '<g class="orbit o1"><ellipse cx="100" cy="66" rx="76" ry="18"/><circle class="sat s1" cx="0" cy="0" r="3"/></g>'
            '<g class="orbit o2"><ellipse cx="100" cy="66" rx="64" ry="24"/><circle class="sat s2" cx="0" cy="0" r="2.5"/></g>'
-           '<rect class="chip" x="68" y="42" width="64" height="44" rx="8"/><image class="chip-logo" href="/assets/brand/jp-monogram-gold.png" x="81" y="46" width="38" height="36" preserveAspectRatio="xMidYMid meet"/><path class="port" d="M68 54h-8M68 74h-8M132 54h8M132 74h8"/></g>',
+           '<rect class="chip" x="34" y="44" width="132" height="38" rx="10"/><image class="chip-logo" href="/assets/brand/jp-co-lockup-on-dark.png" x="42" y="47" width="116" height="32" preserveAspectRatio="xMidYMid meet"/><path class="port" d="M34 63h-8M166 63h8"/></g>',
     "flow": '<g class="sc-flow">'
            '<rect class="n n1" x="58" y="6" width="40" height="18" rx="5"/><rect class="n n2" x="8" y="34" width="40" height="18" rx="5"/><rect class="n n3" x="58" y="62" width="40" height="18" rx="5"/>'
            '<circle class="hub" cx="78" cy="43" r="4"/>'
