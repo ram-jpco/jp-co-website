@@ -552,19 +552,14 @@ JR_SCENE = {
            '<g class="orbit o1"><ellipse cx="100" cy="66" rx="76" ry="18"/><circle class="sat s1" cx="0" cy="0" r="3"/></g>'
            '<g class="orbit o2"><ellipse cx="100" cy="66" rx="64" ry="24"/><circle class="sat s2" cx="0" cy="0" r="2.5"/></g>'
            '<circle class="core-dot" cx="100" cy="62" r="5"/></g>',
-    "flow": '<g class="sc-flow">'
-           '<rect class="n n1" x="58" y="6" width="40" height="18" rx="5"/><rect class="n n2" x="8" y="34" width="40" height="18" rx="5"/><rect class="n n3" x="58" y="62" width="40" height="18" rx="5"/>'
-           '<circle class="hub" cx="78" cy="43" r="4"/>'
-           '<path class="w w1" d="M78 24v15"/><path class="w w2" d="M48 43h26"/><path class="w w3" d="M78 47v15"/><path class="w w4" d="M82 43h30"/>'
-           '<path class="w w5" d="M98 15c22 0 34 6 34 20"/>'
-           '<rect class="n ok" x="112" y="30" width="30" height="26" rx="6"/><path class="tick" d="m120 43 5 5 9-10"/></g>',
+    "flow": '<g class="sc-flow"><path class="rail-off" d="M30 38h20M70 38h20M110 38h20"/><path class="rail" d="M30 38h20M70 38h20M110 38h20"/><rect class="n n1" x="10" y="28" width="20" height="20" rx="6"/><rect class="n n2" x="50" y="28" width="20" height="20" rx="6"/><rect class="n n3" x="90" y="28" width="20" height="20" rx="6"/><rect class="n n4" x="130" y="28" width="20" height="20" rx="6"/><path class="gl" d="M15 35h10M15 38h10M15 41h6"/><path class="gl" d="M55 38l3 3 6-6"/><path class="gl" d="M95 34v8M91 38h8"/><path class="tick" d="m135 38 3.5 3.5 6.5-7"/><text class="nl" x="20" y="64" text-anchor="middle">read</text><text class="nl" x="60" y="64" text-anchor="middle">check</text><text class="nl" x="100" y="64" text-anchor="middle">enter</text><text class="nl" x="140" y="64" text-anchor="middle">notify</text><circle class="pkt" cx="0" cy="0" r="2.4"/><text class="cap" x="80" y="14" text-anchor="middle">0 manual steps</text></g>',
     "grow": '<g class="sc-grow"><defs><linearGradient id="jr-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4B483" stop-opacity=".45"/><stop offset="1" stop-color="#D4B483" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M8 22h144M8 46h144M8 70h144"/><path class="axis" d="M8 80h144"/><path class="before" d="M8 72C50 71 100 69 152 66"/><path class="area" d="M8 72C52 70 82 60 106 42S138 14 152 10V80H8z"/><path class="after" d="M8 72C52 70 82 60 106 42S138 14 152 10"/><circle class="ring" cx="152" cy="10" r="7"/><circle class="end" cx="152" cy="10" r="3"/><text class="lbl" x="10" y="26">10×</text><text class="lbl-sm" x="10" y="38">after</text><text class="lbl-sm" x="150" y="62" text-anchor="end">before</text></g>',
 }
 JR_STAGES = [
     ("eco", "layers", "eco", "Your systems", "The software, data and teams you have", "0 0 170 80"),
     ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 170 80"),
     ("core", "node", "core", "Intelligence layer", "Agents and automation, added on top", "0 0 200 146"),
-    ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 150 86"),
+    ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 160 76"),
     ("grow", "bars", "grow", "10× outcomes", "The goal on the work we automate", "0 0 160 88"),
 ]
 
