@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: Scope, deliverables, process and questions for product strategy work
 
-Content updated: 2026-11-30
+Content updated: 2026-12-09
 
 Source revision: 7f10f5d+local
 
@@ -14,13 +14,13 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/services.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
-# Product strategy that turns goals into decisions your team can act on.
+# Where AI will pay off first, and what to leave alone.
 
-Discovery, roadmaps, priorities and build-versus-buy decisions, grounded in what your users need and what your team can realistically deliver.
+A ranked plan of automation and product ideas, with the effort, the payoff and the reasoning written down, grounded in what your team can realistically deliver.
 
 - [Home](https://www.jpandcotech.com/)
 - [Services](https://www.jpandcotech.com/services/)
-- Product Strategy
+- Product & AI Strategy
 
 ## What to build next, and the reasons written down.
 
@@ -40,9 +40,9 @@ We set the roadmap up to be revisited as you learn more from users and the marke
 
 ## What the work includes.
 
-We help clarify the problem, weigh options (including build, buy or wait) and turn the result into a roadmap your team can act on.
+Works from your current tools, data and roadmap, and from the people who run each process. Often the best first step is a small automation, not a new product.
 
-[Discuss Product Strategy](https://www.jpandcotech.com/contact/)
+[Discuss Product & AI Strategy](https://www.jpandcotech.com/contact/)
 
 ### What it can include
 
@@ -101,9 +101,9 @@ Yes. Strategy often feeds directly into product design and software engineering,
 
 Our four services connect. Many projects combine two or more, depending on what the problem needs.
 
-- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
+- [AI Agents & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/)
-- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
+- [Integration & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
 
 ## Bring your list of ideas to a scoping call. We will help you decide what comes next.
 

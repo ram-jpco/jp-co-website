@@ -1,10 +1,10 @@
-# AI and workflow automation that fits how your team works.
+# AI agents that work inside the tools you already use.
 
-We map how work actually flows, then automate the repetitive parts: with AI where it helps, simple rules where they are enough, and people kept in the loop where it matters.
+We map how work moves today, then let agents and automations handle the routine steps. Your tools stay the same, and people approve the exceptions.
 
 - [Home](https://www.jpandcotech.com/)
 - [Services](https://www.jpandcotech.com/services/)
-- AI & Workflow Automation
+- AI Agents & Workflow Automation
 
 ## We map the process before choosing tools.
 
@@ -24,9 +24,9 @@ Where we use AI, we design it so people can see what it did, check its output an
 
 ## What the work includes.
 
-We map the current process with the people who run it, then design automations that fit your existing tools rather than replacing them by default.
+Works with Gmail, Outlook, Tally, Zoho, Google Sheets, Slack, Microsoft Teams and WhatsApp, built in n8n, Make, Zapier or code on accounts you own. For example, supplier invoices read from email and entered into Tally, with anything unusual sent to a person to approve.
 
-[Discuss AI & Workflow Automation](https://www.jpandcotech.com/contact/)
+[Discuss AI Agents & Workflow Automation](https://www.jpandcotech.com/contact/)
 
 ### What it can include
 
@@ -87,8 +87,8 @@ A process map with agreed automation opportunities, a working automation or prot
 Our four services connect. Many projects combine two or more, depending on what the problem needs.
 
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/)
-- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
-- [Product Strategy](https://www.jpandcotech.com/services/product-strategy/)
+- [Integration & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
+- [Product & AI Strategy](https://www.jpandcotech.com/services/product-strategy/)
 
 ## Bring one workflow to a scoping call. We will map it with you.
 

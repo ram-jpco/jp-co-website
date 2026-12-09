@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: The four services in brief, plus cost, scope and handover questions
 
-Content updated: 2026-12-08
+Content updated: 2026-12-09
 
 Source revision: 7f10f5d+local
 
@@ -14,38 +14,42 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/services.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
-# AI automation, product design and software services
+# AI and integration for the tools you already run.
 
-Four services you can use on their own or together. Each project starts with a scoping call, and we recommend only what the problem needs.
+Four kinds of work, often combined in one project. All of it starts from your current systems, and nothing gets replaced without a reason.
 
-- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
+- [AI Agents & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
+- [Integration & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/)
-- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
-- [Product Strategy](https://www.jpandcotech.com/services/product-strategy/)
+- [Product & AI Strategy](https://www.jpandcotech.com/services/product-strategy/)
 
-## AI & Workflow Automation
+## AI Agents & Workflow Automation
 
-Most operational friction lives in hand-offs, copy-and-paste and manual checks. We start by mapping the current process with the people who run it, then design automations that fit your existing tools rather than replacing them by default.
+Agents and automations that work inside your email, ERP, CRM and spreadsheets. We map the process with the people who run it, automate the routine steps and send exceptions to a person.
+
+## Integration & Software Engineering
+
+Connectors, APIs and internal tools that join your existing systems up, plus new products when you need one. Code goes in your repository and hosting in your account from day one.
 
 ## Product Design & UX
 
-Good design makes a product easier to use and easier to keep building. We work from evidence where it exists, are explicit about assumptions where it does not, and design with engineering constraints in view.
+We design the screens where people check, approve and correct what AI does, and audit the products you already have so they are easier to use.
 
-## SaaS & Software Engineering
+## Product & AI Strategy
 
-We build focused software with a clear scope, readable code and sensible infrastructure. For new products, that usually means an intentionally narrow MVP that tests the core idea before more is invested.
-
-## Product Strategy
-
-Strategy work connects business goals to concrete product decisions. We help clarify the problem, weigh the options (build, buy or wait) and turn the result into a roadmap your team can act on.
+Where AI will pay off first in your business, what to leave alone, and a roadmap your team can deliver, with the reasoning written down.
 
 ## Every project begins with a scoping call.
 
 We use the first conversation to understand what you are trying to achieve, what already exists, and which constraints matter: budget, timing, systems and people.
 
-If the project suits us, we follow up with a written outline of scope and next steps. If it does not, we say so. Packages are priced after the scoping call, and larger custom projects after discovery.
+If it suits us, you get a written outline of scope and next steps. If it does not, we say so. Sometimes the answer is a simple rule or an integration, not AI, and we will tell you. Packages are priced after the scoping call, and larger custom projects after discovery.
 
 ## Questions about cost, scope and handover
+
+### Can JP & Co. work with the tools we already use?
+
+Yes. Automations are designed to fit your existing tools rather than replace them by default, and integrations between the tools your team already uses are part of the AI and workflow automation service.
 
 ### How much does a project cost, and how long does it take?
 
@@ -62,10 +66,6 @@ An MVP (minimum viable product) is an intentionally narrow first version of a pr
 ### Will we receive the source code and documentation?
 
 Yes. Engineering work is handed over with source code and technical documentation as agreed, plus a short list of known limitations and recommended next steps, so your team can understand and extend what was built.
-
-### Can JP & Co. work with the tools we already use?
-
-Yes. Automations are designed to fit your existing tools rather than replace them by default, and integrations between the tools your team already uses are part of the AI and workflow automation service.
 
 ## Start with a scoping call
 

@@ -13,12 +13,12 @@ SRC = Path(__file__).resolve().parent / "content"
 ORIGIN = "https://www.jpandcotech.com"
 
 SERVICES = [
-    ("ai-workflow-automation", "AI & Workflow Automation"),
+    ("ai-workflow-automation", "AI Agents & Workflow Automation"),
+    ("saas-software-engineering", "Integration & Software Engineering"),
     ("product-design-ux", "Product Design & UX"),
-    ("saas-software-engineering", "SaaS & Software Engineering"),
-    ("product-strategy", "Product Strategy"),
+    ("product-strategy", "Product & AI Strategy"),
 ]
-NAV = [("/services/", "Services"), ("/work/", "Work"), ("/packages/", "Packages"), ("/guides/", "Guides"), ("/about/", "About")]
+NAV = [("/services/", "Services"), ("/packages/", "Packages"), ("/approach/", "Approach"), ("/guides/", "Guides"), ("/about/", "About")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 ICON = {
@@ -292,7 +292,7 @@ except Exception:
 
 
 def footer():
-    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in [("/", "Home")] + NAV[:4] + [("/approach/", "Approach"), ("/about/", "About"), ("/contact/", "Contact")])
+    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in [("/", "Home")] + NAV + [("/work/", "Selected work"), ("/contact/", "Contact")])
     svc = "".join(f'<li><a href="/services/{s}/">{html.escape(n)}</a></li>' for s, n in SERVICES)
     return f"""<footer class="site-footer on-dark">
       <div class="container">
@@ -635,7 +635,8 @@ def founder_intro():
 
 
 def guides_tools():
-    items = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
+    items = ([("Is your workflow worth automating?", "<p>Ten yes-or-no questions to judge one repetitive task before you spend anything on it.</p>", ("Take the checklist", "/checklist/", ""))]
+             + [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES])
     items.append(("Is your workflow worth automating?", "<p>Ten yes-or-no questions about one task your team repeats. You get a score, what to fix first and which package fits. No email needed.</p>", ("Take the checklist", "/checklist/", "")))
     return (f'<section class="section" id="guides" aria-labelledby="guides-title"><div class="container">'
             f'{section_head("Guides and tools for buyers", "Guides", "Cost, timelines and what to check before you hire.", ("See all guides", "/guides/"), "guides-title")}'
@@ -668,11 +669,12 @@ def quick_contact():
 
 
 def work_page():
-    items = list(enumerate(PRODUCTS, 1))
+    shown = ("mee24news", "meebuddy", "livebreak", "careercova")
+    items = list(enumerate([p for p in PRODUCTS if p[0] in shown], 1))
     grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
-            f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items)}</ul></div></section>')
-    close = {"h2": "Have an app in mind? Tell us what you want to build.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]}
-    main = (page_hero("Work", "Apps we’ve built for clients", ["Eight apps JP & Co. designed and built for clients in news, local commerce, healthcare, inventory and careers. All of them are live and in use today. They belong to our clients."])
+            f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
+    close = {"h2": "Want your own systems connected like this? Tell us what you run today.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]}
+    main = (page_hero("Work", "Selected client work", ["A few of the apps we have designed and built for clients in news, local commerce and careers. Each one belongs to the client."])
             + grid + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
 
@@ -841,7 +843,7 @@ def services_hub():
                   f'<div>{eyebrow("How engagements start")}<h2 id="start-title">{inline(start["h2"])}</h2></div>'
                   f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in sp)}</div></div></section>')
     main = (page_hero("Services", p["h1"], p["lead"])
-            + f'<section class="section" aria-label="Services"><div class="container">{card_grid(items, 2, numbered=True)}</div></section>'
+            + f'<section class="section" aria-labelledby="svc-list"><div class="container"><h2 id="svc-list" class="visually-hidden">The four services</h2>{card_grid(items, 2, numbered=True)}</div></section>'
             + start_html + faq(questions) + cta_section(close))
     return doc("services/index.html", "/services/", main)
 
@@ -948,7 +950,7 @@ def about():
                     + '</div></div></section>')
     pitems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(principles["blocks"]) if h]
     principles_html = (f'<section class="section band-dark on-dark" aria-labelledby="principles-title"><div class="container">'
-                       f'{section_head(principles["h2"], "How we design", paras(principles["blocks"])[0], hid="principles-title")}'
+                       f'{section_head(principles["h2"], "How we work", paras(principles["blocks"])[0], hid="principles-title")}'
                        f'{card_grid(pitems, 3, cls="card-rule")}</div></section>')
     fbk, rows, i = facts["blocks"], [], 0
     while i < len(fbk):
@@ -1003,7 +1005,7 @@ def contact():
                 <div class="field"><label for="contact-projectType">Project type{req}</label><select id="contact-projectType" name="projectType" required aria-invalid="false"><option value="" selected>Select a project type</option>{opts}</select></div>
               </div>
               {qual}
-              <div class="field"><label for="contact-details">Project details{req}</label><p id="contact-details-hint" class="hint">What are you trying to achieve, and what is getting in the way?</p><textarea id="contact-details" name="details" rows="6" required aria-invalid="false" aria-describedby="contact-details-hint"></textarea></div>
+              <div class="field"><label for="contact-details">Project details{req}</label><p id="contact-details-hint" class="hint">Which tools do you use, which task takes too long, and how often does it happen?</p><textarea id="contact-details" name="details" rows="6" required aria-invalid="false" aria-describedby="contact-details-hint"></textarea></div>
               <div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>
               <p class="form-note"><strong>Privacy: </strong>The details you share are used only to respond to your enquiry. Submissions are emailed to us through Google and are not used for marketing. See our <a href="/privacy/">Privacy Policy</a>.</p>
               <div><button type="submit" class="btn btn-primary"><span class="label">Send enquiry</span>{ARROW}</button></div>
@@ -1088,9 +1090,17 @@ def packages_page():
         _, body, link = pkg_card(k)
         meta = f'<p class="pkg-meta"><span>{html.escape(k["time"])}</span></p>'
         body = body.replace(meta, "", 1)
-        cards.append(f'<li id="{k["slug"]}"><article class="card"><div class="pkg-head"><h2 class="h3-like">{html.escape(k["name"])}</h2>{meta}</div>{body}'
+        cards.append(f'<li id="{k["slug"]}"><article class="card"><div class="pkg-head"><h3 class="h3-like">{html.escape(k["name"])}</h3>{meta}</div>{body}'
                      f'<div style="margin-top:auto;padding-top:24px">{btn(link[0], link[1])}</div></article></li>')
-    grid = f'<section class="section" aria-label="Packages"><div class="container"><ul class="grid grid-2 pkg-grid" role="list">{"".join(cards)}</ul></div></section>'
+    improve = {"ai-workflow-pilot", "ai-knowledge-assistant", "ai-feature-sprint", "ux-audit"}
+    a = [c for c, k in zip(cards, PACKAGES) if k["slug"] in improve]
+    b = [c for c, k in zip(cards, PACKAGES) if k["slug"] not in improve]
+    grid = (f'<section class="section" aria-labelledby="pkg-improve"><div class="container">'
+            f'{section_head("Improve what you run", "", "For businesses with tools and processes already in place. Most clients start here, with one workflow.", hid="pkg-improve")}'
+            f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(a)}</ul></div></section>'
+            f'<section class="section section-alt" aria-labelledby="pkg-new"><div class="container">'
+            f'{section_head("Build something new", "", "For a new product or a major feature, scoped before any code is written.", hid="pkg-new")}'
+            f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(b)}</ul></div></section>')
     how = [("Scoping call", "<p>Thirty minutes to understand the problem, your tools and your data. If a package fits, we say which one.</p>", None),
            ("Written outline", "<p>You get the scope, timeline and fixed price in writing. Nothing starts until you agree to it.</p>", None),
            ("Delivery", "<p>Weekly written updates and something you can review at every step.</p>", None),
@@ -1105,7 +1115,7 @@ def packages_page():
     for q, a in PKG_FAQ:
         fq["blocks"] += [("h3", q), ("p", a)]
     close = {"h2": "Not sure which package fits? Tell us the problem and we will suggest one.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
-    main = (page_hero("Packages", "Fixed-scope packages", ["Six ways to start working with us. Each has a set scope and timeline, and a fixed price we agree with you in writing before work begins."],
+    main = (page_hero("Packages", "Fixed-scope ways to start", ["Most clients start with one workflow. Each package has a set scope, a timeline and a fixed price we agree with you in writing before work begins."],
                       ["[Home](https://www.jpandcotech.com/)", "Packages"])
             + grid + how_html + zone_html + faq(fq, alt=True) + cta_section(close))
     return doc("packages/index.html", "/packages/", main)
@@ -1113,9 +1123,9 @@ def packages_page():
 
 def guides_hub():
     items = [(t, f"<p>{inline(d)}</p>", ("Read the guide", f"/guides/{s}/", f": {t}")) for s, _, t, d in GUIDES]
-    main = (page_hero("Guides", "Guides for buyers", ["Plain answers to the questions businesses ask before hiring for AI automation, product design or software development."],
+    main = (page_hero("Guides", "Guides", ["Plain answers for businesses adding AI to the tools they already run, starting with whether a task is worth automating at all."],
                       ["[Home](https://www.jpandcotech.com/)", "Guides"])
-            + f'<section class="section" aria-label="Guides"><div class="container">{card_grid(items, 2)}</div></section>'
+            + f'<section class="section" aria-labelledby="guide-list"><div class="container"><h2 id="guide-list" class="visually-hidden">All guides</h2>{card_grid(items, 2)}</div></section>'
             + cta_section({"h2": "Have a question these do not answer? Ask us directly.", "blocks": [("links", [("Book a scoping call", "/contact/")])]}))
     return doc("guides/index.html", "", main)
 

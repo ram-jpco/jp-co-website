@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: Scope, deliverables, process and questions for product design and UX work
 
-Content updated: 2026-11-30
+Content updated: 2026-12-09
 
 Source revision: 7f10f5d+local
 
@@ -14,9 +14,9 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/services.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
-# Product design and UX that make software easier to use and to build.
+# Design for the moments people and AI work together.
 
-Audits, flows, prototypes and design systems for B2B, B2C and SaaS products, including AI products where people and software work side by side.
+Approval screens, review queues and dashboards your team trusts, plus audits and design systems for the products you already have.
 
 - [Home](https://www.jpandcotech.com/)
 - [Services](https://www.jpandcotech.com/services/)
@@ -24,7 +24,7 @@ Audits, flows, prototypes and design systems for B2B, B2C and SaaS products, inc
 
 ## Design based on evidence, with engineering in view.
 
-Good design reduces the effort it takes to use a product, and the effort it takes to keep building it. We work from evidence where it exists, are explicit about assumptions where it does not, and design with engineering constraints in view.
+We design the screens where people check, approve and correct what AI does, and we make existing products easier to use and easier to keep building. Works from your existing product, your Figma files and your design system, if you have one. We improve what is there before proposing anything new.
 
 The work ranges from a focused UX audit of an existing product, to flows and prototypes for a new feature, to a design system your developers can build from. Prototypes are a way to learn quickly, so we test the riskiest ideas before they are built.
 
@@ -40,7 +40,7 @@ For AI products we also design how the product behaves: what the AI is doing, ho
 
 ## What the work includes.
 
-We work from evidence where it exists, are explicit about assumptions where it does not, and design with engineering constraints in view.
+Works from your existing product, your Figma files and your design system, if you have one. We improve what is there before proposing anything new.
 
 [Discuss Product Design & UX](https://www.jpandcotech.com/contact/)
 
@@ -102,9 +102,9 @@ Where possible, prototypes are reviewed with users. We are always clear about wh
 
 Our four services connect. Many projects combine two or more, depending on what the problem needs.
 
-- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
-- [SaaS & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
-- [Product Strategy](https://www.jpandcotech.com/services/product-strategy/)
+- [AI Agents & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
+- [Integration & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)
+- [Product & AI Strategy](https://www.jpandcotech.com/services/product-strategy/)
 
 ## Bring your product to a scoping call. We will look at where users get stuck.
 

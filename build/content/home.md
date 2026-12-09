@@ -42,7 +42,7 @@ Four services. Use one on its own or combine them. We recommend only what the pr
 
 [See our services](https://www.jpandcotech.com/services/)
 
-### AI & Workflow Automation
+### AI Agents & Workflow Automation
 
 We map how work moves through your team, then automate the repetitive steps. AI reads and sorts where it helps, and a person reviews the result.
 
@@ -54,13 +54,13 @@ Audits, flows, prototypes and design systems that make products easier to unders
 
 Details: [https://www.jpandcotech.com/services/product-design-ux/](https://www.jpandcotech.com/services/product-design-ux/)
 
-### SaaS & Software Engineering
+### Integration & Software Engineering
 
 MVPs, web applications and SaaS foundations, with readable code and documentation your team can maintain.
 
 Details: [https://www.jpandcotech.com/services/saas-software-engineering/](https://www.jpandcotech.com/services/saas-software-engineering/)
 
-### Product Strategy
+### Product & AI Strategy
 
 Roadmaps and priorities grounded in what your users need and what your team can realistically deliver.
 

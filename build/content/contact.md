@@ -1,6 +1,6 @@
-# Contact JP & Co. Technologies
+# Tell us where work gets stuck.
 
-Share a little about what you are working on. We will reply to arrange a scoping call if it looks like a good fit.
+Which tools you use, which task takes too long, and roughly how often it happens. We reply by email to set up a 30-minute scoping call.
 
 ## Email and location
 

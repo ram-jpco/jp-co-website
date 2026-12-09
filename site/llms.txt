@@ -1,6 +1,6 @@
 # JP & Co. Technologies
 
-> JP & Co. Technologies (also written JP & Co. or JP&Co Tech; short name and domain jpandcotech) is a founder-led technology company in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It works with businesses on AI and workflow automation, product design and UX, SaaS and software engineering, and product strategy. Client apps it has built and that are live include Andhrapatham, AP Dandora, LiveBreak and Mee24 News (news), GodownWala (inventory, orders and billing), Hospital Hub (hospital operations), MeeBuddy (local shopping and services) and CareerCova (careers); these are client-owned. Its core technology partner is AZLogic Solutions (Mesa, Arizona).
+> JP & Co. Technologies (also written JP & Co. or JP&Co Tech; short name and domain jpandcotech) is a technology company in Hyderabad, India, led by Lakshmi Narayana (Ram), CEO & Founder. It connects AI agents and automation to the software, teams and processes a business already runs, rather than replacing them. Its four services are AI agents and workflow automation, integration and software engineering, product design and UX, and product and AI strategy. Selected client apps it has designed and built include Mee24 News, MeeBuddy, LiveBreak and CareerCova; these are client-owned. Its core technology partner is AZLogic Solutions (Mesa, Arizona).
 
 Location: Hyderabad, Telangana, India. Website: https://www.jpandcotech.com/
 

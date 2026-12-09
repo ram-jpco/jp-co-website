@@ -6,11 +6,11 @@ Locale: en-IN
 
 Purpose: Six fixed-scope packages with timelines and deliverables; prices are confirmed after a scoping call
 
-Content updated: 2026-12-08
+Content updated: 2026-12-09
 
 Source revision: growth-2026-12-03
 
-Six ways to start working with JP & Co. Technologies. Each package has a set scope and timeline, and a fixed price agreed in writing before work begins. Prices are not published.
+Most clients start with one workflow. Each package has a set scope, a timeline and a fixed price agreed in writing before work begins. Improve what you run: AI Workflow Pilot, AI Knowledge Assistant, AI Feature Sprint, UX Audit. Build something new: Product Discovery Sprint, MVP Build. Prices are not published.
 
 ## AI Workflow Pilot
 

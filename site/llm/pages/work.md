@@ -1,4 +1,4 @@
-# Client work: apps JP & Co. has built
+# Selected client work
 
 Canonical: [Client work](https://www.jpandcotech.com/work/)
 
@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: The eight live client apps JP & Co. designed and built, and its core partner
 
-Content updated: 2026-12-08
+Content updated: 2026-12-09
 
 Source revision: 7f10f5d+local
 
@@ -14,14 +14,10 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/company.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
-# Apps we've built for clients
+# Selected client work
 
-Eight apps JP & Co. designed and built for clients in news, local commerce, healthcare, inventory and careers. All of them are live and in use today. They belong to our clients, not to JP & Co.
+A few of the apps we have designed and built for clients in news, local commerce and careers. Each one belongs to the client.
 
-- Andhrapatham (news app): A digital news platform for regional news and information, designed for quick reading on mobile.
-- GodownWala (inventory): Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse.
-- Hospital Hub (health app): A platform for running hospital and healthcare operations.
-- AP Dandora (news app): A news platform focused on timely regional news and updates from Andhra Pradesh.
 - Mee24 News (news app): Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper. https://mee24news.com/
 - MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/
 - LiveBreak (news app): A personalised news feed with local and topic feeds, short video clips, groups and reader-submitted stories. https://livebreak.co/

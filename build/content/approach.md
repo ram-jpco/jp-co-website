@@ -1,10 +1,10 @@
-# Our four-step project process
+# How a project runs.
 
-Every step ends with an output you can review. Packages get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
+Four steps, each ending in something you can see and approve. We work inside your systems, never around them. Packages get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
 
 ## The four steps and what each one produces
 
-Steps can overlap or repeat. Each one still ends with an output you can review.
+Your systems, your accounts and your data stay yours at every step.
 
 ### Discover
 
@@ -45,9 +45,9 @@ Design the workflows, interfaces and architecture, and test them before building
 
 Designs often change after feedback. Changing a design costs far less than changing finished software.
 
-### Build
+### Integrate
 
-Develop in small, reviewable increments so you can see progress and adjust course early.
+Connect the work to your existing systems in small, tested steps, so you see progress and can adjust course early.
 
 ### What happens
 
@@ -64,9 +64,9 @@ Develop in small, reviewable increments so you can see progress and adjust cours
 
 Timelines depend on scope and complexity. If something changes, we will tell you early and agree how to adjust scope, time or budget.
 
-### Improve
+### Optimise
 
-Measure how the solution performs in real use and refine it based on evidence.
+Measure the numbers agreed in Discover, tune what was built, then move to the next workflow.
 
 ### What happens
 

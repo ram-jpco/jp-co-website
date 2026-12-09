@@ -1,10 +1,10 @@
-# Founder-led technology company in Hyderabad
+# We make the business you already run work better.
 
-JP & Co. Technologies helps businesses with AI workflow automation, product design and software. The company is led by its founder, Lakshmi Narayana (Ram).
+JP & Co. Technologies connects AI agents and automation to the tools companies already rely on. It is led by its founder, Lakshmi Narayana (Ram), a product designer with an engineering background.
 
-## Build useful software and be clear about its limits.
+## Keep what works. Add what is missing.
 
-We start with the business problem, then pick the simplest fix that works: an automation, a better-designed product or new software.
+Most businesses already have the tools they need. What they lack is the connection between them. We start with how work moves today, then add the smallest piece that removes the most manual effort: an agent, an automation, an integration or a better screen.
 
 Leadership
 
@@ -24,33 +24,23 @@ Ram is a product designer with industry experience across B2B, B2C and AI SaaS p
 
 Because he comes from engineering, he designs with the build in mind and works closely with developers from the first sketch. He covers the whole process, from research and wireframes to usability testing and working prototypes in React. JP & Co. brings that mix of design, engineering and AI directly to businesses.
 
-## Six design principles
+Selected apps we have designed and built for clients are on the [work page](https://www.jpandcotech.com/work/).
 
-We apply these on every product. They matter most on AI products.
+## Three principles
 
-### First principles first
+We apply these on every project. They matter most where AI is involved.
 
-We understand the problem from the ground up before reaching for familiar patterns.
+### Keep what works
 
-### Tied to business value
+Your tools, data and processes stay. We connect and improve them, and suggest something new only when there is a clear reason.
 
-Every design decision should connect to an outcome the business cares about.
+### People stay in control
 
-### Built together
+AI shows what it did, its output can be checked and traced, and anything unusual goes to a person before it matters.
 
-We solve problems with product managers, engineers and the people who will use the product.
+### Built to hand over
 
-### Accessible from the start
-
-We design for accessibility and inclusion from the first draft.
-
-### AI you can see into
-
-Show what the AI is doing, keep people in control and make its outputs traceable.
-
-### Designed for failure
-
-Plan for the moments when AI or software gets it wrong, so people can notice and recover.
+Code, automations and accounts are yours, documented so your team can run and extend them without us.
 
 ## Company facts
 
@@ -68,14 +58,14 @@ Lakshmi Narayana (Ram), CEO & Founder
 
 **Services**
 
-AI & Workflow Automation · Product Design & UX · SaaS & Software Engineering · Product Strategy
+AI Agents & Workflow Automation · Integration & Software Engineering · Product Design & UX · Product & AI Strategy
 
 **Contact**
 
 info@jpandcotech.com
 
-## Built on vision. Driven by innovation.
+## Bring one workflow. We will map it with you.
 
-Tell us about your project and we will arrange a scoping call.
+Tell us which tools you use and where work gets stuck, and we will set up a 30-minute scoping call.
 
 [Book a scoping call](https://www.jpandcotech.com/contact/)

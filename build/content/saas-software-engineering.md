@@ -1,14 +1,14 @@
-# SaaS and software engineering, built to be maintained.
+# Integrations and software that connect what you already run.
 
-MVPs, web applications, internal tools and SaaS foundations with a clear scope, readable code and sensible infrastructure, handed over with documentation.
+APIs, connectors and internal tools that join your systems up, plus MVPs and SaaS when you need something new. The code and the accounts stay yours.
 
 - [Home](https://www.jpandcotech.com/)
 - [Services](https://www.jpandcotech.com/services/)
-- SaaS & Software Engineering
+- Integration & Software Engineering
 
 ## Software scoped to one core job first.
 
-We build focused software with a clear scope, readable code and sensible infrastructure. For new products, that usually means an intentionally narrow MVP that tests the core idea before more is invested.
+Most of our engineering work joins up systems a business already pays for: a CRM that talks to billing, a stock sheet that updates the ERP, an internal tool where no product fits. When something new is needed, we build an intentionally narrow first version that tests the core idea before more is invested.
 
 For established teams we build web applications and internal tools that remove manual work, and the SaaS foundations most products need: sign-in, roles and permissions, an admin area and billing integration.
 
@@ -24,9 +24,9 @@ Work happens in small, reviewable increments, with testing throughout. At the en
 
 ## What the work includes.
 
-For new products, that usually means an intentionally narrow MVP that tests the core idea before more is invested.
+Works with the APIs of the tools you already use, your own databases, and cloud accounts in your name. Code goes into your repository and hosting into your account from day one.
 
-[Discuss SaaS & Software Engineering](https://www.jpandcotech.com/contact/)
+[Discuss Integration & Software Engineering](https://www.jpandcotech.com/contact/)
 
 ### What it can include
 
@@ -65,9 +65,9 @@ Source code, technical documentation and a short list of known limitations and r
 
 ## Questions about SaaS and software engineering
 
-### What is an MVP?
+### Can you connect our existing systems without replacing them?
 
-A minimum viable product is an intentionally narrow first version that tests the core idea before more is invested. We agree in writing what is in and out of scope before building.
+Yes. Most of our engineering work is exactly that: connectors between the tools you already pay for, and small internal tools where no product fits. We suggest a new system only when connecting the old ones would cost more. For new products, we agree in writing what is in and out of scope before building.
 
 ### Do we own the source code?
 
@@ -85,9 +85,9 @@ Yes. APIs and integrations with third-party services are part of the service, an
 
 Our four services connect. Many projects combine two or more, depending on what the problem needs.
 
-- [AI & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
+- [AI Agents & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/)
-- [Product Strategy](https://www.jpandcotech.com/services/product-strategy/)
+- [Product & AI Strategy](https://www.jpandcotech.com/services/product-strategy/)
 
 ## Plan your first version on a scoping call. We scope it in writing before building.
 

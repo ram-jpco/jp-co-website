@@ -7,8 +7,8 @@ md = open(SRC).read()
 qs = []
 strip = lambda t: re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t.strip())
 faq = None and {"@type": "FAQPage", "@id": O + "/#faq", "mainEntity": [{"@type": "Question", "name": q.strip(), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qs]}
-svc = [("AI & Workflow Automation", "ai-workflow-automation"), ("Product Design & UX", "product-design-ux"),
-       ("SaaS & Software Engineering", "saas-software-engineering"), ("Product Strategy", "product-strategy")]
+svc = [("AI Agents & Workflow Automation", "ai-workflow-automation"), ("Product Design & UX", "product-design-ux"),
+       ("Integration & Software Engineering", "saas-software-engineering"), ("Product & AI Strategy", "product-strategy")]
 items = {"@type": "ItemList", "@id": O + "/#services", "name": "Services offered by JP & Co. Technologies",
          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": f"{O}/services/{s}/"} for i, (n, s) in enumerate(svc)]}
 h = open(SITE).read()
