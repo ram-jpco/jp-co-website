@@ -10,7 +10,6 @@ Content updated: 2026-12-09
 
 Source revision: homepage restructure, December 2026
 
-Built on vision. Driven by innovation.
 
 # AI automation for the business you already run.
 

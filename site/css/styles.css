@@ -1079,7 +1079,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sc-core .chip-t { font: 600 15px/1 var(--font-mono); letter-spacing: 0; }
 .sc-core .port { opacity: .6; }
 @media (max-width: 599.98px) {
-  .jr-log { grid-template-columns: auto minmax(0, 1fr); font-size: .75rem; }
+  .jr-log { grid-template-columns: auto minmax(0, 1fr); font-size: .75rem; padding-left: 18px; }
   .jr-log .v { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .jr-live i { animation: none; } }

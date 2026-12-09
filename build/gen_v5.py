@@ -299,7 +299,7 @@ def footer():
         <div class="footer-top">
           <div class="footer-brand">
             <a href="/" aria-label="JP &amp; Co. Technologies, home"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></a>
-            <p>Built on vision. Driven by innovation.</p>
+            <p>AI agents and automation for the tools your team already uses. Based in Hyderabad, working worldwide.</p>
           </div>
           <nav class="footer-col" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul>{explore}</ul></nav>
           <nav class="footer-col" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul>{svc}</ul></nav>
@@ -758,9 +758,8 @@ def home():
     hero = f"""<section class="hero on-dark" aria-labelledby="hero-title">
         <picture><source srcset="/assets/hero/jp-co-hero-wave-poster.webp" type="image/webp" /><img class="hero-media" src="/assets/hero/jp-co-hero-wave-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
         <video id="hero-video" class="hero-media" aria-hidden="true" hidden muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
-               poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-1080p.mp4" width="1920" height="1080"></video>
+               poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
-          <p class="hero-tagline enter">{html.escape(p["pre"][0])}</p>
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
           <p class="hero-lead enter enter-3">We connect AI agents and automation to the software and teams you already have. Based in Hyderabad, working with teams worldwide.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See how it works", "#vision", "secondary", False)}</div>
@@ -1041,7 +1040,7 @@ def legal(name, path, title, eb="Legal", eff="Effective from 30 November 2026", 
             i += 1
         body.append(f'<section class="legal-section" id="{sid}" aria-labelledby="{sid}-t"><h2 id="{sid}-t">{inline(sec["h2"])}</h2>{"".join(parts)}</section>')
     main = (page_hero(eb, p["h1"], p["lead"], crumbs)
-            + f'<section class="section" aria-label="{html.escape(title)}"><div class="container legal">'
+            + f'<section class="section"><div class="container legal">'
             + f'<nav class="toc" aria-label="On this page"><div class="sticky">{eyebrow("On this page")}<ol>{"".join(toc)}</ol><p class="muted" style="margin-top:20px;font-size:.875rem">{eff}</p></div></nav>'
             + f'<div>{"".join(body)}</div></div></section>' + after)
     return doc(path, active, main)

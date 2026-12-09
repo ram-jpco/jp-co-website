@@ -1,4 +1,3 @@
-Built on vision. Driven by innovation.
 
 # AI automation for the business you already run.
 
