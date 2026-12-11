@@ -19,10 +19,35 @@
 
   /* ---------------------------------------------------------------- Header */
   var header = document.querySelector('.site-header');
-  function updateHeader() {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8 || isMenuOpen());
+  /* The header is glass, so it takes the tone of whatever sits behind its
+     middle: dark glass over the hero, dark bands, the vision stage and the
+     footer; light glass everywhere else. */
+  var DARK = '.on-dark, .hero, .page-hero, .jr';
+  function behindHeader() {
+    if (!header) return null;
+    var y = Math.round(header.getBoundingClientRect().top + header.offsetHeight / 2);
+    var stack = document.elementsFromPoint(Math.round(window.innerWidth / 2), Math.max(0, y));
+    for (var i = 0; i < stack.length; i++) {
+      if (!header.contains(stack[i]) && !(panel && panel.contains(stack[i]))) return stack[i];
+    }
+    return null;
   }
-  window.addEventListener('scroll', updateHeader, { passive: true });
+  var toneQueued = false;
+  function updateHeader() {
+    if (!header) return;
+    var open = isMenuOpen();
+    header.classList.toggle('is-scrolled', window.scrollY > 8 || open);
+    header.classList.toggle('menu-open', open);
+    var el = open ? null : behindHeader();
+    header.classList.toggle('is-on-dark', !!(el && el.closest(DARK)));
+  }
+  function queueHeader() {
+    if (toneQueued) return;
+    toneQueued = true;
+    requestAnimationFrame(function () { toneQueued = false; updateHeader(); });
+  }
+  window.addEventListener('scroll', queueHeader, { passive: true });
+  window.addEventListener('resize', queueHeader);
 
   /* ------------------------------------------------------------- MobileNav */
   var menuBtn = document.querySelector('.menu-toggle');
