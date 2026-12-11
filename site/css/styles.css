@@ -1116,13 +1116,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
    scroll, takes a dark or light tint from whatever sits behind it (main.js
    sets .is-on-dark), and a glass lens slides between the menu links. */
 .site-header {
-  --bar-w: 1120px; --bar-h: 60px; --bar-ease: cubic-bezier(.22, 1, .36, 1);
+  --bar-w: 1280px; --bar-h: 60px; --bar-ease: cubic-bezier(.22, 1, .36, 1);
   margin-bottom: calc(var(--header-h) * -1);
   background: transparent; border-bottom: 0;
   -webkit-backdrop-filter: none; backdrop-filter: none;
   pointer-events: none;
 }
-.site-header.is-scrolled { --bar-w: 1000px; --bar-h: 54px; }
+.site-header.is-scrolled { --bar-w: 1160px; --bar-h: 54px; }
 .site-header .header-inner {
   position: relative; isolation: isolate; pointer-events: auto;
   width: min(100% - 2 * var(--gutter) + 24px, var(--bar-w));
