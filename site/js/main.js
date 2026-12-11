@@ -348,24 +348,6 @@
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Header tucks away while reading down and returns on the way up.
-  var head = document.querySelector('.site-header');
-  if (head && !calm) {
-    var lastY = window.scrollY, ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY;
-        var mb = document.querySelector('[aria-controls][aria-expanded]'); var menuOpen = (mb && mb.getAttribute('aria-expanded') === 'true') || head.contains(document.activeElement);
-        head.classList.toggle('is-tucked', !menuOpen && y > 480 && y > lastY + 4);
-        if (y < lastY - 4 || y < 480) head.classList.remove('is-tucked');
-        lastY = y; ticking = false;
-      });
-    }, { passive: true });
-    head.addEventListener('focusin', function () { head.classList.remove('is-tucked'); });
-  }
-
   if (fine && !calm) {
     // Pointer light on linked cards.
     document.addEventListener('pointermove', function (e) {
@@ -403,6 +385,36 @@
   /* ---------------------------------------------------------------- Footer */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
+
+
+  /* -------------------------------------------------------- Nav lens
+     A glass highlight that rests on the current page and slides to
+     whichever link is hovered or focused. */
+  var navEl = document.querySelector('.primary-nav');
+  var lensEl = navEl && navEl.querySelector('.nav-lens');
+  if (navEl && lensEl) {
+    var home = navEl.querySelector('a[aria-current="page"]');
+    var moveLens = function (a, instant) {
+      if (!a) { lensEl.classList.remove('is-on'); return; }
+      var nb = navEl.getBoundingClientRect(), ab = a.getBoundingClientRect();
+      if (instant) lensEl.style.transition = 'none';
+      lensEl.style.width = ab.width + 'px';
+      lensEl.style.transform = 'translateX(' + (ab.left - nb.left) + 'px)';
+      lensEl.classList.add('is-on');
+      if (instant) { void lensEl.offsetWidth; lensEl.style.transition = ''; }
+    };
+    var links = navEl.querySelectorAll('a');
+    Array.prototype.forEach.call(links, function (a) {
+      a.addEventListener('pointerenter', function () { moveLens(a); });
+      a.addEventListener('focus', function () { moveLens(a); });
+    });
+    navEl.addEventListener('pointerleave', function () { moveLens(home); });
+    navEl.addEventListener('focusout', function (e) { if (!navEl.contains(e.relatedTarget)) moveLens(home); });
+    var settle = function () { moveLens(home, true); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle); else settle();
+    window.addEventListener('resize', settle);
+    if (header) header.addEventListener('transitionend', function (e) { if (e.target === header.querySelector('.header-inner')) settle(); });
+  }
 
   updateHeader();
 })();

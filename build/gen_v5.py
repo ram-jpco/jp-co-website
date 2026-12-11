@@ -268,7 +268,7 @@ def header(active):
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="JP &amp; Co. Technologies, home">{logo}</a>
-        <nav class="primary-nav" aria-label="Primary"><ul>{items}</ul></nav>
+        <nav class="primary-nav" aria-label="Primary"><span class="nav-lens" aria-hidden="true"></span><ul>{items}</ul></nav>
         <div class="header-actions">
           <a class="btn btn-primary header-cta" href="/contact/"><span>Book a scoping call</span></a>
           <button type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open menu">{ICON["menu"]}{ICON["close"]}</button>
