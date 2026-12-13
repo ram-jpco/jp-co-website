@@ -28,6 +28,34 @@
     }
   }
 
+
+  /* ---------- two paths: tabs ---------- */
+  (function () {
+    var list = root.querySelector('.vis-tabs');
+    if (!list) return;
+    var tabs = list.querySelectorAll('[role="tab"]');
+    function pick(t, focus) {
+      Array.prototype.forEach.call(tabs, function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(x.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) t.focus();
+      window.dispatchEvent(new Event('resize'));
+    }
+    Array.prototype.forEach.call(tabs, function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowRight') j = (i + 1) % n; else if (k === 'ArrowLeft') j = (i - 1 + n) % n;
+        else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
+        if (j >= 0) { e.preventDefault(); pick(tabs[j], true); }
+      });
+    });
+  })();
+
   /* ---------- journey ---------- */
   var jr = document.getElementById('jr');
   if (!jr) return;
@@ -78,6 +106,7 @@
   /* geometry: one axis the light travels along, with marks at each panel */
   function measure() {
     var r = jr.getBoundingClientRect();
+    if (!r.width || !r.height) return; // panel hidden (other tab): keep the last good geometry
     W = r.width; H = r.height;
     vertical = window.innerWidth < 900;
     dpr = Math.min(vertical ? 1 : 1.5, window.devicePixelRatio || 1);

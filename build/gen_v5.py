@@ -649,7 +649,7 @@ def journey():
         f'<svg class="jr-scene" viewBox="{vb}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SCENE[scene]}</svg></div>'
         f'<span class="jr-base" aria-hidden="true"></span></li>'
         for i, (k, icon, scene, t, sub, vb) in enumerate(JR_STAGES, 1))
-    return (f'<div class="jr" id="jr" data-step="5">'
+    return (f'<div class="jr" id="jr" data-step="5" role="tabpanel" aria-labelledby="vt-run">'
             f'<canvas class="jr-canvas" aria-hidden="true"></canvas>'
             f'<p class="jr-state" aria-live="polite"><span class="b">Before: <em>every step waits on a person.</em></span><span class="a">After: <em>routine work runs on its own.</em> You approve the exceptions.</span></p>'
             f'<ol class="jr-cards" role="list" aria-label="How a business changes, in five stages">{cards}</ol>'
@@ -661,26 +661,127 @@ def journey():
             f'</div>')
 
 
+def _nb_scene(k):
+    if k == "idea":
+        return ('<g class="nb-idea"><rect class="paper" x="20" y="10" width="78" height="64" rx="6"/>'
+                '<path class="ln" d="M30,24h44M30,33h56M30,42h38M30,51h48M30,60h30"/>'
+                '<g class="bulb"><circle cx="112" cy="30" r="13"/><path d="M106,46h12M108,51h8"/><path class="ray" d="M112,9v-5M127,16l4-3M97,16l-4-3"/></g>'
+                '<text x="59" y="86" text-anchor="middle" class="cap">a one-page plan</text></g>')
+    if k == "design":
+        return ('<g class="nb-design"><rect class="ph" x="16" y="6" width="44" height="74" rx="8"/><rect class="wf" x="22" y="16" width="32" height="12" rx="2"/>'
+                '<rect class="wf" x="22" y="32" width="32" height="20" rx="2"/><rect class="wf" x="22" y="56" width="20" height="8" rx="2"/>'
+                '<path class="arrow" d="M68,43h14M78,38l5,5-5,5"/>'
+                '<rect class="ph ph2" x="90" y="6" width="44" height="74" rx="8"/><rect class="ui1" x="96" y="16" width="32" height="12" rx="3"/>'
+                '<rect class="ui2" x="96" y="32" width="32" height="20" rx="3"/><rect class="ui3" x="96" y="56" width="22" height="9" rx="4.5"/></g>')
+    if k == "build":
+        return ('<g class="nb-build"><rect class="win" x="10" y="8" width="130" height="70" rx="8"/><path class="bar" d="M10,22h130"/>'
+                '<circle cx="20" cy="15" r="2.4" class="dt"/><circle cx="28" cy="15" r="2.4" class="dt"/><circle cx="36" cy="15" r="2.4" class="dt"/>'
+                '<text x="20" y="37" class="code"><tspan class="kw">const</tspan> app = build(</text>'
+                '<text x="28" y="49" class="code">web, mobile, <tspan class="kw">ai</tspan></text>'
+                '<text x="20" y="61" class="code">);</text><rect class="caret" x="34" y="54" width="5" height="9" rx="1"/>'
+                '<g class="chip"><rect x="98" y="52" width="34" height="16" rx="8"/><text x="115" y="63" text-anchor="middle">tested</text></g></g>')
+    return ('<g class="nb-launch"><rect class="ph" x="44" y="4" width="48" height="80" rx="9"/><rect class="scr" x="50" y="14" width="36" height="60" rx="4"/>'
+            '<rect class="row" x="55" y="21" width="26" height="6" rx="3"/><rect class="row" x="55" y="31" width="20" height="6" rx="3"/><rect class="row r3" x="55" y="41" width="26" height="14" rx="3"/>'
+            '<g class="live"><rect x="96" y="16" width="38" height="16" rx="8"/><circle cx="105" cy="24" r="3"/><text x="117" y="27.5" text-anchor="middle">live</text></g>'
+            '<g class="users"><circle cx="16" cy="70" r="4"/><circle cx="26" cy="62" r="4"/><circle cx="16" cy="52" r="4"/><circle cx="120" cy="62" r="4"/><circle cx="130" cy="72" r="4"/></g></g>')
+
+
+NB_STEPS = [
+    ("idea", "Your idea", "We turn it into a clear, one-page plan"),
+    ("design", "Design", "Screens people trust and actually use"),
+    ("build", "Build", "Web, mobile and AI, with tested code"),
+    ("launch", "Launch", "Live in your own accounts, ready to grow"),
+]
+NB_PROOF = [("careercova", "CareerCova", "/assets/clients/careercova-logo", 560, 142),
+            ("livebreak", "LiveBreak", "/assets/clients/livebreak-logo", 560, 154),
+            ("meebuddy", "MeeBuddy", "/assets/clients/meebuddy-logo", 560, 187),
+            ("mee24news", "Mee24 News", "/assets/clients/mee24news-icon", 256, 256)]
+
+
+def new_business():
+    cards = "".join(
+        f'<li class="nb-card"><span class="nb-n">0{i}</span><h3>{t}</h3><p>{sub}</p>'
+        f'<svg class="nb-scene" viewBox="0 0 150 90" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{_nb_scene(k)}</svg></li>'
+        for i, (k, t, sub) in enumerate(NB_STEPS, 1))
+    logos = "".join(
+        f'<li><picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async" /></picture></li>'
+        for _, n, b, w, h in NB_PROOF)
+    return (f'<div class="jr nb" id="nb" role="tabpanel" aria-labelledby="vt-new" hidden>'
+            f'<p class="jr-state nb-state">Starting something new? <em>We build the system it runs on,</em> and it’s yours to own.</p>'
+            f'<ol class="nb-cards" role="list" aria-label="How we build a new business system, in four steps">{cards}</ol>'
+            f'<div class="nb-proof"><p>Built by us. Live and in use today.</p><ul role="list">{logos}</ul>'
+            f'<a class="nb-more" href="/work/">See all eight apps <span aria-hidden="true">→</span></a></div>'
+            f'<p class="jr-cta nb-cta"><span>Have an idea you want to build?</span> <a href="#contact">Book a scoping call <span aria-hidden="true">→</span></a></p>'
+            f'</div>')
+
+
+VIS_TABS = ('<div class="vis-tabs" role="tablist" aria-label="Who it is for">'
+            '<button type="button" role="tab" id="vt-run" aria-controls="jr" aria-selected="true" tabindex="0"><span>For the business you run</span><small>AI automation</small></button>'
+            '<button type="button" role="tab" id="vt-new" aria-controls="nb" aria-selected="false" tabindex="-1"><span>For the business you’re starting</span><small>Systems and apps</small></button>'
+            '</div>')
+
+
+# ---- Vision, both paths in one picture ----
+def _tv_scene(k):
+    if k == "today":
+        tiles = [(18, 30, "gmail"), (52, 22, "googlesheets"), (86, 30, "whatsapp"), (120, 22, "tally")]
+        out = '<path class="brk" d="M30,30 L40,26 M64,22 L74,26 M98,30 L108,26"/>'
+        out += "".join(_app(x, y, 24, k2, "Tally") for x, y, k2 in tiles)
+        out += ('<g class="badge"><circle cx="29" cy="19" r="7.5" fill="#E3A08C" stroke="none"/><text x="29" y="22.2" text-anchor="middle" class="bn">12</text></g>'
+                '<circle class="clk" cx="52" cy="64" r="8"/><path class="clk-h" d="M52,64 V58.5"/><text x="65" y="67.5" class="wait">waiting on people</text>')
+        return f'<g class="tv-today">{out}</g>'
+    if k == "auto":
+        tiles = [(108, 14, "tally"), (108, 42, "googlesheets"), (108, 70, "whatsapp")]
+        paths = [f"M44,42 C70,42 70,{y} 94,{y}" for _, y, _ in tiles]
+        out = "".join(f'<path class="ln" d="{d}"/>' for d in paths)
+        out += _app(28, 42, 26, "gmail") + "".join(_app(x, y, 24, k2, "Tally") for x, y, k2 in tiles)
+        out += "".join(_check(x + 11, y - 10, f"ok k{i}") for i, (x, y, _) in enumerate(tiles))
+        out += "".join(f'<circle class="pk p{i}" r="2.6" style="offset-path:path(\'{d}\')"/>' for i, d in enumerate(paths))
+        return f'<g class="tv-auto">{out}</g>'
+    if k == "idea":
+        return _nb_scene("idea").replace('<text x="59" y="86" text-anchor="middle" class="cap">a one-page plan</text>', "")
+    return _nb_scene("launch")
+
+
+TV_IN = [("today", "Your business today", "Tools that don’t talk. Work that waits."),
+         ("idea", "Your new idea", "A plan, a sketch, a deadline.")]
+TV_OUT = [("auto", "Runs on its own", "Routine work moves. You approve the exceptions."),
+          ("launch", "Built and live", "Web, mobile and AI. Yours to own.")]
+
+
+def two_visions():
+    def card(k, t, sub, lane, extra=""):
+        return (f'<div class="tv-card tv-{k}" data-lane="{lane}"><p class="tv-lane">{"For the business you run" if lane == 1 else "For the business you’re starting"}</p>'
+                f'<h3>{t}</h3><p class="tv-sub">{sub}</p>'
+                f'<svg class="tv-scene" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{_tv_scene(k)}</svg>{extra}</div>')
+    wire = lambda lane, side: f'<div class="tv-wire tv-w{lane}{side}" aria-hidden="true"><i></i></div>'
+    human = ('<p class="tv-human"><span class="dot" aria-hidden="true"></span>Invoice over ₹25k<span class="tv-approve">Approve</span></p>')
+    logos = "".join(f'<img src="{b}.png" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async" />' for _, n, b, w, h in NB_PROOF)
+    core = ('<div class="tv-core"><div class="tv-ring" aria-hidden="true"></div>'
+            '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img class="tv-mono" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" /></picture>'
+            '<picture class="tv-word"><source srcset="/assets/brand/jp-co-wordmark-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-wordmark-on-dark.png" width="298" height="124" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture>'
+            '<p class="tv-pill tv-pill-1">Automate</p><p class="tv-pill tv-pill-2">Build</p></div>')
+    return (f'<div class="tv">'
+            f'<div class="tv-grid">'
+            f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1, human)}'
+            f'{card(*TV_IN[1], 2)}{wire(2, "a")}{wire(2, "b")}{card(*TV_OUT[1], 2)}'
+            f'</div>'
+            f'<div class="tv-proof"><span>Built by us, live today</span>{logos}<a href="/work/">See all eight apps <span aria-hidden="true">→</span></a></div>'
+            f'</div>')
+
+
 def vision_intro():
-    art = journey()
-    pillars = [("01", "Keep", "Your software, data and workflows stay where they are. Nothing to migrate, nothing to retrain."),
-               ("02", "Connect", "We wire agents and automations into those tools. Anything unusual still goes to a person."),
-               ("03", "Grow", "The same team gets through more work, faster, with fewer mistakes.")]
-    pill = "".join(f'<li data-reveal style="--d:{i * 140}ms"><span class="vis-num">{n}</span><h3>{t}</h3><p>{d}</p></li>' for i, (n, t, d) in enumerate(pillars))
     return (f'<section class="section vis" id="vision" aria-labelledby="vision-title"><div class="container">'
             f'<div class="vis-head">'
-            f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Don’t rebuild your business.<br />Reimagine what’s possible.</h2></div>'
+            f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>'
             f'<div class="vis-copy" data-reveal style="--d:120ms">'
-            f'<p>Most businesses don’t need new software to use AI. They already have tools that work, people who know the job, and processes that took years to get right.</p>'
-            f'<p class="vis-mission">What slows them down is the gaps in between: data copied from one system to another, approvals chased over chat, emails waiting for someone to read them.</p>'
-            f'<p>We close those gaps. We connect AI agents and automation to the tools you already use, so routine work moves on its own and your team spends its time on decisions.</p>'
+            f'<p class="vis-mission">Some businesses need the tools they already have to work together. Some need a system built from scratch.</p>'
+            f'<p>We do both. AI automation for the business you run, and software for the one you’re starting, with a person always in charge of the decisions that matter.</p>'
             f'</div></div>'
-            f'<div class="vis-art" data-reveal style="--d:80ms">{art}</div>'
-            f'<ol class="vis-pillars" role="list">{pill}</ol>'
-            f'<div class="vis-close" data-reveal><p class="vis-statement">Your systems. <em>Our intelligence.</em><br />Much better results.</p>'
+            f'<div class="vis-art" data-reveal style="--d:80ms">{two_visions()}</div>'
+            f'<div class="vis-close" data-reveal><p class="vis-statement">Your business, made intelligent. <em>Your idea, built right.</em></p>'
             f'<a class="btn btn-primary" href="#contact"><span class="label">Talk to us about your setup</span>{ARROW}</a></div>'
             f'</div><script src="/js/vision.js" defer></script></section>')
-
 
 def proof_strip():
     def item(p):
@@ -840,7 +941,7 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">We connect AI agents and automation to the software and teams you already have. Based in Hyderabad, working with teams worldwide.</p>
+          <p class="hero-lead enter enter-3">We connect AI agents and automation to the business you already run, and build the systems for the one you’re starting next. Based in Hyderabad, working with teams worldwide.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See how it works", "#vision", "secondary", False)}</div>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
