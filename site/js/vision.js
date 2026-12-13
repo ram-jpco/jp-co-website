@@ -56,30 +56,31 @@
     logEl.querySelector('.k').textContent = l[1];
     logEl.querySelector('.v').textContent = l[2];
     logEl.classList.remove('is-swap'); void logEl.offsetWidth; logEl.classList.add('is-swap');
-    if (hudStage) hudStage.textContent = '5 stages \u00b7 live';
   }
   function tickClock(now) {
     if (hudClock) hudClock.textContent = 't+' + ((now - runStart) / 1000).toFixed(1).padStart(4, '0') + 's';
   }
 
   function setStep(n) {
-    setLog(logIdx);
     step = n;
     jr.setAttribute('data-step', String(n));
     Array.prototype.forEach.call(cards, function (c, i) {
       var k = i + 1;
       c.classList.toggle('is-on', k <= n);
-      c.classList.toggle('is-now', k === n);
+      c.classList.remove('is-now');
     });
-    cards[1] && cards[1].classList.remove('is-fixed');
-    Array.prototype.forEach.call(cards, function (c) { c.classList.remove('is-now'); });
+    cards[1] && cards[1].classList.toggle('is-fixed', n >= 3);
+    jr.classList.toggle('is-live', n >= 3);
+    logIdx = n >= 3 ? 3 : 0;
+    setLog(logIdx);
   }
 
   /* geometry: one axis the light travels along, with marks at each panel */
   function measure() {
     var r = jr.getBoundingClientRect();
     W = r.width; H = r.height;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    vertical = window.innerWidth < 900;
+    dpr = Math.min(vertical ? 1 : 1.5, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx && ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     vertical = window.innerWidth < 900;
@@ -95,6 +96,7 @@
       marks: marks.map(function (m) { return m / len; }),
       span: (vertical ? first.height : first.width) / len
     };
+    buildCache();
   }
 
   function pt(u, k, t) {
@@ -109,29 +111,46 @@
     return vertical ? { x: axis.base + off, y: a } : { x: a, y: axis.base + off };
   }
 
+  var cache = null;
+  function buildCache() {
+    if (!ctx) return;
+    var core = axis.marks[2];
+    function grad(pass, lit) {
+      var g = vertical ? ctx.createLinearGradient(0, 0, 0, H) : ctx.createLinearGradient(0, 0, W, 0);
+      var left = 0.5 * (pass ? 1 : 0.18), right = (lit ? 0.6 : 0.08) * (pass ? 1 : 0.18);
+      g.addColorStop(0, 'rgba(' + BLUE + ',0)');
+      g.addColorStop(0.08, 'rgba(' + BLUE + ',' + left + ')');
+      g.addColorStop(Math.max(0.1, core - 0.08), 'rgba(' + SILVER + ',' + left + ')');
+      g.addColorStop(core, 'rgba(' + GOLD + ',' + Math.max(left, right) + ')');
+      g.addColorStop(0.92, 'rgba(' + GOLD + ',' + right + ')');
+      g.addColorStop(1, 'rgba(' + GOLD + ',0)');
+      return g;
+    }
+    var grads = [[grad(0, false), grad(1, false)], [grad(0, true), grad(1, true)]];
+    var floorCols = [];
+    for (var x = 8; x < W; x += 15) {
+      var c = mix(BLUE, GOLD, Math.min(1, Math.max(0, (x / W - 0.3) * 1.6)));
+      floorCols.push([x, 'rgb(' + c.map(Math.round) + ')']);
+    }
+    var pc = mix(SILVER, BLUE, 0.4).map(Math.round);
+    cache = { grads: grads, floor: floorCols, gold: 'rgb(' + GOLD + ')', blue: 'rgb(' + pc + ')' };
+  }
+
   function mix(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
   var BLUE = [57, 125, 186], SILVER = [173, 197, 222], GOLD = [212, 180, 131];
 
   function drawRibbons(t) {
     var core = axis.marks[2], lit = step >= 3, live = step >= 1;
-    var N = 5, steps = 90;
+    var N = 5, steps = vertical ? 40 : 64;
     ctx.globalCompositeOperation = 'lighter';
     for (var k = 0; k < N; k++) {
-      for (var pass = 0; pass < 2; pass++) {
+      for (var pass = vertical ? 1 : 0; pass < 2; pass++) {
         ctx.beginPath();
         for (var i = 0; i <= steps; i++) {
           var u = i / steps, p = pt(u, k, t);
           i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
         }
-        var g = vertical ? ctx.createLinearGradient(0, 0, 0, H) : ctx.createLinearGradient(0, 0, W, 0);
-        var left = (live ? 0.5 : 0.18) * (pass ? 1 : 0.18), right = (lit ? 0.6 : 0.08) * (pass ? 1 : 0.18);
-        g.addColorStop(0, 'rgba(' + BLUE + ',0)');
-        g.addColorStop(0.08, 'rgba(' + BLUE + ',' + left + ')');
-        g.addColorStop(Math.max(0.1, core - 0.08), 'rgba(' + SILVER + ',' + left + ')');
-        g.addColorStop(core, 'rgba(' + GOLD + ',' + Math.max(left, right) + ')');
-        g.addColorStop(0.92, 'rgba(' + GOLD + ',' + right + ')');
-        g.addColorStop(1, 'rgba(' + GOLD + ',0)');
-        ctx.strokeStyle = g;
+        ctx.strokeStyle = cache.grads[lit ? 1 : 0][pass];
         ctx.lineWidth = pass ? 1.1 : 7;
         ctx.stroke();
       }
@@ -141,16 +160,17 @@
 
   function drawFloor(t) {
     if (vertical) return;
-    var rows = 7, gap = 13, y0 = H - 92;
+    var rows = 7, y0 = H - 92, cols = cache.floor;
     for (var r = 0; r < rows; r++) {
-      for (var x = 8; x < W; x += gap) {
-        var f = x / W;
+      ctx.globalAlpha = 0.06 + r * 0.035;
+      for (var i = 0; i < cols.length; i++) {
+        var x = cols[i][0];
         var y = y0 + r * 10 + Math.sin(x * 0.011 + t * 0.55 + r * 0.5) * 14 + Math.sin(x * 0.004 - t * 0.3) * 10;
-        var c = mix(BLUE, GOLD, Math.min(1, Math.max(0, (f - 0.3) * 1.6)));
-        ctx.fillStyle = 'rgba(' + c.map(Math.round) + ',' + (0.06 + r * 0.035) + ')';
-        ctx.fillRect(x, y, 1.6, 1.6);
+        ctx.fillStyle = cols[i][1];
+        ctx.fillRect(x, y, 1.8, 1.8);
       }
     }
+    ctx.globalAlpha = 1;
   }
 
   function spawn() {
@@ -159,7 +179,8 @@
 
   function drawParticles(t, dt) {
     var core = axis.marks[2], fr = axis.marks[1], open = step >= 3;
-    if (step >= 1 && particles.length < (open ? 46 : 22) && Math.random() < (open ? 0.5 : 0.18)) spawn();
+    var cap = vertical ? 12 : (open ? 40 : 22);
+    if (step >= 1 && particles.length < cap && Math.random() < (open ? 0.5 : 0.18)) spawn();
     ctx.globalCompositeOperation = 'lighter';
     particles = particles.filter(function (p) {
       var speed = p.v;
@@ -172,20 +193,22 @@
       if (p.u >= 0.99 || p.life <= 0) return false;
       var q = pt(p.u, p.k, t);
       var gold = p.u > core - 0.02 && open;
-      var c = gold ? GOLD : mix(SILVER, BLUE, 0.4);
       var a = Math.min(1, p.life) * (gold ? 0.95 : 0.8);
-      ctx.fillStyle = 'rgba(' + c.map(Math.round) + ',' + a * 0.18 + ')';
+      ctx.fillStyle = gold ? cache.gold : cache.blue;
+      ctx.globalAlpha = a * 0.18;
       ctx.beginPath(); ctx.arc(q.x, q.y, p.s * 3.2, 0, 6.283); ctx.fill();
-      ctx.fillStyle = 'rgba(' + c.map(Math.round) + ',' + a + ')';
+      ctx.globalAlpha = a;
       ctx.beginPath(); ctx.arc(q.x, q.y, p.s, 0, 6.283); ctx.fill();
       return true;
     });
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
   }
 
   var last = performance.now();
   function frame(now) {
     raf = null;
+    if (vertical && now - last < 30) { if (playing && inView) raf = requestAnimationFrame(frame); return; } // steady 30 fps on phones
     var t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     render(t, dt);
@@ -193,7 +216,7 @@
     if (playing && inView) raf = requestAnimationFrame(frame);
   }
   function render(t, dt) {
-    if (!ctx || !W) return;
+    if (!ctx || !W || !cache) return;
     ctx.clearRect(0, 0, W, H);
     drawFloor(t);
     drawRibbons(t);
@@ -204,7 +227,7 @@
     clearTimeout(timer);
     if (!playing || !inView) return;
     timer = setTimeout(function () {
-      logIdx = (logIdx + 1) % LOG.length;
+      logIdx = step >= 3 ? 3 + ((logIdx - 3 + 1) % 3) : (logIdx + 1) % 3;
       setLog(logIdx);
       next();
     }, 2600);
@@ -222,14 +245,22 @@
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); render(0, 0); });
 
+  var sw = jr.querySelector('[data-switch]'), touched = false, autoT = null;
+  function flip(on) {
+    setStep(on ? 5 : 2);
+    if (sw) sw.setAttribute('aria-pressed', String(on));
+    particles = [];
+  }
+  if (sw) sw.addEventListener('click', function () { touched = true; clearTimeout(autoT); flip(step < 3); });
+
   if (calm || !('IntersectionObserver' in window)) {
-    setStep(5);
+    flip(true);
     if (hudClock) hudClock.textContent = 't+08.9s';
     render(1.2, 0);
     return;
   }
 
-  setStep(5);
+  flip(false);
   playing = true;
   playBtn.hidden = false;
   playBtn.addEventListener('click', function () {
@@ -241,8 +272,12 @@
   });
   new IntersectionObserver(function (entries) {
     inView = entries[0].isIntersecting;
-    inView ? start() : stop();
-  }, { threshold: 0.2 }).observe(jr);
+    if (inView) {
+      start();
+      // nobody has pressed it yet: switch it on for them after a short look at the "before"
+      if (!touched && step < 3 && !autoT) autoT = setTimeout(function () { autoT = null; if (!touched && inView) flip(true); }, 6500);
+    } else { stop(); clearTimeout(autoT); autoT = null; }
+  }, { threshold: 0.35 }).observe(jr);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else if (inView) start();
   });

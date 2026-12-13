@@ -552,12 +552,81 @@ JR_SCENE = {
     "flow": '<g class="sc-flow"><path class="tangle" d="M14 22C60 22 50 72 146 70"/><path class="tangle" d="M14 38C70 10 90 70 146 22"/><path class="tangle" d="M14 54C40 90 110 0 146 54"/><path class="tangle" d="M14 70C80 60 60 30 146 38"/><path class="line l1" d="M14 22H146"/><path class="line l2" d="M14 38H146"/><path class="line l3" d="M14 54H146"/><path class="line l4" d="M14 70H146"/><circle class="nd" cx="14" cy="22" r="3.4"/><circle class="nd nd-r" cx="146" cy="22" r="3.4"/><circle class="nd" cx="14" cy="38" r="3.4"/><circle class="nd nd-r" cx="146" cy="38" r="3.4"/><circle class="nd" cx="14" cy="54" r="3.4"/><circle class="nd nd-r" cx="146" cy="54" r="3.4"/><circle class="nd" cx="14" cy="70" r="3.4"/><circle class="nd nd-r" cx="146" cy="70" r="3.4"/><circle class="pk pk1" cx="0" cy="0" r="2" style="offset-path:path(\'M14 22H146\')"/><circle class="pk pk2" cx="0" cy="0" r="2" style="offset-path:path(\'M14 38H146\')"/><circle class="pk pk3" cx="0" cy="0" r="2" style="offset-path:path(\'M14 54H146\')"/><circle class="pk pk4" cx="0" cy="0" r="2" style="offset-path:path(\'M14 70H146\')"/><text class="cap c-off" x="80" y="10" text-anchor="middle">tangled hand-offs</text><text class="cap c-on" x="80" y="10" text-anchor="middle">clean, automatic flow</text></g>',
     "grow": '<g class="sc-grow"><defs><linearGradient id="jr-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4B483" stop-opacity=".45"/><stop offset="1" stop-color="#D4B483" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M8 22h144M8 46h144M8 70h144"/><path class="axis" d="M8 80h144"/><path class="before" d="M8 72C50 71 100 69 152 66"/><path class="area" d="M8 72C52 70 82 60 106 42S138 14 152 10V80H8z"/><path class="after" d="M8 72C52 70 82 60 106 42S138 14 152 10"/><circle class="ring" cx="152" cy="10" r="7"/><circle class="end" cx="152" cy="10" r="3"/><text class="lbl" x="10" y="26">10×</text><text class="lbl-sm" x="10" y="38">after</text><text class="lbl-sm" x="150" y="62" text-anchor="end">before</text></g>',
 }
+# ---- redrawn scene art for the vision journey (cards 01, 02, 04, 05) ----
+_TOOL = json.loads((Path(__file__).parent / "tool_icons.json").read_text())
+
+
+def _app(cx, cy, s, key, name=""):
+    """A small app tile: white rounded square with the tool's real icon (Tally has none, so its name)."""
+    r = s * .24
+    out = (f'<rect x="{cx - s / 2:.1f}" y="{cy - s / 2 + 1.5:.1f}" width="{s}" height="{s}" rx="{r:.1f}" fill="#020a18" stroke="none" opacity=".45"/>'
+           f'<rect x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" width="{s}" height="{s}" rx="{r:.1f}" fill="#FFFFFF" stroke="none"/>')
+    ic = _TOOL.get(key)
+    if ic:
+        q = s * .56
+        out += (f'<svg x="{cx - q / 2:.1f}" y="{cy - q / 2:.1f}" width="{q:.1f}" height="{q:.1f}" viewBox="0 0 24 24">'
+                f'<path fill="#{ic["hex"]}" stroke="none" d="{ic["path"]}"/></svg>')
+    else:
+        out += f'<text x="{cx}" y="{cy + s * .12:.1f}" text-anchor="middle" class="app-word" style="font-size:{s * .27:.1f}px">{name}</text>'
+    return out
+
+
+def _person(cx, cy, k=1.0, cls="pp"):
+    return (f'<g class="{cls}"><circle cx="{cx}" cy="{cy - 5 * k:.1f}" r="{3.6 * k:.1f}"/>'
+            f'<path d="M{cx - 7 * k:.1f},{cy + 6 * k:.1f} c1.4-5 4-6.6 {7 * k:.1f}-6.6 s5.6 1.6 {7 * k:.1f} 6.6"/></g>')
+
+
+def _check(cx, cy, cls="ok"):
+    return (f'<g class="{cls}"><circle cx="{cx}" cy="{cy}" r="5.2" fill="#D4B483" stroke="none"/>'
+            f'<path d="M{cx - 2.4},{cy} l1.7,1.8 l3.1,-3.5" fill="none" stroke="#041229" stroke-width="1.5"/></g>')
+
+
+_eco_apps = [(15, 40, "gmail"), (42, 30, "googlesheets"), (70, 25, "whatsapp"), (98, 30, "tally"), (125, 40, "hubspot")]
+JR_SCENE["eco"] = ('<g class="sc-eco2">'
+    '<path class="arc" d="M15,40 Q70,4 125,40"/>'
+    + "".join(f'<g class="app a{i}">{_app(x, y, 25, k, "Tally")}</g>' for i, (x, y, k) in enumerate(_eco_apps))
+    + _person(50, 73, .95) + _person(70, 71, 1.05) + _person(90, 73, .95)
+    + '</g>')
+
+JR_SCENE["friction"] = ('<g class="sc-fr2">'
+    + _app(17, 28, 27, "gmail")
+    + '<g class="badge"><circle cx="29" cy="15" r="8" fill="#E3A08C" stroke="none"/><text x="29" y="18.2" text-anchor="middle" class="bn">12</text></g>'
+    + '<path class="hop" d="M32,28 C42,28 46,21 54,22"/><path class="hop" d="M90,22 C98,21 103,28 117,28"/>'
+    + _person(72, 26, 1.2, "pp typer")
+    + '<rect class="kb" x="60" y="37" width="24" height="7" rx="2"/><path class="keys" d="M63,40.5h2M67,40.5h2M71,40.5h2M75,40.5h2M79,40.5h2"/>'
+    + '<g class="x"><path d="M98,20 l6,6 M104,20 l-6,6"/></g>'
+    + _app(129, 28, 27, "tally", "Tally")
+    + '<circle class="clk" cx="40" cy="69" r="8.5"/><path class="clk-h" d="M40,69 V63"/>'
+    + '<text x="54" y="72.5" class="wait">2 days waiting</text>'
+    + '</g>')
+
+_fl_tiles = [(124, 15, "tally"), (124, 42, "googlesheets"), (124, 69, "whatsapp")]
+_fl_paths = [f"M76,42 C98,42 96,{y} 112,{y}" for _, y, _ in _fl_tiles]
+JR_SCENE["flow"] = ('<g class="sc-flow2">'
+    + '<path class="ln" d="M30,42 H54"/>' + "".join(f'<path class="ln" d="{d}"/>' for d in _fl_paths)
+    + _app(16, 42, 27, "gmail")
+    + '<circle class="hub-r" cx="65" cy="42" r="14"/><circle class="hub" cx="65" cy="42" r="10.5"/>'
+    + '<text x="65" y="45.4" text-anchor="middle" class="hub-t">JP</text>'
+    + "".join(_app(x, y, 24, k, "Tally") for x, y, k in _fl_tiles)
+    + "".join(_check(x + 11, y - 10, f"ok k{i}") for i, (x, y, _) in enumerate(_fl_tiles))
+    + '<circle class="pk p0" r="2.6" style="offset-path:path(\'M30,42 H54\')"/>'
+    + "".join(f'<circle class="pk p{i + 1}" r="2.6" style="offset-path:path(\'{d}\')"/>' for i, d in enumerate(_fl_paths))
+    + '</g>')
+
+_bars = [(12, 12), (34, 17), (56, 24), (78, 34), (100, 47), (122, 64)]
+JR_SCENE["grow"] = ('<g class="sc-grow2"><defs><linearGradient id="jr-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2C389"/><stop offset="1" stop-color="#A6813F"/></linearGradient></defs>'
+    + '<path class="base" d="M6,80 H154"/>'
+    + "".join(f'<rect class="bar b{i}{" gold" if i >= 3 else ""}" x="{x}" y="{80 - h}" width="16" height="{h}" rx="3"/>' for i, (x, h) in enumerate(_bars))
+    + '<text x="130" y="11" text-anchor="middle" class="goal">goal</text>'
+    + '<text x="20" y="88" text-anchor="middle" class="ax">before</text><text x="130" y="88" text-anchor="middle" class="ax">after</text>'
+    + '</g>')
+
 JR_STAGES = [
-    ("eco", "layers", "eco", "Your systems", "The software, data and teams you have", "0 0 170 80"),
-    ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 170 80"),
+    ("eco", "layers", "eco", "Your systems", "The software, data and teams you have", "0 0 140 86"),
+    ("friction", "alert", "friction", "Operational friction", "Manual steps, waiting, rework", "0 0 146 84"),
     ("core", "node", "core", "Intelligence layer", "Agents and automation, added on top", "0 0 200 150"),
-    ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 160 80"),
-    ("grow", "bars", "grow", "10× outcomes", "The goal on the work we automate", "0 0 160 88"),
+    ("flow", "bolt", "flow", "Transformation", "Connected, autonomous workflows", "0 0 140 84"),
+    ("grow", "bars", "grow", "10× outcomes", "The goal on the work we automate", "0 0 160 92"),
 ]
 
 
@@ -565,19 +634,27 @@ JR_LOGO = ('<picture class="jr-logo"><source srcset="/assets/brand/jp-co-wordmar
            '<img src="/assets/brand/jp-co-wordmark-on-dark.png" width="298" height="124" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture>')
 
 
+JR_SWITCH = ('<button type="button" class="jr-switch" data-switch aria-pressed="false">'
+             '<span class="jr-switch-track" aria-hidden="true"><span class="jr-switch-knob"></span></span>'
+             '<span class="jr-switch-l"><span class="off">Switch on intelligence</span><span class="on">Intelligence on</span></span></button>')
+JR_HUMAN = ('<p class="jr-human" aria-live="polite"><span class="jr-human-dot" aria-hidden="true"></span>'
+            '<span>Invoice over ₹25k</span><span class="jr-human-btn">Approve</span></p>')
+
+
 def journey():
     def ico(k):
         return f'<svg class="jr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SVG[k]}</svg>'
     cards = "".join(
-        f'<li class="jr-card jr-{k}" data-i="{i}"><div class="jr-glass">{ico(icon)}<h3 class="jr-title">{t}</h3><p class="jr-sub">{sub}</p>{JR_LOGO if k == "core" else ""}'
+        f'<li class="jr-card jr-{k}" data-i="{i}"><div class="jr-glass">{ico(icon)}<h3 class="jr-title"><span class="jr-n">0{i}</span>{t}</h3><p class="jr-sub">{sub}</p>{JR_LOGO if k == "core" else ""}{JR_SWITCH if k == "core" else ""}{JR_HUMAN if k == "grow" else ""}'
         f'<svg class="jr-scene" viewBox="{vb}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{JR_SCENE[scene]}</svg></div>'
         f'<span class="jr-base" aria-hidden="true"></span></li>'
         for i, (k, icon, scene, t, sub, vb) in enumerate(JR_STAGES, 1))
     return (f'<div class="jr" id="jr" data-step="5">'
             f'<canvas class="jr-canvas" aria-hidden="true"></canvas>'
-            f'<div class="jr-hud" aria-hidden="true"><span class="jr-live"><i></i>agent run</span><span data-hud-stage>stage 0/5</span><span data-hud-clock>t+00.0s</span></div>'
+            f'<p class="jr-state" aria-live="polite"><span class="b">Before: <em>every step waits on a person.</em></span><span class="a">After: <em>routine work runs on its own.</em> You approve the exceptions.</span></p>'
             f'<ol class="jr-cards" role="list" aria-label="How a business changes, in five stages">{cards}</ol>'
             f'<p class="jr-log" data-log aria-hidden="true"><time>09:41:02</time><span class="k">inbox</span><span class="v">12 new items · 3 tools · 4 people</span></p>'
+            f'<p class="jr-cta"><span>That’s the difference on one workflow.</span> <a href="#contact">See it on yours: book a scoping call <span aria-hidden="true">→</span></a></p>'
             f'<button type="button" class="jr-play" data-play aria-label="Pause the animation" hidden>'
             f'<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5v9M10 2.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
             f'<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 2.5l7.5 4.5L4 11.5z" fill="currentColor"/></svg></button>'
