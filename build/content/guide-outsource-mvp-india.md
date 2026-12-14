@@ -46,6 +46,24 @@ A lower rate only helps if the project finishes. Most failed outsourcing project
 - How do you handle a change in scope halfway through?
 - What do I receive at handover, and who supports the product after launch?
 
+## Common questions
+
+### How much does it cost to outsource MVP development to India?
+
+Most Indian software firms charge $25 to $49 an hour, according to Clutch's 2026 pricing data, compared with $50 to $99 for US firms ([Clutch](https://clutch.co/developers/pricing)). The total depends on scope, so ask for a fixed price only after a short discovery phase has agreed what is in the first version.
+
+### How long does it take to build an MVP?
+
+It depends on scope. A common pattern is a one to two week discovery phase, then a build of a few months for a focused web app. Be wary of any timeline given before anyone has asked about your users and your data.
+
+### Who should own the code when you outsource an MVP?
+
+You should. The contract should assign all code, designs and documents to your company, and the repository, hosting and domain should be in your company's name from the first day of the project.
+
+### How do you work across time zones with a team in India?
+
+Agree on a fixed overlap window in your business hours and a weekly written update. India is 4.5 to 5.5 hours ahead of the UK and 9.5 to 10.5 hours ahead of US Eastern time, so early-morning calls in the US and early-afternoon calls in the UK work well.
+
 ## How JP & Co. handles this
 
 We are a technology company in Hyderabad, led by a product designer. A [Product Discovery Sprint](https://www.jpandcotech.com/packages/#discovery-sprint) gives you an agreed scope and a clickable prototype in two weeks. An [MVP Build](https://www.jpandcotech.com/packages/#mvp-build) takes eight to twelve weeks, with code in your repository from day one.

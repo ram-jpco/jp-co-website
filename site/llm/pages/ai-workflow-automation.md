@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: Scope, deliverables, process and questions for AI and workflow automation work
 
-Content updated: 2026-12-09
+Content updated: 2026-12-14
 
 Source revision: 7f10f5d+local
 
@@ -97,6 +97,10 @@ Yes. Where AI is used, the design shows what it did and includes review points, 
 ### What do we get at the end?
 
 A process map with agreed automation opportunities, a working automation or prototype for the selected workflow, and documentation and hand-over notes for your team.
+
+### How much does AI workflow automation cost?
+
+It depends on how many tools the workflow touches and how clean the data is, so we confirm a fixed price in writing after a scoping call. For published market ranges and what drives the cost up or down, read our guide [How much does AI workflow automation cost in 2026?](https://www.jpandcotech.com/guides/ai-automation-cost/)
 
 ## Related services.
 

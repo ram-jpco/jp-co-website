@@ -77,9 +77,9 @@ Engineering work is handed over with source code and technical documentation as 
 
 It depends on scope and complexity, so estimates are given after discovery rather than before. If scope changes, you are told early and the adjustment is agreed together.
 
-### Can you integrate with our existing systems?
+### What should we check before outsourcing an MVP?
 
-Yes. APIs and integrations with third-party services are part of the service, and internal tools are often built around the systems you already use.
+Make sure the code, hosting and accounts are in your company's name from day one, that payments are tied to working milestones, and that the scope is written down with a clear list of what is excluded. Our [buyer's checklist for outsourcing MVP development to India](https://www.jpandcotech.com/guides/outsource-mvp-india/) covers contracts, time zones and warning signs in more detail.
 
 ## Related services.
 

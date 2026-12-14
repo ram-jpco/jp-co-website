@@ -491,6 +491,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .legal-section { padding: 36px 0; border-bottom: 1px solid var(--border); }
 .legal-section:first-child { padding-top: 0; }
 .legal-section h2 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); }
+.legal-section h3 { margin-top: 28px; font-size: 1.125rem; }
+.legal-section h2 + h3 { margin-top: 18px; }
 .legal-section p, .legal-section ul { margin-top: 14px; color: var(--muted); }
 .legal-section ul { padding-left: 1.2em; display: grid; gap: 8px; }
 .legal-section strong { color: var(--text); font-weight: 600; }

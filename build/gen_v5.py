@@ -1327,7 +1327,8 @@ def pkg_card(k, full=True):
     items = "".join(f"<li>{inline(x)}</li>" for x in k["includes"]) if full else ""
     body = (f'<p class="pkg-meta"><span>{html.escape(k["time"])}</span></p><p>{inline(k["line"])}</p>'
             + (f'<p class="muted"><strong>For:</strong> {inline(k["for"])}</p><p class="list-title" style="margin-top:20px">What you get</p>'
-               f'<ul class="check-list" role="list" style="margin-top:12px">{items}</ul><p class="muted"><strong>Typical uses:</strong> {inline(k["examples"])}</p>' if full else ""))
+               f'<ul class="check-list" role="list" style="margin-top:12px">{items}</ul><p class="muted"><strong>Typical uses:</strong> {inline(k["examples"])}</p>'
+               + (f'<p class="muted"><a href="{k["guide"][1]}">{html.escape(k["guide"][0])}</a></p>' if k.get("guide") else "") if full else ""))
     link = (("Ask about this package", f"/contact/?package={k['slug']}", f": {k['name']}") if full
             else ("See what’s included", f"/packages/#{k['slug']}", f"in {k['name']}"))
     return k["name"], body, link
@@ -1391,10 +1392,13 @@ def guides_hub():
     return doc("guides/index.html", "", main)
 
 
+GUIDE_UPDATED = {"outsource-mvp-india": "14 December 2026"}
+
+
 def guide_page(s, src, title):
     crumbs = ["[Home](https://www.jpandcotech.com/)", "[Guides](https://www.jpandcotech.com/guides/)", title]
     close = cta_section({"h2": "Want a second opinion on your project? Book a scoping call.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]})
-    return legal(src, f"guides/{s}/index.html", title, eb="Guide", eff="Updated 3 December 2026 · By Lakshmi Narayana (Ram)", crumbs=crumbs, after=close)
+    return legal(src, f"guides/{s}/index.html", title, eb="Guide", eff=f"Updated {GUIDE_UPDATED.get(s, '3 December 2026')} · By Lakshmi Narayana (Ram)", crumbs=crumbs, after=close)
 
 
 PAGES = {

@@ -37,3 +37,18 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell Bing, Yandex and other IndexNow engines about every page after each deploy.
+  # The key file lives at site/ebf88ef4d05fffb1ee8b150deaf9273c.txt; keep it published.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          URLS=$(grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed -e 's/<loc>//' -e 's#</loc>##' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(printf '{"host":"www.jpandcotech.com","key":"ebf88ef4d05fffb1ee8b150deaf9273c","keyLocation":"https://www.jpandcotech.com/ebf88ef4d05fffb1ee8b150deaf9273c.txt","urlList":%s}' "$URLS")
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"

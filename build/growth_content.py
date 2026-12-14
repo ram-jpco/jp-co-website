@@ -17,6 +17,7 @@ PACKAGES = [
             "30 days of fixes after launch",
         ],
         "examples": "Lead follow-up and CRM updates, invoice and document intake, weekly reporting, support ticket triage.",
+        "guide": ("Guide: how much AI workflow automation costs", "/guides/ai-automation-cost/"),
     },
     {
         "slug": "ai-knowledge-assistant",
@@ -102,6 +103,7 @@ PACKAGES = [
             "30 days of fixes after launch",
         ],
         "examples": "B2B SaaS, client portals, booking and scheduling tools, internal operations apps.",
+        "guide": ("Buyer’s checklist: outsourcing MVP development to India", "/guides/outsource-mvp-india/"),
     },
 ]
 
