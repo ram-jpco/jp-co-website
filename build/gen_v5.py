@@ -1173,57 +1173,59 @@ def approach():
 
 
 def about():
-    p = parse("about")
-    mission, founder, principles, facts, close = p["sections"]
-    mp = paras(mission["blocks"])[0]
-    card = ('<aside class="person-card on-dark" aria-label="Leadership">'
+    card = ('<aside class="person-card on-dark founder-card" aria-label="Founder">'
             '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
-            '<h3>Lakshmi Narayana (Ram)</h3><p>CEO &amp; Founder</p><p>Product designer · Engineering background</p><ul>'
+            '<p class="founder-name">Lakshmi Narayana (Ram)</p><p>Founder, JP &amp; Co. Technologies</p><p>Product designer · Engineering background</p><ul>'
             '<li><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></li>'
             '<li><a href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">LinkedIn: in/uxram<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></aside>')
-    mission_html = (f'<section class="section" aria-labelledby="mission-title"><div class="container split">'
-                    f'<div>{eyebrow("Mission")}<h2 id="mission-title">{inline(mission["h2"])}</h2><p class="lead" style="margin-top:20px">{inline(mp)}</p></div>{card}</div></section>')
-    fb = founder["blocks"]
-    fparas = [b[1] for b in fb if b[0] == "p"]
-    # timeline: dt followed by p "role · date"
-    tl, i = [], 0
-    while i < len(fb):
-        if fb[i][0] == "dt":
-            role, _, meta = fb[i + 1][1].partition(" · ")
-            tl.append(f'<div><dt>{html.escape(fb[i][1])}</dt><dd>{inline(role)}<span class="meta">{inline(meta)}</span></dd></div>')
-            i += 2
-            continue
-        i += 1
-    bio = [x for x in fparas if " · " not in x or x.startswith("See")]
-    bio_main = [x for x in bio if not x.startswith("See his")]
-    see = [x for x in bio if x.startswith("See his")]
-    founder_html = (f'<section class="section section-alt" aria-labelledby="founder-title"><div class="container split">'
-                    f'<div class="sticky">{eyebrow("The founder")}<h2 id="founder-title">{inline(founder["h2"])}</h2>'
-                    f'</div>'
-                    f'<div><div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in bio_main)}</div>'
-                    + (f'<dl class="facts" style="margin-top:36px">{"".join(tl)}</dl>' if tl else '')
-                    + (f'<p class="prose muted" style="margin-top:20px">{"".join(inline(x) for x in see)}</p>' if see else '')
-                    + '</div></div></section>')
-    pitems = [(h, "".join(f"<p>{inline(x)}</p>" for x in paras(b)), None) for h, b in groups(principles["blocks"]) if h]
-    principles_html = (f'<section class="section band-dark on-dark" aria-labelledby="principles-title"><div class="container">'
-                       f'{section_head(principles["h2"], "How we work", paras(principles["blocks"])[0], hid="principles-title")}'
-                       f'{card_grid(pitems, 3, cls="card-rule")}</div></section>')
-    fbk, rows, i = facts["blocks"], [], 0
-    while i < len(fbk):
-        if fbk[i][0] == "dt":
-            val = fbk[i + 1][1]
-            if fbk[i][1] == "Contact":
-                val_html = '<a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>'
-            else:
-                val_html = inline(val)
-            rows.append(f'<div><dt>{html.escape(fbk[i][1])}</dt><dd>{val_html}</dd></div>')
-            i += 2
-            continue
-        i += 1
+    note = [
+        "Most small businesses I talk to don’t need more software. They need enquiries answered, invoices chased and customers looked after, without someone spending half the day copying things between WhatsApp, email and Tally.",
+        "I’m a product designer with an engineering background, and much of my work has been AI software where people and AI agents work side by side. I started JP &amp; Co. to bring that work to businesses that can’t hire a team to build it.",
+        "So we run it for you. A desk is set up inside the tools you already use, we check its work, and anything that needs a decision comes to you. If you’re starting something new, we design and build the system it runs on, and it belongs to you.",
+        "If that sounds like your week, write to me. I read every message.",
+    ]
+    note_html = (f'<section class="section" aria-labelledby="note-title"><div class="container split founder-split">'
+                 f'<div class="sticky">{card}</div>'
+                 f'<div class="founder-note">{eyebrow("A note from the founder")}<h2 id="note-title">Why JP&nbsp;&amp;&nbsp;Co. exists.</h2>'
+                 f'<div class="prose">{"".join(f"<p>{x}</p>" for x in note)}</div>'
+                 f'<p class="signature"><span class="sig-name">Lakshmi Narayana (Ram)</span><span class="sig-role">Founder, JP &amp; Co. Technologies</span></p>'
+                 f'</div></div></section>')
+    promises = [
+        ("You talk to me", "<p>From the first call to the monthly review, you deal with the person who designs and runs your desk.</p>"),
+        ("A written quote first", "<p>Setup and the monthly running are quoted in writing before anything starts.</p>"),
+        ("Your data stays yours", "<p>Desks work in your own accounts, with only the access they need. Code and automations belong to you.</p>"),
+        ("You make the calls", "<p>Anything unusual, costly or uncertain comes to you before it happens.</p>"),
+    ]
+    promises_html = (f'<section class="section band-dark on-dark" aria-labelledby="promise-title"><div class="container">'
+                     f'{section_head("How I work with you.", "Commitments", hid="promise-title")}'
+                     f'{card_grid([(h, b, None) for h, b in promises], 4, cls="card-rule")}</div></section>')
+    logos = []
+    lead_first = [x for x in PRODUCTS if x[0] == 'meebuddy'] + [x for x in PRODUCTS if len(x) > 5 and x[0] != 'meebuddy'] + [x for x in PRODUCTS if len(x) <= 5]
+    for pr in lead_first:
+        sl, nm = pr[0], pr[1]
+        if sl in APP_LOGOS:
+            b = f"/assets/clients/{sl}-logo"; h = 22 if 560 / APP_LOGOS[sl] > 5 else 30; w = round(560 * h / APP_LOGOS[sl])
+            logos.append(f'<li class="proof-logo{" proof-wide" if h == 22 else ""}"><picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="{w}" height="{h}" alt="{html.escape(nm)}" loading="lazy" decoding="async" /></picture></li>')
+        elif sl in APP_ICONS:
+            b = APP_ICONS[sl]
+            logos.append(f'<li class="proof-logo proof-icon"><picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="36" height="36" alt="{html.escape(nm)}" loading="lazy" decoding="async" /></picture></li>')
+    proof_html = (f'<section class="section" aria-labelledby="proof-title"><div class="container split">'
+                  f'<div>{eyebrow("Work so far")}<h2 id="proof-title">Apps we’ve designed and built.</h2>'
+                  f'<p class="lead" style="margin-top:20px">News, shopping, health, inventory and careers apps, each owned by the client. We build with AZLogic Solutions, our core technology partner in Mesa, Arizona.</p>'
+                  f'<div class="actions" style="margin-top:28px">{btn("See the work", "/work/", "secondary")}</div></div>'
+                  f'<ul class="about-logos" role="list">{"".join(logos)}</ul></div></section>')
+    rows = [("Company", "JP &amp; Co. Technologies"), ("Based in", "Hyderabad, India"),
+            ("Founder", "Lakshmi Narayana (Ram)"),
+            ("What we do", '<a class="text-link" href="/services/">Lead, collections and customer desks</a> for small businesses, and <a class="text-link" href="/packages/">new apps and systems</a> for new ones'),
+            ("Contact", '<a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>')]
     facts_html = (f'<section class="section section-alt" aria-labelledby="facts-title"><div class="container split">'
-                  f'<div>{eyebrow("At a glance")}<h2 id="facts-title">{inline(facts["h2"])}</h2></div><dl class="facts">{"".join(rows)}</dl></div></section>')
-    main = (page_hero("About", p["h1"], p["lead"]) + mission_html + founder_html + principles_html
-            + facts_html + cta_section(close))
+                  f'<div>{eyebrow("At a glance")}<h2 id="facts-title">Company facts</h2></div><dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)}</dl></div></section>')
+    close = {"h2": "Talk to Ram about your business. Thirty minutes, no obligation.",
+             "blocks": [("p", "Tell us which tools you use and where work gets stuck. You’ll get a written quote before anything starts."),
+                        ("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
+    main = (page_hero("About", "Small-business AI, run by the person who builds it.",
+                      ["JP & Co. Technologies is a Hyderabad company that runs AI desks for small businesses and builds apps for new ones. It is led by its founder, Lakshmi Narayana (Ram)."])
+            + note_html + promises_html + proof_html + facts_html + cta_section(close))
     return doc("about/index.html", "/about/", main)
 
 
