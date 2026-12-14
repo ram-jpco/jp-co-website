@@ -18,7 +18,7 @@ SERVICES = [
     ("product-design-ux", "Product Design & UX"),
     ("product-strategy", "Product & AI Strategy"),
 ]
-NAV = [("/services/", "Services"), ("/packages/", "Packages"), ("/approach/", "Approach"), ("/guides/", "Guides"), ("/about/", "About")]
+NAV = [("/services/", "Desks"), ("/packages/", "Build"), ("/work/", "Work"), ("/about/", "About")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 ICON = {
@@ -294,14 +294,14 @@ except Exception:
 
 
 def footer():
-    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in [("/", "Home")] + NAV + [("/work/", "Selected work"), ("/contact/", "Contact")])
+    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in [("/", "Home")] + NAV[:3] + [("/approach/", "Approach")] + NAV[3:] + [("/guides/", "Guides"), ("/contact/", "Contact")])
     svc = "".join(f'<li><a href="/services/{s}/">{html.escape(n)}</a></li>' for s, n in SERVICES)
     return f"""<footer class="site-footer on-dark">
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
             <a href="/" aria-label="JP &amp; Co. Technologies, home"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></a>
-            <p>AI agents and automation for the tools your team already uses. Based in Hyderabad, working worldwide.</p>
+            <p>AI desks for small businesses, run inside the tools you already use. Based in Hyderabad, working worldwide.</p>
           </div>
           <nav class="footer-col" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul>{explore}</ul></nav>
           <nav class="footer-col" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul>{svc}</ul></nav>
@@ -483,7 +483,8 @@ def partner_section():
 
 
 APP_ICONS = {"mee24news": "/assets/clients/mee24news-icon"}
-APP_LOGOS = {"careercova": 142, "meebuddy": 187, "livebreak": 154}  # height at 560 px wide
+APP_LOGOS = {"careercova": 142, "meebuddy": 187, "livebreak": 154,
+             "andhrapatham": 86, "godownwala": 74, "hospital-hub": 101, "ap-dandora": 84}  # height at 560 px wide
 
 
 def app_media(slug_, name):
@@ -766,7 +767,6 @@ def two_visions():
             f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1, human)}'
             f'{card(*TV_IN[1], 2)}{wire(2, "a")}{wire(2, "b")}{card(*TV_OUT[1], 2)}'
             f'</div>'
-            f'<div class="tv-proof"><span>Built by us, live today</span>{logos}<a href="/work/">See all eight apps <span aria-hidden="true">→</span></a></div>'
             f'</div>')
 
 
@@ -775,12 +775,9 @@ def vision_intro():
             f'<div class="vis-head">'
             f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>'
             f'<div class="vis-copy" data-reveal style="--d:120ms">'
-            f'<p class="vis-mission">Some businesses need the tools they already have to work together. Some need a system built from scratch.</p>'
-            f'<p>We do both. AI automation for the business you run, and software for the one you’re starting, with a person always in charge of the decisions that matter.</p>'
+            f'<p class="vis-mission">AI automation for the business you run. Software for the one you’re starting. A person always in charge of the decisions.</p>'
             f'</div></div>'
             f'<div class="vis-art" data-reveal style="--d:80ms">{two_visions()}</div>'
-            f'<div class="vis-close" data-reveal><p class="vis-statement">Your business, made intelligent. <em>Your idea, built right.</em></p>'
-            f'<a class="btn btn-primary" href="#contact"><span class="label">Talk to us about your setup</span>{ARROW}</a></div>'
             f'</div><script src="/js/vision.js" defer></script></section>')
 
 def proof_strip():
@@ -788,15 +785,16 @@ def proof_strip():
         s, n = p[0], p[1]
         if s in APP_LOGOS:
             b = f"/assets/clients/{s}-logo"
-            w = round(560 * 30 / APP_LOGOS[s])
-            return (f'<li class="proof-logo"><picture><source srcset="{b}.webp" type="image/webp" />'
-                    f'<img src="{b}.png" width="{w}" height="30" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>')
+            h = 22 if 560 / APP_LOGOS[s] > 5 else 30
+            w = round(560 * h / APP_LOGOS[s])
+            return (f'<li class="proof-logo{" proof-wide" if h == 22 else ""}"><picture><source srcset="{b}.webp" type="image/webp" />'
+                    f'<img src="{b}.png" width="{w}" height="{h}" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>')
         if s in APP_ICONS:
             b = APP_ICONS[s]
             return (f'<li class="proof-logo proof-icon"><picture><source srcset="{b}.webp" type="image/webp" />'
                     f'<img src="{b}.png" width="36" height="36" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>')
         return f'<li>{html.escape(n)}</li>'
-    ordered = [p for p in PRODUCTS if p[0] in APP_LOGOS or p[0] in APP_ICONS] + [p for p in PRODUCTS if p[0] not in APP_LOGOS and p[0] not in APP_ICONS]
+    ordered = [p for p in PRODUCTS if len(p) > 5] + [p for p in PRODUCTS if len(p) <= 5]
     names = "".join(item(p) for p in ordered)
     return (f'<section class="proof-strip" aria-label="Clients and partner"><div class="container proof-inner">'
             f'<div class="proof-clients"><p class="proof-label">Client apps we’ve built</p><div class="proof-viewport"><div class="proof-track"><ul class="proof-names" role="list">{names}</ul>'
@@ -834,14 +832,14 @@ ENDPOINT = "https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usj
 def quick_contact():
     req = '<span class="req" aria-hidden="true">*</span>'
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
-            f'<div><p class="sec-index"><span>06</span>Contact</p><h2 id="start-title">Let’s look at how your business runs today.</h2>'
-            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us about your tools and the work that slows your team down, and we’ll show you where intelligence fits. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
-            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written outline with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
+            f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us which desk you need.</h2>'
+            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we’ll show you what a desk would handle. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
+            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written quote for setup and the monthly running.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'
             f'<div class="form-row"><div class="field"><label for="contact-name">Name{req}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-invalid="false" /></div>'
             f'<div class="field"><label for="contact-email">Email{req}</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-invalid="false" /></div></div>'
-            f'<div class="field"><label for="contact-details">What would you like to improve?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
+            f'<div class="field"><label for="contact-details">Which desk, or what would you like to build?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
             f'<div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>'
             f'<p class="form-note">Used only to reply to you. See our <a href="/privacy/">Privacy Policy</a>.</p>'
             f'<div><button type="submit" class="btn btn-primary"><span class="label">Book a scoping call</span>{ARROW}</button></div>'
@@ -853,7 +851,7 @@ def work_page():
     items = list(enumerate([p for p in PRODUCTS if p[0] in shown], 1))
     grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
             f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
-    close = {"h2": "Want your own systems connected like this? Tell us what you run today.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]}
+    close = {"h2": "Want an app like these, or a desk running for you?", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
     main = (page_hero("Work", "Selected client work", ["A few of the apps we have designed and built for clients in news, local commerce and careers. Each one belongs to the client."])
             + grid + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
@@ -941,12 +939,12 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">We connect AI agents and automation to the business you already run, and build the systems for the one you’re starting next. Based in Hyderabad, working with teams worldwide.</p>
-          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See how it works", "#vision", "secondary", False)}</div>
+          <p class="hero-lead enter enter-3">We run AI desks for small businesses, inside the tools you already use. You step in only when a decision is yours.</p>
+          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See the desks", "#desks", "secondary", False)}</div>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
-    return doc("index.html", "/", hero + vision_intro() + capabilities() + how_we_work() + outcomes() + quick_contact())
+    return doc("index.html", "/", hero + proof_strip() + vision_intro() + desks() + how_we_work() + faq_list(DESK_FAQ[:4], "Before you book a call.", alt=False) + quick_contact())
 
 
 CAPS = [
@@ -977,29 +975,96 @@ def capabilities():
             f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
 
 
+DESKS = [
+    ("lead", "Lead desk", "More enquiries turned into customers.",
+     ["Replies to every enquiry from WhatsApp, Instagram, your website and email, day or night",
+      "Asks the right questions, then books a call or a visit",
+      "Logs every lead and follows up until they answer"],
+     "Hot leads and anything unusual, with the whole conversation so far.",
+     ["whatsapp", "instagram", "gmail", "hubspot", "googlecalendar"]),
+    ("collections", "Collections desk", "Get paid sooner, without awkward calls.",
+     ["Sends invoices and payment links as soon as the work is done",
+      "Polite reminders before and after the due date, on WhatsApp and email",
+      "Matches payments in Tally or your books and shows who is still due"],
+     "Disputes, part payments and anyone overdue past the limit you set.",
+     ["tally", "whatsapp", "gmail", "googlesheets"]),
+    ("customer", "Customer desk", "Every customer answered. Problems sorted.",
+     ["Answers routine questions from your own documents and price lists",
+      "Tracks orders, bookings and service requests",
+      "Logs every issue and keeps the customer updated"],
+     "Complaints, refunds and anything it is not sure about.",
+     ["whatsapp", "gmail", "googledrive", "zendesk"]),
+]
+
+
+def _chip(key):
+    ic = _TOOL.get(key)
+    name = ic["title"] if ic else "Tally"
+    inner = (f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#{ic["hex"]}" d="{ic["path"]}"/></svg>' if ic
+             else '<b aria-hidden="true">Tally</b>')
+    return f'<li title="{name}">{inner}<span class="visually-hidden">{name}</span></li>'
+
+
+def desks():
+    cards = "".join(
+        f'<li class="desk" id="desk-{k}"><p class="desk-n">Desk 0{i}</p><h3>{name}</h3><p class="desk-promise">{promise}</p>'
+        f'<ul class="desk-does" role="list">{"".join(f"<li>{d}</li>" for d in does)}</ul>'
+        f'<p class="desk-you"><span>Reaches you</span>{you}</p>'
+        f'<div class="desk-foot"><ul class="desk-tools" role="list" aria-label="Works with">{"".join(_chip(t) for t in tools)}</ul>'
+        f'<a class="btn btn-primary desk-btn" href="#contact" data-desk="{name}" aria-label="Ask about the {name.lower()}"><span class="label">Ask about this desk</span>{ARROW}</a></div></li>'
+        for i, (k, name, promise, does, you, tools) in enumerate(DESKS, 1))
+    build = ('<div class="desk-build"><div><p class="desk-n">For new businesses</p><h3>Starting something new? We build the system it runs on.</h3>'
+             '<p>Web and mobile apps, internal tools and AI features, designed and built by us and owned by you. Eight are live today.</p></div>'
+             f'<div class="actions">{btn("See the apps we’ve built", "/work/", "secondary", False)}<a class="btn btn-primary" href="#contact" data-desk="a new app or system"><span class="label">Talk about your idea</span>{ARROW}</a></div></div>')
+    return (f'<section class="section desks" id="desks" aria-labelledby="desks-title"><div class="container">'
+            f'<div class="home-head"><p class="sec-index"><span>03</span>Desks</p><h2 id="desks-title">Pick a desk. We run it for you.</h2>'
+            f'<p class="lead">Each desk is AI that works inside the tools you already use, run and checked by our team. No new software for your staff to learn, and you only see what needs your decision.</p></div>'
+            f'<ul class="desk-grid" role="list">{cards}</ul>{build}</div></section>')
+
+
+DESK_FAQ = [
+    ("How much does a desk cost?",
+     "A one-time setup and a monthly fee for running it. Both depend on how much work the desk handles and how many of your tools it connects to, so we quote in writing after a 30-minute call. No surprises later."),
+    ("What if the AI gets something wrong?",
+     "It doesn’t act on anything it isn’t sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check the desk’s work every week."),
+    ("Can we start small?",
+     "Yes. Most businesses start with one desk, usually the one closest to money: leads or collections. Once it pays for itself, we add the next."),
+    ("Is my data safe?",
+     "The desk works in your own accounts, with only the access it needs. Your data is used to run your desk and nothing else. Our <a href=\"/privacy/\">Privacy Policy</a> has the details."),
+    ("We need something built from scratch. Can you help?",
+     "Yes. We design and build web and mobile apps, internal tools and AI features for new businesses, and you own the code and accounts. See <a href=\"/work/\">the apps we’ve built</a>."),
+]
+
+
+def faq_list(items, title, eb="Questions", alt=False, hid="faq-title"):
+    body = "".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in items)
+    return (f'<section class="section{" section-alt" if alt else ""}" aria-labelledby="{hid}"><div class="container">'
+            f'<div class="split split-wide"><div class="sticky">{eyebrow(eb)}<h2 id="{hid}">{title}</h2></div><div class="faq">{body}</div></div></div></section>')
+
+
 def how_we_work():
     steps = [
-        ("01", "Discover", "1–2 weeks", "Map your tools and the work that slows your team down."),
-        ("02", "Design", "1–3 weeks", "Decide what agents handle and what people approve."),
-        ("03", "Integrate", "2–12 weeks", "Connect it to your systems in small, tested steps."),
-        ("04", "Optimise", "Ongoing", "Measure, tune, then move to the next workflow."),
+        ("01", "Scoping call", "30 minutes", "We look at your tools and pick the desk that will pay off first."),
+        ("02", "Connect", "Setup", "We plug the desk into the tools you already use and agree what reaches you."),
+        ("03", "Go live", "Day one", "The desk starts working. You approve the exceptions from your phone."),
+        ("04", "Report and tune", "Every month", "A short report on the work handled, and we keep improving it."),
     ]
     items = "".join(f'<li class="how-step"><span class="how-num">{n}</span><h3>{h}</h3><p>{d}</p><span class="how-time">{tm}</span></li>'
                     for n, h, tm, d in steps)
     return (f'<section class="section how" id="process" aria-labelledby="how-title"><div class="container">'
-            f'<div class="home-head"><p class="sec-index"><span>04</span>How we work</p><h2 id="how-title">How a project runs.</h2>'
-            f'<p class="lead">Four steps. The price is fixed in writing before we start.</p></div>'
+            f'<div class="home-head"><p class="sec-index"><span>04</span>How we work</p><h2 id="how-title">How a desk starts.</h2>'
+            f'<p class="lead">A written quote for setup and the monthly running before anything starts. Building something new follows its own fixed-price plan.</p></div>'
             f'<ol class="how-steps" role="list">{items}</ol>'
-            f'<p class="how-more"><a class="arrow-link" href="/approach/">See the full process{ARROW}</a></p></div></section>')
+            f'</div></section>')
 
 
 def outcomes():
-    outs = [("Faster execution", "Work moves the moment it arrives, instead of waiting in someone’s inbox."),
-            ("Lower operational overhead", "Fewer hours spent copying, chasing and checking between systems."),
-            ("Fewer errors", "Data is entered once and passed along, not retyped at every step."),
-            ("Room to grow", "Handle more orders, leads and requests without adding headcount at the same rate.")]
+    outs = [("More enquiries won", "Leads get an answer while they are still interested, not the next morning."),
+            ("Paid sooner", "Reminders go out on time, every time, so cash stops sitting in unpaid invoices."),
+            ("Customers kept", "Questions are answered and problems logged, so fewer people quietly leave."),
+            ("Room to grow", "Handle more leads, invoices and requests without adding staff at the same rate.")]
     items = "".join(f'<li data-out><span class="out-mark" aria-hidden="true"></span><h3>{h}</h3><p>{d}</p></li>' for h, d in outs)
-    measures = ["Hours per task", "Turnaround time", "Error rate", "Volume handled", "Cost per transaction"]
+    measures = ["Reply time", "Leads converted", "Days to get paid", "Requests handled", "Hours saved"]
     return (f'<section class="section band-dark on-dark outcomes" id="outcomes" aria-labelledby="out-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>05</span>Outcomes</p><h2 id="out-title">What changes when it works.</h2>'
             f'<p class="lead">We agree what to measure before we build, then check it after launch. These are the changes we aim for.</p></div>'
@@ -1010,22 +1075,29 @@ def outcomes():
 
 
 def services_hub():
-    p = parse("services")
-    blocks = p["sections"][:4]
-    start, questions, close = p["sections"][4:]
-    items = []
-    for (s, name), sec in zip(SERVICES, blocks):
-        intro = paras(sec["blocks"])[0]
-        items.append((sec["h2"], f"<p>{inline(intro)}</p>", ("See what’s included", f"/services/{s}/", f"about {name}")))
-    sp = paras(start["blocks"])
-    start_html = (f'<section class="section section-alt" aria-labelledby="start-title"><div class="container split">'
-                  f'<div>{eyebrow("How engagements start")}<h2 id="start-title">{inline(start["h2"])}</h2></div>'
-                  f'<div class="prose">{"".join(f"<p>{inline(x)}</p>" for x in sp)}</div></div></section>')
-    main = (page_hero("Services", p["h1"], p["lead"])
-            + f'<section class="section" aria-labelledby="svc-list"><div class="container"><h2 id="svc-list" class="visually-hidden">The four services</h2>{card_grid(items, 2, numbered=True)}</div></section>'
-            + start_html + faq(questions) + cta_section(close))
+    hero = page_hero("Desks", "AI desks, run for you.",
+                     ["Pick the part of your business that leaks the most money: enquiries that go cold, invoices that go unpaid, customers who wait. We set up a desk for it inside the tools you already use, then run and check it every month."])
+    rows = []
+    for i, (k, name, promise, does, you, tools) in enumerate(DESKS, 1):
+        rows.append(
+            f'<section class="section{" section-alt" if i % 2 == 0 else ""} desk-row" id="{k}" aria-labelledby="{k}-title"><div class="container split">'
+            f'<div><p class="desk-n">Desk 0{i}</p><h2 id="{k}-title">{name}</h2><p class="lead desk-lead">{promise}</p>'
+            f'<div class="actions">{btn("Ask about this desk", f"/contact/?desk={k}")}</div></div>'
+            f'<div class="desk-detail"><h3 class="list-title">What it does</h3><ul class="desk-does" role="list">{"".join(f"<li>{d}</li>" for d in does)}</ul>'
+            f'<p class="desk-you"><span>Reaches you</span>{you}</p>'
+            f'<h3 class="list-title">Works with</h3><ul class="desk-tools" role="list" aria-label="Works with">{"".join(_chip(t) for t in tools)}</ul></div>'
+            f'</div></section>')
+    how = how_we_work().replace('<p class="sec-index"><span>04</span>How we work</p>', '<p class="sec-index"><span>Next</span>How it starts</p>')
+    more = [(n, f"<p>{d}</p>", ("See the service", f"/services/{s}/", f"about {n}")) for _, n, s, d, _ in [(c[0], c[1], c[2], c[3], c[4]) for c in CAPS]]
+    other = (f'<section class="section section-alt" aria-labelledby="other-title"><div class="container">'
+             f'{section_head("Need something a desk doesn’t cover?", "Projects", "The same team also takes on one-off projects: custom automations, integrations, new apps, design and AI strategy.", ("See how we build", "/packages/"), "other-title")}'
+             f'{card_grid(more, 2, numbered=True)}</div></section>')
+    cta = (f'<section class="cta-section" aria-labelledby="cta-title"><div class="container"><div class="cta-box">'
+           f'<h2 id="cta-title">Start with one desk. <span class="sub">The one closest to money.</span></h2>'
+           f'<p>A free 30-minute call. We look at your tools, pick the desk that will pay off first, and send a written quote.</p>'
+           f'<div class="actions">{btn("Book a scoping call", "/contact/")}{btn("See the apps we’ve built", "/work/", "secondary", False)}</div></div></div></section>')
+    main = hero + "".join(rows) + how + faq_list(DESK_FAQ[:4], "Questions about desks.", alt=True) + other + cta
     return doc("services/index.html", "/services/", main)
-
 
 def service_page(s, num, name):
     p = parse(s)
@@ -1048,6 +1120,11 @@ def service_page(s, num, name):
     rn = (f'<section class="section section-alt" aria-labelledby="runs-title"><div class="container">'
           f'{section_head(runs["h2"], "How it runs", link=(rl[0], rl[1]), hid="runs-title")}'
           f'<div class="steps">{card_grid(steps, 4, numbered=True, cls="card-rule")}</div></div></section>')
+    if s == "ai-workflow-automation":
+        rn += (f'<section class="section" aria-labelledby="desk-nudge"><div class="container"><div class="desk-build">'
+               f'<div><p class="desk-n">Prefer it run for you?</p><h2 id="desk-nudge" class="h3-like" style="color:var(--ivory);margin:6px 0 8px">Get the same automation as a monthly desk.</h2>'
+               f'<p>We set it up, run it and check it every month. You only see what needs your decision.</p></div>'
+               f'<div class="actions">{btn("See the desks", "/services/", "secondary", False)}{btn("Book a scoping call", "/contact/?service=ai-workflow-automation")}</div></div></div></section>')
     rel_links = first(related["blocks"], "ul")
     rel_items = []
     for item in rel_links:
@@ -1161,7 +1238,8 @@ def contact():
         ("Location", f'<span>{ICON["pin"]}Hyderabad, Telangana, India</span>'),
     ]
     dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
-    opts = ('<optgroup label="Packages">' + "".join(f'<option value="{html.escape(k["name"])}">{html.escape(k["name"])}</option>' for k in PACKAGES) + '</optgroup>'
+    opts = ('<optgroup label="Desks">' + "".join(f'<option value="{n}">{n}</option>' for _, n, *_ in DESKS) + '<option value="A new app or system">A new app or system</option></optgroup>'
+            + '<optgroup label="Packages">' + "".join(f'<option value="{html.escape(k["name"])}">{html.escape(k["name"])}</option>' for k in PACKAGES) + '</optgroup>'
             + '<optgroup label="Services">' + "".join(f'<option value="{html.escape(n)}">{html.escape(n)}</option>' for _, n in SERVICES) + '</optgroup>'
             + '<option value="Something else">Something else</option>')
     def sel(name, label, choices):
@@ -1274,12 +1352,16 @@ def packages_page():
     improve = {"ai-workflow-pilot", "ai-knowledge-assistant", "ai-feature-sprint", "ux-audit"}
     a = [c for c, k in zip(cards, PACKAGES) if k["slug"] in improve]
     b = [c for c, k in zip(cards, PACKAGES) if k["slug"] not in improve]
-    grid = (f'<section class="section" aria-labelledby="pkg-improve"><div class="container">'
-            f'{section_head("Improve what you run", "", "For businesses with tools and processes already in place. Most clients start here, with one workflow.", hid="pkg-improve")}'
-            f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(a)}</ul></div></section>'
-            f'<section class="section section-alt" aria-labelledby="pkg-new"><div class="container">'
-            f'{section_head("Build something new", "", "For a new product or a major feature, scoped before any code is written.", hid="pkg-new")}'
-            f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(b)}</ul></div></section>')
+    desk_band = (f'<section class="section" aria-labelledby="pkg-desk"><div class="container"><div class="desk-build">'
+                 f'<div><p class="desk-n">Already running a business?</p><h2 id="pkg-desk" class="h3-like" style="color:var(--ivory);margin:6px 0 8px">Most businesses start with a desk, not a project.</h2>'
+                 f'<p>A lead, collections or customer desk that we set up and run for you every month.</p></div>'
+                 f'<div class="actions">{btn("See the desks", "/services/", "secondary", False)}</div></div></div></section>')
+    grid = (f'<section class="section section-alt" aria-labelledby="pkg-new"><div class="container">'
+            f'{section_head("Build something new", "", "For a new business, product or major feature. Scoped and priced in writing before any code is written, and the code and accounts are yours.", hid="pkg-new")}'
+            f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(b)}</ul></div></section>'
+            f'<section class="section" aria-labelledby="pkg-improve"><div class="container">'
+            f'{section_head("Fix one thing", "", "A single workflow, feature or product review as a fixed-scope project, when you don’t need a desk running every month.", hid="pkg-improve")}'
+            f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(a)}</ul></div></section>')
     how = [("Scoping call", "<p>Thirty minutes to understand the problem, your tools and your data. If a package fits, we say which one.</p>", None),
            ("Written outline", "<p>You get the scope, timeline and fixed price in writing. Nothing starts until you agree to it.</p>", None),
            ("Delivery", "<p>Weekly written updates and something you can review at every step.</p>", None),
@@ -1293,10 +1375,10 @@ def packages_page():
     fq = {"h2": "Questions about packages", "blocks": []}
     for q, a in PKG_FAQ:
         fq["blocks"] += [("h3", q), ("p", a)]
-    close = {"h2": "Not sure which package fits? Tell us the problem and we will suggest one.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
-    main = (page_hero("Packages", "Fixed-scope ways to start", ["Most clients start with one workflow. Each package has a set scope, a timeline and a fixed price we agree with you in writing before work begins."],
-                      ["[Home](https://www.jpandcotech.com/)", "Packages"])
-            + grid + how_html + zone_html + faq(fq, alt=True) + cta_section(close))
+    close = {"h2": "Not sure which fits? Tell us the problem and we will suggest one.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
+    main = (page_hero("Build", "Build something new, or fix one thing.", ["Fixed-scope projects for new apps and systems, AI features and product reviews. Each one has a set scope, a timeline and a price agreed with you in writing before work begins."],
+                      ["[Home](https://www.jpandcotech.com/)", "Build"])
+            + desk_band + grid + how_html + faq(fq, alt=True) + cta_section(close))
     return doc("packages/index.html", "/packages/", main)
 
 
@@ -1311,7 +1393,7 @@ def guides_hub():
 
 def guide_page(s, src, title):
     crumbs = ["[Home](https://www.jpandcotech.com/)", "[Guides](https://www.jpandcotech.com/guides/)", title]
-    close = cta_section({"h2": "Want a second opinion on your project? Book a scoping call.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our packages", "/packages/")])]})
+    close = cta_section({"h2": "Want a second opinion on your project? Book a scoping call.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]})
     return legal(src, f"guides/{s}/index.html", title, eb="Guide", eff="Updated 3 December 2026 · By Lakshmi Narayana (Ram)", crumbs=crumbs, after=close)
 
 

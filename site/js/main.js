@@ -179,7 +179,8 @@
     var hasType = !!field('projectType');
 
     var qs = new URLSearchParams(location.search);
-    var preset = SERVICES[qs.get('service')] || PACKAGES[qs.get('package')];
+    var DESKS = { lead: 'Lead desk', collections: 'Collections desk', customer: 'Customer desk' };
+    var preset = DESKS[qs.get('desk')] || SERVICES[qs.get('service')] || PACKAGES[qs.get('package')];
     if (preset && hasType) field('projectType').value = preset;
 
     var values = function () {
@@ -417,4 +418,17 @@
   }
 
   updateHeader();
+})();
+
+/* Desk buttons: carry the chosen desk into the enquiry box */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-desk]');
+    if (!a) return;
+    var box = document.getElementById('contact-details');
+    if (box && !box.value.trim()) {
+      var d = a.getAttribute('data-desk');
+      box.value = /^a new/.test(d) ? 'I would like to talk about ' + d + '. ' : 'I am interested in the ' + d + '. ';
+    }
+  });
 })();
