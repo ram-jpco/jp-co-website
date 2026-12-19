@@ -782,29 +782,49 @@ def _tv_scene(k):
     return _nb_scene("launch")
 
 
-TV_IN = [("today", "Your business today", "Many tools, none of them talking. Work waits on people."),
+TV_IN = [("today", "Your business today", "Many tools, none of them talking."),
          ("idea", "Your new idea", "A plan, a sketch, a deadline.")]
-TV_OUT = [("auto", "Runs on its own", "Routine work moves inside your tools. You approve the exceptions."),
-          ("launch", "Built and live", "Web, mobile and AI products, designed and built with you. Yours to own.")]
+TV_OUT = [("auto", "Runs on its own", "Routine work moves. You approve the exceptions."),
+          ("launch", "Built and live", "Designed and built with you. Yours to own.")]
+
+
+# Vision cards: one minimal list per card. Left = stuck, right = the same rows done.
+TV_ROWS = {
+    "today": [("Gmail", "New enquiry", "2 days"), ("WhatsApp", "Payment reminder", "Not sent"), ("Sheets", "Orders", "By hand")],
+    "auto": [("Gmail", "Enquiry answered", ""), ("WhatsApp", "Reminder sent", ""), ("Sheets", "Orders updated", "")],
+    "idea": [("", "Customers book a slot", ""), ("", "Pay online", ""), ("", "WhatsApp reminders", "")],
+    "launch": [("", "Customers book a slot", ""), ("", "Pay online", ""), ("", "WhatsApp reminders", "")],
+}
+
+
+def _tv_list(k):
+    mark = {"today": '<i class="m m-wait"></i>', "auto": '<i class="m m-ok"></i>', "idea": '<i class="m m-todo"></i>', "launch": '<i class="m m-ok"></i>'}[k]
+    rows = "".join(
+        f'<li style="--i:{n}">{mark}<span class="t">{html.escape(task)}</span>'
+        + (f'<span class="src">{html.escape(tool)}</span>' if tool else "")
+        + (f'<span class="st">{html.escape(st)}</span>' if st else "") + '</li>'
+        for n, (tool, task, st) in enumerate(TV_ROWS[k]))
+    head = {"idea": '<p class="tv-ui-head">Bookings app <span>idea</span></p>',
+            "launch": '<p class="tv-ui-head">Bookings app <span class="live">Live</span></p>'}.get(k, "")
+    foot = {"auto": '<p class="tv-ui-foot" style="--i:3"><span>Invoice over ₹25k</span><span class="tv-approve">Approve</span></p>',
+            "today": '<p class="tv-ui-foot tv-ui-foot-wait"><span>All waiting on someone</span><span class="st">3 open</span></p>'}.get(k, "")
+    return f'<div class="tv-ui tv-ui-{k}" aria-hidden="true">{head}<ul role="list">{rows}</ul>{foot}</div>'
 
 
 def two_visions():
-    def card(k, t, sub, lane, extra=""):
+    def card(k, t, sub, lane):
         label = (f'<p class="tv-lane">{"For the business you run" if lane == 1 else "For the business you’re starting"}</p>' if k in ("today", "idea")
                  else '<p class="tv-lane">With JP &amp; Co.</p>')
         return (f'<div class="tv-card tv-{k}" data-lane="{lane}">{label}'
-                f'<h3>{t}</h3><p class="tv-sub">{sub}</p>'
-                f'<svg class="tv-scene" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{_tv_scene(k)}</svg>{extra}</div>')
+                f'<h3>{t}</h3><p class="tv-sub">{sub}</p>{_tv_list(k)}</div>')
     wire = lambda lane, side: f'<div class="tv-wire tv-w{lane}{side}" aria-hidden="true"><i></i></div>'
-    human = ('<p class="tv-human"><span class="dot" aria-hidden="true"></span>Invoice over ₹25k<span class="tv-approve">Approve</span></p>')
-    logos = "".join(f'<img src="{b}.png" width="{w}" height="{h}" alt="{n}" loading="lazy" decoding="async" />' for _, n, b, w, h in NB_PROOF)
-    core = ('<div class="tv-core"><div class="tv-ring" aria-hidden="true"></div>'
-            '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img class="tv-mono" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" /></picture>'
-            '<picture class="tv-word"><source srcset="/assets/brand/jp-co-wordmark-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-wordmark-on-dark.png" width="298" height="124" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture>'
-            '<p class="tv-pill tv-pill-1">Automate</p><p class="tv-pill tv-pill-2">Build</p></div>')
+    core = ('<div class="tv-core">'
+            '<p class="tv-pill tv-pill-1">Automate</p>'
+            '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img class="tv-mono" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." /></picture>'
+            '<p class="tv-pill tv-pill-2">Build</p></div>')
     return (f'<div class="tv">'
             f'<div class="tv-grid">'
-            f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1, human)}'
+            f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1)}'
             f'{card(*TV_IN[1], 2)}{wire(2, "a")}{wire(2, "b")}{card(*TV_OUT[1], 2)}'
             f'</div>'
             f'</div>')
