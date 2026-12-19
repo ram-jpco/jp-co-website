@@ -821,7 +821,7 @@ def two_visions():
         for you, ys, we, ws in rows)
     return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
-            f'<span class="tvx-hub"><picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></span>'
+            f'<span class="tvx-hub"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></span>'
             f'</div></div>')
 
 
@@ -834,7 +834,7 @@ def vision_intro():
             f'<li><p class="vis-line-label">For the business you’re starting</p><p class="vis-line">We build your product with AI agents and automation built in from day one.</p></li>'
             f'</ul></div>'
             f'<div class="vis-art" data-reveal style="--d:80ms">{two_visions()}</div>'
-            f'</div><script src="/js/vision.js" defer></script></section>')
+            f'</div></section>')
 
 def proof_strip():
     def item(p):
@@ -889,7 +889,7 @@ def quick_contact():
     req = '<span class="req" aria-hidden="true">*</span>'
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
             f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us where you’re stuck, or what you’re starting.</h2>'
-            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where work gets stuck today, or what you want to build, and we’ll show you what we would fix or how we would build it. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
+            f'<p class="lead" style="margin-top:20px">Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
             f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call with Ram, our founder.</li><li><span>3</span>A written quote with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'

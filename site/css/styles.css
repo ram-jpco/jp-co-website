@@ -1533,6 +1533,14 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @keyframes tvx-flow { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 55% { left: 100%; opacity: 1; } 65%, 100% { left: 100%; opacity: 0; } }
 @keyframes tvx-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
 .tvx-wrap .tv-replay-row { max-width: 1040px; margin: clamp(20px, 3vw, 36px) auto 0; }
+/* Wide screens: the JP mark is a tall capsule spanning both lanes, so each line meets its edge */
+@media (min-width: 768px) {
+  .tvx-hub { align-self: stretch; aspect-ratio: auto; width: clamp(110px, 12vw, 176px); min-height: clamp(180px, 22vw, 300px); border-radius: 999px; }
+  .tvx-hub img { width: 72%; }
+  .tvx .seg-a { margin-right: calc(-1 * clamp(8px, 1.6vw, 20px)); }
+  .tvx .seg-b { margin-left: calc(-1 * clamp(8px, 1.6vw, 20px)); }
+  @keyframes tvx-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.12, 1.08); opacity: 0; } }
+}
 
 
 @media (min-width: 768px) {
@@ -1596,6 +1604,53 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) { .proof-toggle { display: none; } }
 @media (max-width: 720px) { .hero-proof { flex-direction: column; gap: 6px; } }
 .tvx-hub picture { display: contents; }
+.tvx-hub { justify-self: center; }
+.tvx-hub img { display: block; margin: 0; place-self: center; max-width: none; }
+.tvx-hub img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+/* Vision diagram is static: no travelling light, no pulse ring */
+#vision .tvx .seg-a::after, #vision .tvx-hub::after { animation: none !important; content: none; }
+
+/* Vision diagram v5: small JP seal on top, two clean rows (you → we), hairline dividers, no motion */
+#vision .tvx-stage { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 960px; }
+#vision .tvx-hub { order: -1; align-self: center; justify-self: auto; width: clamp(64px, 6vw, 84px); min-height: 0; aspect-ratio: 1; border-radius: 50%; margin: 0 0 clamp(32px, 4vw, 48px); box-shadow: 0 0 28px rgb(212 180 131 / .12); }
+#vision .tvx-hub img { width: 62%; }
+/* Full JP & Co. lockup, no circle */
+#vision .tvx-hub { width: auto; aspect-ratio: auto; border: 0; border-radius: 0; background: none; box-shadow: none; }
+#vision .tvx-hub img { position: static; transform: none; width: clamp(150px, 14vw, 210px); height: auto; filter: none; }
+#vision .tvx { display: block; margin: 0; padding: 0; border-top: 1px solid rgb(173 197 222 / .15); }
+#vision .tvx li { display: grid; grid-template-columns: minmax(0, 1fr) clamp(64px, 10vw, 128px) minmax(0, 1fr); column-gap: clamp(16px, 3vw, 40px); align-items: center; padding: clamp(28px, 3.5vw, 40px) 0; border-bottom: 1px solid rgb(173 197 222 / .15); border-top: 0; }
+#vision .tvx li > * { grid-row: 1; }
+#vision .tvx .seg-a { display: none; }
+#vision .tvx .seg-b { grid-column: 2; width: 100%; height: 2px; margin: 0; background: linear-gradient(90deg, rgb(212 180 131 / .2), #D4B483); }
+#vision .tvx-you, #vision .tvx-we { justify-self: stretch; text-align: left; align-items: flex-start; padding: 0; font-size: clamp(1.375rem, 2.4vw, 2.25rem); line-height: 1.1; white-space: normal; }
+#vision .tvx-you { grid-column: 1; }
+#vision .tvx-we { grid-column: 3; }
+#vision .tvx-s { max-width: 22rem; margin-top: 10px; font-size: .9375rem; }
+@media (max-width: 767.98px) {
+  #vision .tvx li { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 24px 0; }
+  #vision .tvx-you { grid-row: 1; } #vision .tvx .seg-b { grid-row: 2; } #vision .tvx-we { grid-row: 3; grid-column: 1; }
+  #vision .tvx .seg-b { grid-column: 1; justify-self: start; width: 2px; height: 28px; margin-left: 10px; background: linear-gradient(180deg, rgb(212 180 131 / .2), #D4B483); }
+  #vision .tvx .seg-b i { right: auto; top: auto; left: 50%; bottom: 0; transform: translateX(-50%) rotate(135deg); }
+  #vision .tvx-you, #vision .tvx-we { font-size: clamp(1.25rem, 5.6vw, 1.625rem); }
+  #vision .tvx-s { max-width: none; }
+}
+
+/* Phones: vision diagram tighter panel, shorter connector, nothing wider than the screen */
+@media (max-width: 767.98px) {
+  #vision .tvx-wrap { padding-top: 36px; padding-bottom: 36px; }
+  #vision .tvx-hub { margin-bottom: 24px; }
+  #vision .tvx-hub img { width: min(140px, 46vw); }
+  #vision .tvx li { row-gap: 10px; padding: 20px 0; }
+  #vision .tvx .seg-b { height: 20px; margin-left: 8px; }
+  #vision .tvx .seg-b i { width: 7px; height: 7px; border-width: 1.5px; }
+  #vision .tvx-you, #vision .tvx-we { min-width: 0; overflow-wrap: anywhere; font-size: clamp(1.125rem, 5.2vw, 1.5rem); }
+  #vision .tvx-s { margin-top: 6px; font-size: .875rem; line-height: 1.45; }
+  .vis h2 { font-size: clamp(1.875rem, 8.6vw, 2.125rem); }
+  .vis-art { margin-top: var(--s-6); }
+  #vision .tvx li > .tvx-you { grid-row: 1; grid-column: 1; }
+  #vision .tvx li > .seg-b { grid-row: 2; grid-column: 1; }
+  #vision .tvx li > .tvx-we { grid-row: 3; grid-column: 1; }
+}
 
 /* Fix pass: aligned columns, card footers, next-card mark */
 @media (min-width: 900px) { .cap-link { justify-self: end; } }
