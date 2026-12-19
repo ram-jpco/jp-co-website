@@ -814,14 +814,14 @@ def _tv_list(k):
 def two_visions():
     rows = [("You’re stuck", "We fix"), ("You start", "We run")]
     items = "".join(
-        f'<li style="--n:{n}"><span class="tvx-you">{you}</span>'
-        f'<span class="tvx-arrow" aria-hidden="true"><b class="seg seg-a"></b>'
-        f'<img class="tvx-mono" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" />'
-        f'<b class="seg seg-b"><i></i></b></span>'
+        f'<li><span class="tvx-you">{you}</span><b class="seg seg-a" aria-hidden="true"></b>'
+        f'<b class="seg seg-b" aria-hidden="true"><i></i></b>'
         f'<span class="visually-hidden">, </span><span class="tvx-we">{we}</span></li>'
-        for n, (you, we) in enumerate(rows))
-    return (f'<div class="tv tvx-wrap"><ol class="tvx" role="list">{items}</ol>'
-            f'<p class="tv-replay-row"><button class="tv-replay" type="button" hidden>Replay</button></p></div>')
+        for you, we in rows)
+    return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
+            f'<ol class="tvx" role="list">{items}</ol>'
+            f'<img class="tvx-hub" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." />'
+            f'</div><p class="tv-replay-row"><button class="tv-replay" type="button" hidden>Replay</button></p></div>')
 
 
 def vision_intro():
