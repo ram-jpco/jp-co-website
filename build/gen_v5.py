@@ -806,7 +806,7 @@ def _tv_list(k):
         for n, (tool, task, st) in enumerate(TV_ROWS[k]))
     head = {"idea": '<p class="tv-ui-head">Bookings app <span>idea</span></p>',
             "launch": '<p class="tv-ui-head">Bookings app <span class="live">Live</span></p>'}.get(k, "")
-    foot = {"auto": '<p class="tv-ui-foot" style="--i:3"><span>Invoice over ₹25k</span><span class="tv-approve">Approve</span></p>',
+    foot = {"auto": '<p class="tv-ui-foot" style="--i:3"><span>Invoice over ₹25k</span><span class="tv-approve"><span class="a1">Approve</span><span class="a2">Approved</span></span></p>',
             "today": '<p class="tv-ui-foot tv-ui-foot-wait"><span>All waiting on someone</span><span class="st">3 open</span></p>'}.get(k, "")
     return f'<div class="tv-ui tv-ui-{k}" aria-hidden="true">{head}<ul role="list">{rows}</ul>{foot}</div>'
 
@@ -825,6 +825,7 @@ def two_visions():
             f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1)}'
             f'{card(*TV_IN[1], 2)}{wire(2, "a")}{wire(2, "b")}{card(*TV_OUT[1], 2)}'
             f'</div>'
+            f'<p class="tv-replay-row"><button class="tv-replay" type="button" hidden>Replay</button></p>'
             f'</div>')
 
 
