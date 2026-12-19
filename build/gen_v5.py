@@ -18,7 +18,7 @@ SERVICES = [
     ("product-design-ux", "Product Design & UX"),
     ("product-strategy", "Product & AI Strategy"),
 ]
-NAV = [("/services/", "Desks"), ("/packages/", "Build"), ("/work/", "Work"), ("/about/", "About")]
+NAV = [("/services/", "Desks"), ("/packages/", "Build"), ("/work/", "Clients"), ("/about/", "About")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 ICON = {
@@ -884,7 +884,7 @@ def work_page():
     grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
             f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=True)}</ul></div></section>')
     close = {"h2": "Want an app like these, or a desk running for you?", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
-    main = (page_hero("Work", "Selected client work", ["A few of the apps and platforms we have designed and built for clients in education, news, local commerce and careers. Each one belongs to the client."])
+    main = (page_hero("Clients", "Selected client work", ["A few of the apps and platforms we have designed and built for clients in education, news, local commerce and careers. Each one belongs to the client."])
             + grid + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
 
