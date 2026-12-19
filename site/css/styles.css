@@ -1371,8 +1371,20 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (min-width: 600px) { .about-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .about-logos > li:last-child:nth-child(odd) { grid-column: auto; aspect-ratio: 1 / 1; min-height: 0; } .about-logos > li:last-child:nth-child(odd) picture { width: 74%; } }
 .founder-card .founder-name { font-size: 1.625rem; font-weight: 500; color: var(--hero-text); margin: 4px 0 0; }
 
-/* Founder experience logos (About page) */
-.founder-exp { margin-top: 40px; }
-.founder-exp-label { margin: 0 0 16px; font-size: .875rem; font-weight: 500; color: var(--muted); }
-.founder-exp-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
-.founder-exp-logos img[src*="tensorgo"] { height: 18px; }
+/* Founder card (About page): name, title, degree, then one row per role */
+.founder-card .fc-mono img { width: 56px; margin-bottom: 24px; }
+.founder-card .founder-name { margin: 0; }
+.founder-card .fc-li { display: inline; min-height: 0; color: var(--hero-text); text-decoration: none; }
+.founder-card .fc-li:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .22em; }
+.founder-card .fc-li svg { display: inline-block; width: 20px; height: 20px; margin-left: 10px; vertical-align: -2px; color: #fff; background: #0A66C2; border-radius: 3px; }
+.founder-card .fc-title { margin: 8px 0 0; color: var(--gold); font-weight: 500; }
+.founder-card .fc-edu { margin: 18px 0 0; color: #DCE3EC; }
+.founder-card .fc-edu strong { color: var(--hero-text); font-weight: 600; margin-right: 4px; }
+.founder-card .fc-rule { width: 48px; margin: 24px 0 20px; border: 0; border-top: 1px solid #3A5068; }
+.founder-card .fc-roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.founder-card .fc-roles li { display: flex; align-items: center; gap: 14px; }
+.founder-card .fc-roles img { width: 40px; height: 40px; margin: 0; border-radius: 9px; flex: none; background: #fff; }
+.founder-card .fc-roles li > span { display: flex; flex-direction: column; line-height: 1.3; }
+.founder-card .fr-role { color: var(--hero-text); font-weight: 500; }
+.founder-card .fr-co { color: #93A3B6; font-size: .875rem; }
+.founder-card .fc-mail { margin: 24px 0 0; }

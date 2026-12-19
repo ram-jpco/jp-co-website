@@ -1209,29 +1209,34 @@ def approach():
     return doc("approach/index.html", "/approach/", page_hero("Approach", p["h1"], p["lead"]) + steps_html + rules_html + cta_section(close))
 
 
-# Companies the founder has worked at (from his LinkedIn), newest first: (name, image base, width, height)
-FOUNDER_EXPERIENCE = [
-    ("EDTEX", "/assets/experience/edtex-logo", 70, 30),
-    ("TensorGo", "/assets/experience/tensorgo-logo", 115, 18),
-    ("Mee24 News", "/assets/clients/mee24news-icon", 36, 36),
-    ("MeeBuddy", "/assets/clients/meebuddy-logo", 90, 30),
+# Founder's roles (from his LinkedIn), newest first: (company, role, square icon base)
+FOUNDER_ROLES = [
+    ("EDTEX", "Product Designer", "/assets/experience/edtex-icon"),
+    ("TensorGo", "Product Designer", "/assets/experience/tensorgo-icon"),
+    ("Mee24 News", "Product Designer", "/assets/experience/mee24news-icon"),
+    ("MeeBuddy", "Chief Operating Officer", "/assets/experience/meebuddy-icon"),
 ]
+LI_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>')
 
 
-def founder_experience():
-    items = "".join(
-        f'<li class="proof-logo{" proof-icon" if w == h else ""}"><picture><source srcset="{b}.webp" type="image/webp" />'
-        f'<img src="{b}.png" width="{w}" height="{h}" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>'
-        for n, b, w, h in FOUNDER_EXPERIENCE)
-    return f'<div class="founder-exp"><p class="founder-exp-label">Where I’ve worked</p><ul class="founder-exp-logos" role="list">{items}</ul></div>'
+def founder_card():
+    roles = "".join(
+        f'<li><picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="40" height="40" alt="" loading="lazy" decoding="async" /></picture>'
+        f'<span><span class="fr-role">{html.escape(r)}</span><span class="fr-co">{html.escape(c)}</span></span></li>'
+        for c, r, b in FOUNDER_ROLES)
+    return ('<aside class="person-card on-dark founder-card" aria-label="Founder">'
+            '<picture class="fc-mono"><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
+            '<p class="founder-name"><a class="fc-li" href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">Lakshmi Narayana (Ram)'
+            f'{LI_ICON}<span class="visually-hidden"> on LinkedIn (opens in a new tab)</span></a></p>'
+            '<p class="fc-title">Founder &amp; CEO, JP &amp; Co. Technologies</p>'
+            '<p class="fc-edu"><strong>BTech CSE</strong> RGUKT Nuzvid</p>'
+            '<hr class="fc-rule" />'
+            f'<ul class="fc-roles" role="list" aria-label="Experience">{roles}</ul>'
+            '<p class="fc-mail"><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></p></aside>')
 
 
 def about():
-    card = ('<aside class="person-card on-dark founder-card" aria-label="Founder">'
-            '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
-            '<p class="founder-name">Lakshmi Narayana (Ram)</p><p>Founder, JP &amp; Co. Technologies</p><p>Product designer · Engineering background</p><ul>'
-            '<li><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></li>'
-            '<li><a href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">LinkedIn: in/uxram<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></aside>')
+    card = founder_card()
     note = [
         "Most small businesses I talk to don’t need more software. They need enquiries answered, invoices chased and customers looked after, without someone spending half the day copying things between WhatsApp, email and Tally.",
         "I’m a product designer with an engineering background, and much of my work has been AI software where people and AI agents work side by side. I started JP &amp; Co. to bring that work to businesses that can’t hire a team to build it.",
@@ -1242,8 +1247,7 @@ def about():
                  f'<div class="sticky">{card}</div>'
                  f'<div class="founder-note">{eyebrow("A note from the founder")}<h2 id="note-title">Why JP&nbsp;&amp;&nbsp;Co. exists.</h2>'
                  f'<div class="prose">{"".join(f"<p>{x}</p>" for x in note)}</div>'
-                 f'<p class="signature"><span class="sig-name">Lakshmi Narayana (Ram)</span><span class="sig-role">Founder, JP &amp; Co. Technologies</span></p>'
-                 f'{founder_experience()}'
+                 f'<p class="signature"><span class="sig-name">Lakshmi Narayana (Ram)</span><span class="sig-role">Founder &amp; CEO, JP &amp; Co. Technologies</span></p>'
                  f'</div></div></section>')
     promises = [
         ("You talk to me", "<p>From the first call to the monthly review, you deal with the person who designs and runs your desk.</p>"),
