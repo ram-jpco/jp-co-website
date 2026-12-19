@@ -784,7 +784,7 @@ def _tv_scene(k):
 
 TV_IN = [("today", "Your business today", "Many tools, none of them talking. Work waits on people."),
          ("idea", "Your new idea", "A plan, a sketch, a deadline.")]
-TV_OUT = [("auto", "Results as a service", "We run the work inside your tools. You see what got done and approve the exceptions."),
+TV_OUT = [("auto", "Runs on its own", "Routine work moves inside your tools. You approve the exceptions."),
           ("launch", "Built and live", "Web, mobile and AI products, designed and built with you. Yours to own.")]
 
 
@@ -807,8 +807,6 @@ def two_visions():
             f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1, human)}'
             f'{card(*TV_IN[1], 2)}{wire(2, "a")}{wire(2, "b")}{card(*TV_OUT[1], 2)}'
             f'</div>'
-            f'<div class="tv-results"><p class="tv-results-label">What you get is the result, not another tool</p>'
-            f'<ul role="list"><li>Every enquiry answered</li><li>Payments followed up</li><li>Customers looked after</li><li>Your product, live and yours</li></ul></div>'
             f'</div>')
 
 
@@ -818,7 +816,7 @@ def vision_intro():
             f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>'
             f'<div class="vis-copy" data-reveal style="--d:120ms">'
             f'<p class="vis-mission">You shouldn’t have to rebuild your business to use AI.</p>'
-            f'<p>We connect AI to the tools you already run, do the work and hand you the results. If you’re starting something new, we design and build it with you, and it belongs to you. Either way, a person stays in charge of every decision.</p>'
+            f'<p>We connect AI to the tools you already run, so routine work moves on its own. If you’re starting something new, we design and build it with you, and it belongs to you. Either way, a person stays in charge of every decision.</p>'
             f'</div></div>'
             f'<div class="vis-art" data-reveal style="--d:80ms">{two_visions()}</div>'
             f'</div><script src="/js/vision.js" defer></script></section>')
