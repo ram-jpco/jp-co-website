@@ -377,7 +377,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card h3 { font-size: var(--fs-h3); }
 .card p { margin-top: 12px; color: var(--muted); }
 .card .card-num { font-family: var(--font-sans); font-size: .8125rem; font-weight: 600; letter-spacing: .14em; color: var(--accent); margin: 0 0 28px; }
-.card .arrow-link { margin-top: auto; padding-top: 20px; }
+.card .arrow-link { margin-top: auto; padding-top: 20px; align-self: flex-start; background-position: 0 calc(100% - 3px); }
 .card-linked:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--control-border); }
 .card-linked .arrow-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card-rule::before { content: none; }
