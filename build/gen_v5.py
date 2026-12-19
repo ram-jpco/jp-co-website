@@ -813,9 +813,7 @@ def _tv_list(k):
 
 def two_visions():
     def card(k, t, sub, lane):
-        label = (f'<p class="tv-lane">{"For the business you run" if lane == 1 else "For the business you’re starting"}</p>' if k in ("today", "idea")
-                 else '<p class="tv-lane">With JP &amp; Co.</p>')
-        return (f'<div class="tv-card tv-{k}" data-lane="{lane}">{label}'
+        return (f'<div class="tv-card tv-{k}" data-lane="{lane}">'
                 f'<h3>{t}</h3><p class="tv-sub">{sub}</p>{_tv_list(k)}</div>')
     wire = lambda lane, side: f'<div class="tv-wire tv-w{lane}{side}" aria-hidden="true"><i></i></div>'
     core = ('<div class="tv-core">'
@@ -834,10 +832,10 @@ def vision_intro():
     return (f'<section class="section vis" id="vision" aria-labelledby="vision-title"><div class="container">'
             f'<div class="vis-head">'
             f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>'
-            f'<div class="vis-copy" data-reveal style="--d:120ms">'
-            f'<p class="vis-mission">You shouldn’t have to rebuild your business to use AI.</p>'
-            f'<p>We connect AI to the tools you already run, so routine work moves on its own. If you’re starting something new, we design and build it with you, and it belongs to you. Either way, a person stays in charge of every decision.</p>'
-            f'</div></div>'
+            f'<ul class="vis-copy vis-lines" role="list" data-reveal style="--d:120ms">'
+            f'<li><p class="vis-line-label">For the business you run</p><p class="vis-line">AI agents and automation take over the routine work. You stay in charge.</p></li>'
+            f'<li><p class="vis-line-label">For the business you’re starting</p><p class="vis-line">We build your product with AI agents and automation built in from day one.</p></li>'
+            f'</ul></div>'
             f'<div class="vis-art" data-reveal style="--d:80ms">{two_visions()}</div>'
             f'</div><script src="/js/vision.js" defer></script></section>')
 

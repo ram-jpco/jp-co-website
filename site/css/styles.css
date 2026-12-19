@@ -1437,3 +1437,11 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 }
 .tv-ui-foot-wait { border-top-color: rgb(227 160 140 / .3); color: rgb(220 229 239 / .75); }
 .tv-ui-foot-wait .st { font-size: .75rem; color: #E3A08C; }
+
+/* Vision: the two lines (one per lane) */
+.vis-lines { list-style: none; margin: 0; padding: 0; gap: 0; max-width: 34rem; }
+.vis-lines li { padding: var(--s-4) 0; }
+.vis-lines li + li { border-top: 1px solid var(--border); }
+.vis-lines li:first-child { padding-top: 0; }
+.vis-line-label { margin: 0 0 6px; font-size: .875rem; font-weight: 500; color: var(--muted); }
+.vis-line { margin: 0; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.4; letter-spacing: -.01em; color: var(--text); }
