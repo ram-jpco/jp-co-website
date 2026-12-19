@@ -641,6 +641,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .product-body { display: flex; flex-direction: column; flex: 1; padding: clamp(22px, 2.2vw, 30px); }
 .product-cat { margin: 0 0 10px !important; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent) !important; }
 .product-card h3 { font-size: var(--fs-h3); }
+/* Client testimonials on the client cards */
+.testimonial { margin: 18px 0 20px; }
+.testimonial blockquote { margin: 0; position: relative; padding-top: 30px; }
+.testimonial blockquote::before { content: "\201C"; position: absolute; top: -6px; left: -2px; font-size: 3.5rem; line-height: 1; color: var(--gold); }
+.testimonial blockquote p { margin: 0 !important; font-size: 1.1875rem; line-height: 1.5; color: var(--text) !important; letter-spacing: -.005em; }
+.testimonial figcaption { margin-top: 16px; display: flex; flex-direction: column; gap: 2px; font-size: .9375rem; }
+.testimonial .t-name { font-weight: 600; color: var(--text); }
+.testimonial .t-company { color: var(--muted); }
+.draft-badge { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 500; color: #8a5a00; background: #fff4dc; border: 1px solid #f0d9a6; }
 
 /* Core partner */
 .partner-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }

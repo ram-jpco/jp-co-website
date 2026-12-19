@@ -477,6 +477,31 @@ PRODUCT_ICON = {
 }
 # What we did for each client (shown as tags on the client cards). Default: Design, Build.
 PRODUCT_TAGS = {"comeachieve": ("Branding", "Website", "Learning platform", "Deploy & manage")}
+# Client testimonials on the client cards. Quotes are DRAFTS written for each client to approve or
+# change: keep approved=False until the client has OKed the exact words and given their name and role.
+# A draft shows a visible "Draft" label, so an unapproved quote can never pass as a real one.
+TESTIMONIALS = {
+    "comeachieve": {"quote": "JP & Co. built ComeAchieve with us from the start: the brand, the website and the learning platform our learners use. They still run it for us, so we can stay focused on teaching.",
+                    "name": "", "role": "", "approved": False},
+    "mee24news": {"quote": "JP & Co. designed and built the Mee24 News app, from the reading experience to video and the e-paper. It is simple for our readers and easy for our team to keep up to date.",
+                  "name": "", "role": "", "approved": False},
+    "meebuddy": {"quote": "We wanted one app for shopping, services and local jobs in our towns. JP & Co. designed and built it to feel simple for everyone who uses it.",
+                 "name": "", "role": "", "approved": False},
+    "livebreak": {"quote": "JP & Co. designed and built LiveBreak’s feed, video clips and groups. They understood what we wanted our readers to feel, and delivered it cleanly.",
+                  "name": "", "role": "", "approved": False},
+    "careercova": {"quote": "JP & Co. brought jobs, career guidance, resume tools and study-abroad support together in one clear app. Working with them was straightforward from start to finish.",
+                   "name": "", "role": "", "approved": False},
+}
+
+
+def testimonial_html(slug_, company):
+    t = TESTIMONIALS.get(slug_)
+    if not t:
+        return ""
+    who = ", ".join(x for x in (t["name"], t["role"]) if x) or "Name and role to come"
+    draft = "" if t["approved"] else '<span class="draft-badge">Draft, awaiting client approval</span>'
+    return (f'<figure class="testimonial">{draft}<blockquote><p>{html.escape(t["quote"])}</p></blockquote>'
+            f'<figcaption><span class="t-name">{html.escape(who)}</span><span class="t-company">{html.escape(company)}</span></figcaption></figure>')
 
 
 def partner_section():
@@ -512,7 +537,7 @@ def product_cards(items, with_next=True):
             f'<li id="product-{slug_}"><article class="card product-card card-linked">'
             f'<div class="product-media on-dark">{app_media(slug_, name)}</div>'
             f'<div class="product-body"><p class="product-cat">{html.escape(cat)}</p><h3>{html.escape(name)}</h3>'
-            f'<ul class="tag-list" role="list">{"".join(f"<li>{html.escape(t)}</li>" for t in PRODUCT_TAGS.get(slug_, ("Design", "Build")))}</ul><p>{html.escape(desc)}</p>'
+            f'{testimonial_html(slug_, name) or f"<p>{html.escape(desc)}</p>"}<ul class="tag-list" role="list">{"".join(f"<li>{html.escape(t)}</li>" for t in PRODUCT_TAGS.get(slug_, ("Design", "Build")))}</ul>'
             + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
                else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
             + '</div></article></li>')
