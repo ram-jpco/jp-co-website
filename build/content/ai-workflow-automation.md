@@ -8,7 +8,7 @@ We map how work moves today, then let agents and automations handle the routine 
 
 ## We map the process before choosing tools.
 
-Most operational friction lives in hand-offs, copy-and-paste and manual checks. Before recommending any software, we sit with the people who run the process and map what really happens, step by step.
+Before recommending any software, we sit with the people who run the process and map what really happens, step by step.
 
 From that map we pick the steps worth automating. Some suit a plain rule or an integration between tools you already pay for. Some benefit from AI, such as reading documents, sorting requests or drafting summaries. Some should stay manual. We tell you which is which, and why.
 
@@ -24,7 +24,7 @@ Where we use AI, we design it so people can see what it did, check its output an
 
 ## What the work includes.
 
-Works with Gmail, Outlook, Tally, Zoho, Google Sheets, Slack, Microsoft Teams and WhatsApp, built in n8n, Make, Zapier or code on accounts you own.
+Built on the tools you already use, in n8n, Make, Zapier or code, on accounts you own.
 
 [Discuss AI Agents & Workflow Automation](https://www.jpandcotech.com/contact/)
 
@@ -88,7 +88,7 @@ It depends on how many tools the workflow touches and how clean the data is, so 
 
 ## Related services.
 
-Our four services connect. Many projects combine two or more, depending on what the problem needs.
+The four services can be combined in one project when the problem needs it.
 
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/)
 - [Integration & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)

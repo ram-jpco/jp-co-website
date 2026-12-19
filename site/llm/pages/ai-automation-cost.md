@@ -49,7 +49,7 @@ Ask for every account to be set up in your company's name, so you can see and co
 
 ## How to keep the first project small
 
-Start with one workflow that people repeat every week and can describe step by step. Lead follow-up, document intake and weekly reporting are common first choices.
+Start with one workflow that people repeat every week and can describe step by step.
 
 Write down how many hours it takes today. That number is how you will judge whether the automation paid for itself.
 

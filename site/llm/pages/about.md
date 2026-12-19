@@ -20,13 +20,11 @@ JP & Co. Technologies is a Hyderabad company that fixes stuck work in small busi
 
 ## Why JP & Co. exists (a note from the founder)
 
-Most small businesses I talk to don't need more software. They need enquiries answered, invoices chased and customers looked after, without someone spending half the day copying things between WhatsApp, email and Tally.
-
 I'm a product designer with an engineering background, and much of my work has been AI software where people and AI agents work side by side. I started JP & Co. to bring that work to businesses that can't hire a team to build it.
 
 So we do the work for you. AI agents and automation take over the routine inside the tools you already use, we check their work, and anything that needs a decision comes to you. If you're starting something new, we design and build your product, run it with you, and it belongs to you.
 
-If that sounds like your week, write to me. I read every message.
+If you want to talk it through, write to me. I read every message.
 
 Lakshmi Narayana (Ram), Founder, JP & Co. Technologies · info@jpandcotech.com · [LinkedIn](https://www.linkedin.com/in/uxram)
 

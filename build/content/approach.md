@@ -1,6 +1,6 @@
 # How a project runs.
 
-Four steps, each ending in something you can see and approve. We work inside your systems, never around them. This is how build projects run. Fixed-scope projects get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
+Four steps, each ending in something you can see and approve. This is how build projects run. Fixed-scope projects get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
 
 ## The four steps and what each one produces
 

@@ -301,7 +301,7 @@ def footer():
         <div class="footer-top">
           <div class="footer-brand">
             <a href="/" aria-label="JP &amp; Co. Technologies, home"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></a>
-            <p>AI agents and automation for the business you already run, and products for the one you’re starting. Based in Hyderabad, working worldwide.</p>
+            <p>AI agents and automation for the business you already run, and products for the one you’re starting. Based in Hyderabad, India.</p>
           </div>
           <nav class="footer-col" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul>{explore}</ul></nav>
           <nav class="footer-col" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul>{svc}</ul></nav>
@@ -536,7 +536,7 @@ def app_media(slug_, name):
     return art_svg(slug_, name)
 
 
-def product_cards(items, with_next=True):
+def product_cards(items, with_next=False):
     cards = []
     for n, (slug_, name, cat, mono, desc, *url) in items:
         cards.append(
@@ -550,7 +550,7 @@ def product_cards(items, with_next=True):
     if with_next:
         cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
                      f'<span class="next-plus">+</span></div>'
-                     '<div class="product-body"><p class="product-cat">Your project</p><h3>Your app could be next</h3>'
+                     '<div class="product-body"><p class="product-cat">Your project</p><h3>Have a project in mind?</h3>'
                      '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
                      + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
     return "".join(cards)
@@ -562,7 +562,7 @@ FEATURED = ("meebuddy", "livebreak", "careercova")
 def featured_work():
     items = list(enumerate([p for p in PRODUCTS if p[0] in FEATURED], 1))
     return (f'<section class="section section-alt" id="work" aria-labelledby="work-title"><div class="container">'
-            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. All of them are live and in use today.", ("See all nine apps", "/work/"), "work-title")}'
+            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. Each one belongs to the client.", ("See all nine apps", "/work/"), "work-title")}'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
 
@@ -726,7 +726,7 @@ def _nb_scene(k):
 
 NB_STEPS = [
     ("idea", "Your idea", "We turn it into a clear, one-page plan"),
-    ("design", "Design", "Screens people trust and actually use"),
+    ("design", "Design", "Screens for the core job"),
     ("build", "Build", "Web, mobile and AI, with tested code"),
     ("launch", "Launch", "Live in your own accounts, ready to grow"),
 ]
@@ -748,7 +748,7 @@ def new_business():
     return (f'<div class="jr nb" id="nb" role="tabpanel" aria-labelledby="vt-new" hidden>'
             f'<p class="jr-state nb-state">Starting something new? <em>We build the system it runs on,</em> and it’s yours to own.</p>'
             f'<ol class="nb-cards" role="list" aria-label="How we build a new business system, in four steps">{cards}</ol>'
-            f'<div class="nb-proof"><p>Built by us. Live and in use today.</p><ul role="list">{logos}</ul>'
+            f'<div class="nb-proof"><p>Built by us for clients.</p><ul role="list">{logos}</ul>'
             f'<a class="nb-more" href="/work/">See all nine apps <span aria-hidden="true">→</span></a></div>'
             f'<p class="jr-cta nb-cta"><span>Have an idea you want to build?</span> <a href="#contact">Book a scoping call <span aria-hidden="true">→</span></a></p>'
             f'</div>')
@@ -926,11 +926,11 @@ def products_section():
             + '</div></article></li>')
     cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
                  f'<span class="next-plus">+</span></div>'
-                 '<div class="product-body"><p class="product-cat">Your project</p><h3>Your app could be next</h3>'
+                 '<div class="product-body"><p class="product-cat">Your project</p><h3>Have a project in mind?</h3>'
                  '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
                  + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
     return (f'<section class="section section-alt" id="products" aria-labelledby="products-title"><div class="container">'
-            f'{section_head("Apps we’ve built for clients", "Client work", "Products JP & Co. designed and built for our clients. All of them are live and in use today.", hid="products-title")}'
+            f'{section_head("Apps we’ve built for clients", "Client work", "Products JP & Co. designed and built for our clients. Each one belongs to the client.", hid="products-title")}'
             f'<ul class="grid grid-4 product-grid" role="list">{"".join(cards)}</ul></div></section>')
 
 
@@ -997,7 +997,7 @@ def home():
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
           <p class="hero-lead enter enter-3">Repetitive work in any business, handled by AI inside the tools you already use. Decisions stay with you. Starting something new? We build it and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
-          <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>{NUM_WORD.get(len(PRODUCTS), len(PRODUCTS))} client apps live</li><li>Hyderabad, working worldwide</li></ul>
+          <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>{NUM_WORD.get(len(PRODUCTS), len(PRODUCTS))} client apps built</li><li>Based in Hyderabad</li></ul>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
@@ -1018,8 +1018,8 @@ def home_work():
     items = list(enumerate([p for p in PRODUCTS if p[0] in HOME_WORK], 1))
     items.sort(key=lambda x: HOME_WORK.index(x[1][0]))
     return (f'<section class="section section-alt home-work" id="work" aria-labelledby="work-title"><div class="container">'
-            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Built for clients. Live today.</h2>'
-            f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we designed and built are in use today, in education, news, local commerce, healthcare, inventory and careers. Each one belongs to the client.</p></div>'
+            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Built for clients.</h2>'
+            f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we have designed and built for clients in education, news, local commerce, healthcare, inventory and careers. Each one belongs to the client.</p></div>'
             f'{arrow_link("See all client work", "/work/", "")}</div>'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
@@ -1039,9 +1039,9 @@ CAPS = [
     ("02", "Integration & Software Engineering", "saas-software-engineering",
      "Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts."),
     ("03", "Product Design & UX", "product-design-ux",
-     "Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems."),
+     "Interfaces for AI-powered products and internal tools: audits, flows, prototypes and design systems."),
     ("04", "Product & AI Strategy", "product-strategy",
-     "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver."),
+     "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can deliver."),
 ]
 
 
@@ -1062,9 +1062,9 @@ def capabilities():
 
 FAQ = [
     ("How much does it cost?",
-     "It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts. No surprises later."),
+     "It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts."),
     ("What if the AI gets something wrong?",
-     "It doesn’t act on anything it isn’t sure about. Those cases come to you or our team first, and you set the limits on what needs your approval. We check its work while we run it."),
+     "You set the limits. Anything outside them goes to a person before it is acted on, and we review the output while we run it."),
     ("Can we start small?",
      "Yes. We can start with one workflow and add more once it is working for you."),
     ("Is my data safe?",
@@ -1226,10 +1226,9 @@ def founder_card():
 def about():
     card = founder_card()
     note = [
-        "Most small businesses I talk to don’t need more software. They need enquiries answered, invoices chased and customers looked after, without someone spending half the day copying things between WhatsApp, email and Tally.",
         "I’m a product designer with an engineering background, and much of my work has been AI software where people and AI agents work side by side. I started JP &amp; Co. to bring that work to businesses that can’t hire a team to build it.",
         "So we do the work for you. AI agents and automation take over the routine inside the tools you already use, we check their work, and anything that needs a decision comes to you. If you’re starting something new, we design and build your product, run it with you, and it belongs to you.",
-        "If that sounds like your week, write to me. I read every message.",
+        "If you want to talk it through, write to me. I read every message.",
     ]
     note_html = (f'<section class="section" aria-labelledby="note-title"><div class="container split founder-split">'
                  f'<div class="sticky">{card}</div>'

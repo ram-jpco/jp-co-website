@@ -16,7 +16,7 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 # Design for the moments people and AI work together.
 
-Approval screens, review queues and dashboards your team trusts, plus audits and design systems for the products you already have.
+Approval screens, review queues and dashboards for work with AI, plus audits and design systems for the products you already have.
 
 - [Home](https://www.jpandcotech.com/)
 - [Services](https://www.jpandcotech.com/services/)
@@ -100,7 +100,7 @@ Where possible, prototypes are reviewed with users. We are always clear about wh
 
 ## Related services.
 
-Our four services connect. Many projects combine two or more, depending on what the problem needs.
+The four services can be combined in one project when the problem needs it.
 
 - [AI Agents & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
 - [Integration & Software Engineering](https://www.jpandcotech.com/services/saas-software-engineering/)

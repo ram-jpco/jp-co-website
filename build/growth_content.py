@@ -115,5 +115,5 @@ PKG_FAQ = [
     ("Who owns the work?",
      "You do. Code goes into your repository, automations run on accounts in your name, and the documentation is yours."),
     ("What happens after a package?",
-     "Most packages end with a handover and a short period of fixes. If you want ongoing help, we agree it separately."),
+     "Each package ends with a handover. If you want ongoing help after that, we agree it separately."),
 ]

@@ -61,7 +61,7 @@ Details: [https://www.jpandcotech.com/services/saas-software-engineering/](https
 
 ### Product & AI Strategy
 
-Roadmaps and priorities grounded in what your users need and what your team can realistically deliver.
+Roadmaps and priorities grounded in what your users need and what your team can deliver.
 
 Details: [https://www.jpandcotech.com/services/product-strategy/](https://www.jpandcotech.com/services/product-strategy/)
 

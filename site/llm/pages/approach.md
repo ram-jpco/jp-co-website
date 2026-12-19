@@ -16,7 +16,7 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 # How a project runs.
 
-Four steps, each ending in something you can see and approve. We work inside your systems, never around them. Packages get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
+Four steps, each ending in something you can see and approve. Packages get a fixed price after a short scoping call. Larger custom projects get theirs after discovery, once we understand the problem.
 
 ## The four steps and what each one produces
 

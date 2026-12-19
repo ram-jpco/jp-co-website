@@ -16,7 +16,7 @@ For founders and product teams in the US, UK, Europe and the Middle East who are
 
 The main reason is cost. Clutch's 2026 pricing data puts most software development firms in India at $25 to $49 an hour, against $50 to $99 for US firms ([Clutch](https://clutch.co/developers/pricing)). For UX and UI design, Clutch lists US agencies at $100 to $149 an hour and Indian agencies below $25 ([Clutch](https://clutch.co/agencies/ui-ux/pricing)).
 
-A lower rate only helps if the project finishes. Most failed outsourcing projects fail on scope and communication, not on code. The checklist below is about those two things.
+A lower rate only helps if the project finishes, so the checklist below focuses on scope and communication.
 
 ## Before you contact anyone
 
@@ -64,7 +64,7 @@ Most Indian software firms charge $25 to $49 an hour, according to Clutch's 2026
 
 ### How long does it take to build an MVP?
 
-It depends on scope. A common pattern is a one to two week discovery phase, then a build of a few months for a focused web app. Be wary of any timeline given before anyone has asked about your users and your data.
+It depends on scope, so agree a short discovery phase before the build estimate. Be wary of any timeline given before anyone has asked about your users and your data.
 
 ### Who should own the code when you outsource an MVP?
 

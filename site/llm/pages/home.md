@@ -32,8 +32,8 @@ Four kinds of work, often combined in one project. For the business you run, we 
 
 1. AI Agents & Workflow Automation: agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions. [Details](https://www.jpandcotech.com/services/ai-workflow-automation/)
 2. Integration & Software Engineering: connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts. [Details](https://www.jpandcotech.com/services/saas-software-engineering/)
-3. Product Design & UX: interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems. [Details](https://www.jpandcotech.com/services/product-design-ux/)
-4. Product & AI Strategy: where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver. [Details](https://www.jpandcotech.com/services/product-strategy/)
+3. Product Design & UX: interfaces for AI-powered products and internal tools: audits, flows, prototypes and design systems. [Details](https://www.jpandcotech.com/services/product-design-ux/)
+4. Product & AI Strategy: where AI will pay off first in your business, what to leave alone, and a roadmap your team can deliver. [Details](https://www.jpandcotech.com/services/product-strategy/)
 
 ## How a project runs
 
@@ -48,11 +48,11 @@ A fixed price in writing before anything starts. [See the full process](https://
 
 ### How much does it cost?
 
-It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts. No surprises later.
+It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts.
 
 ### What if the AI gets something wrong?
 
-It doesn't act on anything it isn't sure about. Those cases come to you or our team first, and you set the limits on what needs your approval. We check its work while we run it.
+You set the limits. Anything outside them goes to a person before it is acted on, and we review the output while we run it.
 
 ### Can we start small?
 

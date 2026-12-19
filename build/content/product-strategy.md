@@ -1,6 +1,6 @@
 # Where AI will pay off first, and what to leave alone.
 
-A ranked plan of automation and product ideas, with the effort, the payoff and the reasoning written down, grounded in what your team can realistically deliver.
+A ranked plan of automation and product ideas, with the effort, the payoff and the reasoning written down, grounded in what your team can deliver.
 
 - [Home](https://www.jpandcotech.com/)
 - [Services](https://www.jpandcotech.com/services/)
@@ -10,7 +10,7 @@ A ranked plan of automation and product ideas, with the effort, the payoff and t
 
 Strategy work connects business goals to concrete product decisions. We help clarify the problem, weigh the options, including build, buy or wait, and turn the result into a roadmap your team can act on.
 
-The work is practical. You end with a prioritised roadmap with the reasoning behind it, a defined backlog for the next phase, and decision notes that record why choices were made, so the reasoning is still there when the team changes.
+You end with a prioritised roadmap with the reasoning behind it, a defined backlog for the next phase, and decision notes that record why choices were made, so the reasoning is still there when the team changes.
 
 We set the roadmap up to be revisited as you learn more from users and the market.
 
@@ -24,7 +24,7 @@ We set the roadmap up to be revisited as you learn more from users and the marke
 
 ## What the work includes.
 
-Works from your current tools, data and roadmap, and from the people who run each process. Often the best first step is a small automation, not a new product.
+Works from your current tools, data and roadmap, and from the people who run each process. Sometimes the best first step is a small automation, not a new product.
 
 [Discuss Product & AI Strategy](https://www.jpandcotech.com/contact/)
 
@@ -83,7 +83,7 @@ Yes. Strategy often feeds directly into product design and software engineering,
 
 ## Related services.
 
-Our four services connect. Many projects combine two or more, depending on what the problem needs.
+The four services can be combined in one project when the problem needs it.
 
 - [AI Agents & Workflow Automation](https://www.jpandcotech.com/services/ai-workflow-automation/)
 - [Product Design & UX](https://www.jpandcotech.com/services/product-design-ux/)
