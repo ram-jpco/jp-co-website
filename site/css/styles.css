@@ -1497,3 +1497,24 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) {
   .tv-replay-row { display: none; }
 }
+
+/* ---- Vision v3: two statements, nothing else ---- */
+.tvx-wrap { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(36px, 5vw, 64px); }
+.tvx { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; gap: clamp(28px, 4.5vw, 56px); }
+.tvx li { display: grid; grid-template-columns: minmax(0, 1fr) clamp(36px, 20vw, 300px) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2.4vw, 32px); font-size: clamp(1.25rem, 5.2vw, 4rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 500; white-space: nowrap; }
+.tvx-you { color: rgb(195 212 230 / .7); text-align: right; }
+.tvx-we { color: var(--ivory); font-weight: 600; }
+.tvx-arrow { position: relative; height: 2px; background: linear-gradient(90deg, rgb(212 180 131 / .25), #D4B483); transform-origin: left center; }
+.tvx-arrow i { position: absolute; right: -1px; top: 50%; width: 12px; height: 12px; border-top: 2px solid #D4B483; border-right: 2px solid #D4B483; transform: translateY(-50%) rotate(45deg); }
+.tvx-wrap .tv-replay-row { max-width: 1000px; margin: clamp(20px, 3vw, 36px) auto 0; }
+/* motion: each line plays in turn (vision.js adds .mo, then .p0 / .p1) */
+.tvx-wrap.mo .tvx-you, .tvx-wrap.mo .tvx-we { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.tvx-wrap.mo .tvx-arrow { transform: scaleX(0); opacity: 0; transition: transform .7s var(--ease-out) .35s, opacity .2s .35s; }
+.tvx-wrap.mo .tvx-we { transition-delay: 1s; }
+.tvx-wrap.p0 li:nth-child(1) :is(.tvx-you, .tvx-we), .tvx-wrap.p1 li:nth-child(2) :is(.tvx-you, .tvx-we) { opacity: 1; transform: none; }
+.tvx-wrap.p0 li:nth-child(1) .tvx-arrow, .tvx-wrap.p1 li:nth-child(2) .tvx-arrow { transform: none; opacity: 1; }
+.tvx-wrap.rs, .tvx-wrap.rs * { transition: none !important; }
+@media (max-width: 599.98px) {
+  .tvx li { font-size: clamp(1.125rem, 5.4vw, 2rem); gap: 10px; }
+  .tvx-arrow i { width: 9px; height: 9px; }
+}

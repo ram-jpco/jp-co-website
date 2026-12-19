@@ -812,21 +812,14 @@ def _tv_list(k):
 
 
 def two_visions():
-    def card(k, t, sub, lane):
-        return (f'<div class="tv-card tv-{k}" data-lane="{lane}">'
-                f'<h3>{t}</h3><p class="tv-sub">{sub}</p>{_tv_list(k)}</div>')
-    wire = lambda lane, side: f'<div class="tv-wire tv-w{lane}{side}" aria-hidden="true"><i></i></div>'
-    core = ('<div class="tv-core">'
-            '<p class="tv-pill tv-pill-1">Automate</p>'
-            '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img class="tv-mono" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." /></picture>'
-            '<p class="tv-pill tv-pill-2">Build</p></div>')
-    return (f'<div class="tv">'
-            f'<div class="tv-grid">'
-            f'{card(*TV_IN[0], 1)}{wire(1, "a")}{core}{wire(1, "b")}{card(*TV_OUT[0], 1)}'
-            f'{card(*TV_IN[1], 2)}{wire(2, "a")}{wire(2, "b")}{card(*TV_OUT[1], 2)}'
-            f'</div>'
-            f'<p class="tv-replay-row"><button class="tv-replay" type="button" hidden>Replay</button></p>'
-            f'</div>')
+    rows = [("You’re stuck", "We fix"), ("You start", "We run")]
+    items = "".join(
+        f'<li style="--n:{n}"><span class="tvx-you">{you}</span>'
+        f'<span class="tvx-arrow" aria-hidden="true"><i></i></span>'
+        f'<span class="visually-hidden">, </span><span class="tvx-we">{we}</span></li>'
+        for n, (you, we) in enumerate(rows))
+    return (f'<div class="tv tvx-wrap"><ol class="tvx" role="list">{items}</ol>'
+            f'<p class="tv-replay-row"><button class="tv-replay" type="button" hidden>Replay</button></p></div>')
 
 
 def vision_intro():
