@@ -5,7 +5,7 @@ current HTML). Head metadata and JSON-LD are copied unchanged from the existing 
 Run once; the output HTML is the maintained source afterwards.
 """
 import html
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -496,7 +496,8 @@ TESTIMONIALS = {
 
 def testimonial_html(slug_, company):
     t = TESTIMONIALS.get(slug_)
-    if not t:
+    # Live build shows only approved quotes; set PREVIEW_DRAFTS=1 to see drafts in a review preview.
+    if not t or (not t["approved"] and os.environ.get("PREVIEW_DRAFTS") != "1"):
         return ""
     who = t["name"] or "Name and role to come"
     org = t["role"] or company
