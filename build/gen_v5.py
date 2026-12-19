@@ -549,7 +549,7 @@ def product_cards(items, with_next=False):
             + '</div></article></li>')
     if with_next:
         cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
-                     f'<span class="next-plus">+</span></div>'
+                     '<span class="next-mark"><picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" decoding="async" /></picture></span></div>'
                      '<div class="product-body"><p class="product-cat">Your project</p><h3>Have a project in mind?</h3>'
                      '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
                      + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')
@@ -925,7 +925,7 @@ def products_section():
                else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
             + '</div></article></li>')
     cards.append('<li><article class="card product-card product-next card-linked"><div class="product-media product-media-next" aria-hidden="true">'
-                 f'<span class="next-plus">+</span></div>'
+                 '<span class="next-mark"><picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" decoding="async" /></picture></span></div>'
                  '<div class="product-body"><p class="product-cat">Your project</p><h3>Have a project in mind?</h3>'
                  '<p>Tell us what you want to build. We reply with a scope, a timeline and a fixed price.</p>'
                  + arrow_link("Book a scoping call", "/contact/", "") + '</div></article></li>')

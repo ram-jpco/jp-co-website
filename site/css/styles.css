@@ -1559,7 +1559,7 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 /* ---- Services list (homepage "What we do" and /services/) ----
    one row per service: number · name · what it is + example · link */
 .cap-list { list-style: none; margin: var(--s-8) 0 0; padding: 0; border-top: 1px solid var(--border); }
-.cap-row { display: grid; grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 6fr) auto; gap: var(--s-4) var(--s-6); align-items: start; padding: var(--s-6) 0; border-bottom: 1px solid var(--border); }
+.cap-row { display: grid; grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 6fr) 16.5rem; gap: var(--s-4) var(--s-6); align-items: start; padding: var(--s-6) 0; border-bottom: 1px solid var(--border); }
 .cap-num { font-family: var(--font-mono); font-size: .8125rem; color: var(--accent); padding-top: .45em; }
 .cap-title { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.625rem) !important; line-height: 1.25; color: var(--text); }
 .cap-body p { margin: 0; color: var(--muted); }
@@ -1585,7 +1585,7 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .section.vis { padding-bottom: 0; }
 @media (max-width: 720px) { .hero-proof { margin-top: 22px; gap: 8px 16px; font-size: .875rem; } }
 /* Logo strip pause control (WCAG 2.2.2) */
-.proof-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.proof-top { display: flex; align-items: center; justify-content: flex-start; gap: 14px; }
 .proof-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .75rem; cursor: pointer; }
 .proof-toggle:hover { border-color: var(--gold); color: var(--ink, inherit); }
 .proof-toggle svg { width: 10px; height: 10px; }
@@ -1596,3 +1596,10 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) { .proof-toggle { display: none; } }
 @media (max-width: 720px) { .hero-proof { flex-direction: column; gap: 6px; } }
 .tvx-hub picture { display: contents; }
+
+/* Fix pass: aligned columns, card footers, next-card mark */
+@media (min-width: 900px) { .cap-link { justify-self: end; } }
+.product-body .tag-list { margin-top: auto; padding-top: 16px; }
+.product-body .tag-list + .arrow-link { margin-top: 0; padding-top: 18px; }
+.product-media-next { display: grid; place-items: center; }
+.next-mark img { display: block; width: 64px; height: auto; opacity: .9; }
