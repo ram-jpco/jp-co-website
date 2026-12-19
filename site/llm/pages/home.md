@@ -4,18 +4,18 @@ Canonical: [JP & Co. Technologies: overview](https://www.jpandcotech.com/)
 
 Locale: en-IN
 
-Purpose: What JP & Co. does, our vision, the desks we run, how a desk starts and how to get in touch
+Purpose: What JP & Co. does, our vision, our services, how a project runs and how to get in touch
 
 Content updated: 2026-12-20
 
-Source revision: homepage vision update, December 2026
+Source revision: homepage vision and services update, December 2026
 
 
 # AI automation for the business you already run.
 
 Stuck with too many tools? AI agents and automation take over the routine work, and you stay in charge. Starting something new? We build your product and run it with you.
 
-[Book a scoping call](https://www.jpandcotech.com/#contact) · [See the desks](https://www.jpandcotech.com/#desks)
+[Book a scoping call](https://www.jpandcotech.com/#contact) · [See our services](https://www.jpandcotech.com/services/)
 
 Client apps we've built: ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWala, Hospital Hub and AP Dandora. Core partner: AZLogic Solutions.
 
@@ -26,64 +26,41 @@ Client apps we've built: ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCov
 
 In short: you're stuck, we fix. You start, we run.
 
-## Pick a desk. We run it for you.
+## What we do
 
-Each desk is AI that works inside the tools you already use, run and checked by our team. No new software for your staff to learn, and you only see what needs your decision.
+Four kinds of work, often combined in one project. For the business you run, we fix stuck work. For the one you're starting, we build it and run it with you.
 
-### Lead desk: more enquiries turned into customers
+1. AI Agents & Workflow Automation: agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions. For example, supplier invoices read from email and entered into Tally, with anything over ₹25,000 sent to a person for approval. [Details](https://www.jpandcotech.com/services/ai-workflow-automation/)
+2. Integration & Software Engineering: connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts. [Details](https://www.jpandcotech.com/services/saas-software-engineering/)
+3. Product Design & UX: interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems. [Details](https://www.jpandcotech.com/services/product-design-ux/)
+4. Product & AI Strategy: where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver. [Details](https://www.jpandcotech.com/services/product-strategy/)
 
-- Replies to every enquiry from WhatsApp, Instagram, your website and email, day or night
-- Asks the right questions, then books a call or a visit
-- Logs every lead and follows up until they answer
+## How a project runs
 
-Reaches you: hot leads and anything unusual, with the whole conversation so far. Works with WhatsApp, Instagram, Gmail, HubSpot and Google Calendar.
+A fixed price in writing before anything starts. [See the full process](https://www.jpandcotech.com/approach/)
 
-### Collections desk: get paid sooner, without awkward calls
-
-- Sends invoices and payment links as soon as the work is done
-- Polite reminders before and after the due date, on WhatsApp and email
-- Matches payments in Tally or your books and shows who is still due
-
-Reaches you: disputes, part payments and anyone overdue past the limit you set. Works with Tally, WhatsApp, Gmail and Google Sheets.
-
-### Customer desk: every customer answered, problems sorted
-
-- Answers routine questions from your own documents and price lists
-- Tracks orders, bookings and service requests
-- Logs every issue and keeps the customer updated
-
-Reaches you: complaints, refunds and anything it is not sure about. Works with WhatsApp, Gmail, Google Drive and Zendesk.
-
-### Starting something new? We build the system it runs on
-
-Web and mobile apps, internal tools and AI features, designed and built by us and owned by you. Nine are live today. [See the apps we've built](https://www.jpandcotech.com/work/)
-
-## How a desk starts
-
-A written quote for setup and the monthly running before anything starts. Building something new follows its own fixed-price plan.
-
-1. Scoping call (30 minutes): we look at your tools and pick the desk that will pay off first.
-2. Connect (setup): we plug the desk into the tools you already use and agree what reaches you.
-3. Go live (day one): the desk starts working. You approve the exceptions from your phone.
-4. Report and tune (every month): a short report on the work handled, and we keep improving it.
+1. Discover (1–2 weeks): we map your tools and the work that slows your team down, or shape your idea with you.
+2. Design (1–3 weeks): we decide what agents handle and what people approve, and fix the price in writing.
+3. Integrate (2–12 weeks): we build and connect it to your systems in small, tested steps.
+4. Optimise (ongoing): we run it with you, measure it and keep improving it.
 
 ## Before you book a call
 
-### How much does a desk cost?
+### How much does it cost?
 
-A one-time setup and a monthly fee for running it. Both depend on how much work the desk handles and how many of your tools it connects to, so we quote in writing after a 30-minute call. No surprises later.
+It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts. No surprises later.
 
 ### What if the AI gets something wrong?
 
-It doesn't act on anything it isn't sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check the desk's work every week.
+It doesn't act on anything it isn't sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check its work while we run it.
 
 ### Can we start small?
 
-Yes. Most businesses start with one desk, usually the one closest to money: leads or collections. Once it pays for itself, we add the next.
+Yes. Most businesses start with one workflow, usually the one closest to money, such as following up leads or payments. Once it pays for itself, we take on the next.
 
 ### Is my data safe?
 
-The desk works in your own accounts, with only the access it needs. Your data is used to run your desk and nothing else. [Privacy Policy](https://www.jpandcotech.com/privacy/)
+Everything runs in your own accounts, with only the access it needs. Your data is used to do the work and nothing else. [Privacy Policy](https://www.jpandcotech.com/privacy/)
 
 ## Tell us where you're stuck, or what you're starting
 
@@ -91,6 +68,6 @@ Book a free scoping call. Tell us where leads, payments or customer questions sl
 
 1. We reply by email to set up a call.
 2. A 30-minute scoping call about your tools and workflows.
-3. A written quote for setup and the monthly running.
+3. A written quote with a fixed price.
 
 [Use the full enquiry form](https://www.jpandcotech.com/contact/)

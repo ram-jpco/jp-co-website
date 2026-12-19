@@ -24,7 +24,7 @@ Most small businesses I talk to don't need more software. They need enquiries an
 
 I'm a product designer with an engineering background, and much of my work has been AI software where people and AI agents work side by side. I started JP & Co. to bring that work to businesses that can't hire a team to build it.
 
-So we run it for you. A desk is set up inside the tools you already use, we check its work, and anything that needs a decision comes to you. If you're starting something new, we design and build the system it runs on, and it belongs to you.
+So we do the work for you. AI agents and automation take over the routine inside the tools you already use, we check their work, and anything that needs a decision comes to you. If you're starting something new, we design and build your product, run it with you, and it belongs to you.
 
 If that sounds like your week, write to me. I read every message.
 
@@ -32,9 +32,9 @@ Lakshmi Narayana (Ram), Founder, JP & Co. Technologies Â· info@jpandcotech.com Â
 
 ## How I work with you
 
-- **You talk to me.** From the first call to the monthly review, you deal with the person who designs and runs your desk.
-- **A written quote first.** Setup and the monthly running are quoted in writing before anything starts.
-- **Your data stays yours.** Desks work in your own accounts, with only the access they need. Code and automations belong to you.
+- **You talk to me.** From the first call to every review, you deal with the person who designs and runs your work.
+- **A written quote first.** The price is fixed in writing before anything starts.
+- **Your data stays yours.** Everything runs in your own accounts, with only the access it needs. Code and automations belong to you.
 - **You make the calls.** Anything unusual, costly or uncertain comes to you before it happens.
 
 ## Apps we've designed and built
@@ -46,7 +46,7 @@ ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWa
 - **Company:** JP & Co. Technologies
 - **Based in:** Hyderabad, India
 - **Founder:** Lakshmi Narayana (Ram)
-- **What we do:** [Lead, collections and customer desks](https://www.jpandcotech.com/services/) for small businesses, and [new apps and systems](https://www.jpandcotech.com/packages/) for new ones
+- **What we do:** [AI agents and automation](https://www.jpandcotech.com/services/) for small businesses, and [new products](https://www.jpandcotech.com/packages/) for new ones
 - **Contact:** info@jpandcotech.com
 
 [Book a scoping call](https://www.jpandcotech.com/contact/)

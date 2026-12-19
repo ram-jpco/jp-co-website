@@ -18,7 +18,7 @@ SERVICES = [
     ("product-design-ux", "Product Design & UX"),
     ("product-strategy", "Product & AI Strategy"),
 ]
-NAV = [("/services/", "Desks"), ("/packages/", "Build"), ("/work/", "Clients"), ("/about/", "About")]
+NAV = [("/services/", "Services"), ("/packages/", "Build"), ("/work/", "Clients"), ("/about/", "About")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 ICON = {
@@ -301,7 +301,7 @@ def footer():
         <div class="footer-top">
           <div class="footer-brand">
             <a href="/" aria-label="JP &amp; Co. Technologies, home"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></a>
-            <p>AI desks for small businesses, run inside the tools you already use. Based in Hyderabad, working worldwide.</p>
+            <p>AI agents and automation for the business you already run, and products for the one you’re starting. Based in Hyderabad, working worldwide.</p>
           </div>
           <nav class="footer-col" aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><ul>{explore}</ul></nav>
           <nav class="footer-col" aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><ul>{svc}</ul></nav>
@@ -889,12 +889,12 @@ def quick_contact():
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
             f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us where you’re stuck, or what you’re starting.</h2>'
             f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we’ll show you what we would fix or how we would build it. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
-            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written quote for setup and the monthly running.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
+            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written quote with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'
             f'<div class="form-row"><div class="field"><label for="contact-name">Name{req}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-invalid="false" /></div>'
             f'<div class="field"><label for="contact-email">Email{req}</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-invalid="false" /></div></div>'
-            f'<div class="field"><label for="contact-details">Which desk, or what would you like to build?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
+            f'<div class="field"><label for="contact-details">Where are you stuck, or what would you like to build?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
             f'<div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>'
             f'<p class="form-note">Used only to reply to you. See our <a href="/privacy/">Privacy Policy</a>.</p>'
             f'<div><button type="submit" class="btn btn-primary"><span class="label">Book a scoping call</span>{ARROW}</button></div>'
@@ -906,7 +906,7 @@ def work_page():
     items = list(enumerate([p for p in PRODUCTS if p[0] in shown], 1))
     grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
             f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=True)}</ul></div></section>')
-    close = {"h2": "Want an app like these, or a desk running for you?", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
+    close = {"h2": "Want an app like these, or stuck work fixed?", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
     main = (page_hero("Clients", "Selected client work", ["A few of the apps and platforms we have designed and built for clients in education, news, local commerce and careers. Each one belongs to the client."])
             + grid + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
@@ -995,24 +995,24 @@ def home():
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
           <p class="hero-lead enter enter-3">Stuck with too many tools? AI agents and automation take over the routine work, and you stay in charge. Starting something new? We build your product and run it with you.</p>
-          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See the desks", "#desks", "secondary", False)}</div>
+          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our services", "#capabilities", "secondary", False)}</div>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
-    return doc("index.html", "/", hero + proof_strip() + vision_intro() + desks() + how_we_work() + faq_list(DESK_FAQ[:4], "Before you book a call.", alt=False) + quick_contact())
+    return doc("index.html", "/", hero + proof_strip() + vision_intro() + capabilities() + how_we_work() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + quick_contact())
 
 
 CAPS = [
-    ("01", "AI agents and workflow automation", "ai-workflow-automation",
+    ("01", "AI Agents & Workflow Automation", "ai-workflow-automation",
      "Agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions.",
      "Supplier invoices read from email and entered into Tally, with anything over ₹25,000 sent to a person for approval."),
-    ("02", "Integration and software engineering", "saas-software-engineering",
+    ("02", "Integration & Software Engineering", "saas-software-engineering",
      "Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts.",
-     "Your CRM, billing and support desk working from one customer record instead of three."),
-    ("03", "Product design and UX", "product-design-ux",
+     "Your CRM, billing and support tools working from one customer record instead of three."),
+    ("03", "Product Design & UX", "product-design-ux",
      "Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems.",
      "An approval screen your finance team can clear between meetings, on a phone."),
-    ("04", "Product and AI strategy", "product-strategy",
+    ("04", "Product & AI Strategy", "product-strategy",
      "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver.",
      "A one-page plan that ranks your automation ideas by effort and payoff."),
 ]
@@ -1025,69 +1025,20 @@ def capabilities():
         f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
         for n, t, sl, d, tags in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
-            f'<div class="home-head"><p class="sec-index"><span>03</span>Capabilities</p><h2 id="caps-title">What we build.</h2>'
-            f'<p class="lead">Four kinds of work, often combined in one project. All of it fits around the tools you already run.</p></div>'
+            f'<div class="home-head"><p class="sec-index"><span>03</span>Services</p><h2 id="caps-title">What we do.</h2>'
+            f'<p class="lead">Four kinds of work, often combined in one project. For the business you run, we fix stuck work. For the one you’re starting, we build it and run it with you.</p></div>'
             f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
 
 
-DESKS = [
-    ("lead", "Lead desk", "More enquiries turned into customers.",
-     ["Replies to every enquiry from WhatsApp, Instagram, your website and email, day or night",
-      "Asks the right questions, then books a call or a visit",
-      "Logs every lead and follows up until they answer"],
-     "Hot leads and anything unusual, with the whole conversation so far.",
-     ["whatsapp", "instagram", "gmail", "hubspot", "googlecalendar"]),
-    ("collections", "Collections desk", "Get paid sooner, without awkward calls.",
-     ["Sends invoices and payment links as soon as the work is done",
-      "Polite reminders before and after the due date, on WhatsApp and email",
-      "Matches payments in Tally or your books and shows who is still due"],
-     "Disputes, part payments and anyone overdue past the limit you set.",
-     ["tally", "whatsapp", "gmail", "googlesheets"]),
-    ("customer", "Customer desk", "Every customer answered. Problems sorted.",
-     ["Answers routine questions from your own documents and price lists",
-      "Tracks orders, bookings and service requests",
-      "Logs every issue and keeps the customer updated"],
-     "Complaints, refunds and anything it is not sure about.",
-     ["whatsapp", "gmail", "googledrive", "zendesk"]),
-]
-
-
-def _chip(key):
-    ic = _TOOL.get(key)
-    name = ic["title"] if ic else "Tally"
-    inner = (f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#{ic["hex"]}" d="{ic["path"]}"/></svg>' if ic
-             else '<b aria-hidden="true">Tally</b>')
-    return f'<li title="{name}">{inner}<span class="visually-hidden">{name}</span></li>'
-
-
-def desks():
-    cards = "".join(
-        f'<li class="desk" id="desk-{k}"><p class="desk-n">Desk 0{i}</p><h3>{name}</h3><p class="desk-promise">{promise}</p>'
-        f'<ul class="desk-does" role="list">{"".join(f"<li>{d}</li>" for d in does)}</ul>'
-        f'<p class="desk-you"><span>Reaches you</span>{you}</p>'
-        f'<div class="desk-foot"><ul class="desk-tools" role="list" aria-label="Works with">{"".join(_chip(t) for t in tools)}</ul>'
-        f'<a class="btn btn-primary desk-btn" href="#contact" data-desk="{name}" aria-label="Ask about the {name.lower()}"><span class="label">Ask about this desk</span>{ARROW}</a></div></li>'
-        for i, (k, name, promise, does, you, tools) in enumerate(DESKS, 1))
-    build = ('<div class="desk-build"><div><p class="desk-n">For new businesses</p><h3>Starting something new? We build the system it runs on.</h3>'
-             '<p>Web and mobile apps, internal tools and AI features, designed and built by us and owned by you. Nine are live today.</p></div>'
-             f'<div class="actions">{btn("See the apps we’ve built", "/work/", "secondary", False)}<a class="btn btn-primary" href="#contact" data-desk="a new app or system"><span class="label">Talk about your idea</span>{ARROW}</a></div></div>')
-    return (f'<section class="section desks" id="desks" aria-labelledby="desks-title"><div class="container">'
-            f'<div class="home-head"><p class="sec-index"><span>03</span>Desks</p><h2 id="desks-title">Pick a desk. We run it for you.</h2>'
-            f'<p class="lead">Each desk is AI that works inside the tools you already use, run and checked by our team. No new software for your staff to learn, and you only see what needs your decision.</p></div>'
-            f'<ul class="desk-grid" role="list">{cards}</ul>{build}</div></section>')
-
-
-DESK_FAQ = [
-    ("How much does a desk cost?",
-     "A one-time setup and a monthly fee for running it. Both depend on how much work the desk handles and how many of your tools it connects to, so we quote in writing after a 30-minute call. No surprises later."),
+FAQ = [
+    ("How much does it cost?",
+     "It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts. No surprises later."),
     ("What if the AI gets something wrong?",
-     "It doesn’t act on anything it isn’t sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check the desk’s work every week."),
+     "It doesn’t act on anything it isn’t sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check its work while we run it."),
     ("Can we start small?",
-     "Yes. Most businesses start with one desk, usually the one closest to money: leads or collections. Once it pays for itself, we add the next."),
+     "Yes. Most businesses start with one workflow, usually the one closest to money, such as following up leads or payments. Once it pays for itself, we take on the next."),
     ("Is my data safe?",
-     "The desk works in your own accounts, with only the access it needs. Your data is used to run your desk and nothing else. Our <a href=\"/privacy/\">Privacy Policy</a> has the details."),
-    ("We need something built from scratch. Can you help?",
-     "Yes. We design and build web and mobile apps, internal tools and AI features for new businesses, and you own the code and accounts. See <a href=\"/work/\">the apps we’ve built</a>."),
+     "Everything runs in your own accounts, with only the access it needs. Your data is used to do the work and nothing else. Our <a href=\"/privacy/\">Privacy Policy</a> has the details."),
 ]
 
 
@@ -1099,16 +1050,16 @@ def faq_list(items, title, eb="Questions", alt=False, hid="faq-title"):
 
 def how_we_work():
     steps = [
-        ("01", "Scoping call", "30 minutes", "We look at your tools and pick the desk that will pay off first."),
-        ("02", "Connect", "Setup", "We plug the desk into the tools you already use and agree what reaches you."),
-        ("03", "Go live", "Day one", "The desk starts working. You approve the exceptions from your phone."),
-        ("04", "Report and tune", "Every month", "A short report on the work handled, and we keep improving it."),
+        ("01", "Discover", "1–2 weeks", "We map your tools and the work that slows your team down, or shape your idea with you."),
+        ("02", "Design", "1–3 weeks", "We decide what agents handle and what people approve, and fix the price in writing."),
+        ("03", "Integrate", "2–12 weeks", "We build and connect it to your systems in small, tested steps."),
+        ("04", "Optimise", "Ongoing", "We run it with you, measure it and keep improving it."),
     ]
     items = "".join(f'<li class="how-step"><span class="how-num">{n}</span><h3>{h}</h3><p>{d}</p><span class="how-time">{tm}</span></li>'
                     for n, h, tm, d in steps)
     return (f'<section class="section how" id="process" aria-labelledby="how-title"><div class="container">'
-            f'<div class="home-head"><p class="sec-index"><span>04</span>How we work</p><h2 id="how-title">How a desk starts.</h2>'
-            f'<p class="lead">A written quote for setup and the monthly running before anything starts. Building something new follows its own fixed-price plan.</p></div>'
+            f'<div class="home-head"><p class="sec-index"><span>04</span>How we work</p><h2 id="how-title">How a project runs.</h2>'
+            f'<p class="lead">A fixed price in writing before anything starts. <a class="text-link" href="/approach/">See the full process</a></p></div>'
             f'<ol class="how-steps" role="list">{items}</ol>'
             f'</div></section>')
 
@@ -1130,28 +1081,21 @@ def outcomes():
 
 
 def services_hub():
-    hero = page_hero("Desks", "AI desks, run for you.",
-                     ["Pick the part of your business that leaks the most money: enquiries that go cold, invoices that go unpaid, customers who wait. We set up a desk for it inside the tools you already use, then run and check it every month."])
-    rows = []
-    for i, (k, name, promise, does, you, tools) in enumerate(DESKS, 1):
-        rows.append(
-            f'<section class="section{" section-alt" if i % 2 == 0 else ""} desk-row" id="{k}" aria-labelledby="{k}-title"><div class="container split">'
-            f'<div><p class="desk-n">Desk 0{i}</p><h2 id="{k}-title">{name}</h2><p class="lead desk-lead">{promise}</p>'
-            f'<div class="actions">{btn("Ask about this desk", f"/contact/?desk={k}")}</div></div>'
-            f'<div class="desk-detail"><h3 class="list-title">What it does</h3><ul class="desk-does" role="list">{"".join(f"<li>{d}</li>" for d in does)}</ul>'
-            f'<p class="desk-you"><span>Reaches you</span>{you}</p>'
-            f'<h3 class="list-title">Works with</h3><ul class="desk-tools" role="list" aria-label="Works with">{"".join(_chip(t) for t in tools)}</ul></div>'
-            f'</div></section>')
-    how = how_we_work().replace('<p class="sec-index"><span>04</span>How we work</p>', '<p class="sec-index"><span>Next</span>How it starts</p>')
-    more = [(n, f"<p>{d}</p>", ("See the service", f"/services/{s}/", f"about {n}")) for _, n, s, d, _ in [(c[0], c[1], c[2], c[3], c[4]) for c in CAPS]]
-    other = (f'<section class="section section-alt" aria-labelledby="other-title"><div class="container">'
-             f'{section_head("Need something a desk doesn’t cover?", "Projects", "The same team also takes on one-off projects: custom automations, integrations, new apps, design and AI strategy.", ("See how we build", "/packages/"), "other-title")}'
-             f'{card_grid(more, 2, numbered=True)}</div></section>')
+    hero = page_hero("Services", "What we do.",
+                     ["Four kinds of work, often combined in one project. For the business you run, AI agents and automation take over the routine work and you stay in charge. For the business you’re starting, we build your product and run it with you."])
+    rows = "".join(
+        f'<li class="cap-row"><span class="cap-num">{n}</span><h2 class="cap-title h3-like">{t}</h2>'
+        f'<div class="cap-body"><p>{d}</p><p class="cap-eg"><span>e.g.</span>{tags}</p></div>'
+        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
+        for n, t, sl, d, tags in CAPS)
+    lst = (f'<section class="section caps" aria-label="Services"><div class="container">'
+           f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
+    how = how_we_work().replace('<p class="sec-index"><span>04</span>How we work</p>', '<p class="sec-index"><span>Next</span>How it runs</p>').replace('section how"', 'section how section-alt"')
     cta = (f'<section class="cta-section" aria-labelledby="cta-title"><div class="container"><div class="cta-box">'
-           f'<h2 id="cta-title">Start with one desk. <span class="sub">The one closest to money.</span></h2>'
-           f'<p>A free 30-minute call. We look at your tools, pick the desk that will pay off first, and send a written quote.</p>'
+           f'<h2 id="cta-title">Tell us where you’re stuck, or what you’re starting.</h2>'
+           f'<p>A free 30-minute call. We look at your tools or your idea, and send a written quote with a fixed price.</p>'
            f'<div class="actions">{btn("Book a scoping call", "/contact/")}{btn("See the apps we’ve built", "/work/", "secondary", False)}</div></div></div></section>')
-    main = hero + "".join(rows) + how + faq_list(DESK_FAQ[:4], "Questions about desks.", alt=True) + other + cta
+    main = hero + lst + how + faq_list(FAQ[:4], "Questions before you start.", alt=False) + cta
     return doc("services/index.html", "/services/", main)
 
 def service_page(s, num, name):
@@ -1175,11 +1119,6 @@ def service_page(s, num, name):
     rn = (f'<section class="section section-alt" aria-labelledby="runs-title"><div class="container">'
           f'{section_head(runs["h2"], "How it runs", link=(rl[0], rl[1]), hid="runs-title")}'
           f'<div class="steps">{card_grid(steps, 4, numbered=True, cls="card-rule")}</div></div></section>')
-    if s == "ai-workflow-automation":
-        rn += (f'<section class="section" aria-labelledby="desk-nudge"><div class="container"><div class="desk-build">'
-               f'<div><p class="desk-n">Prefer it run for you?</p><h2 id="desk-nudge" class="h3-like" style="color:var(--ivory);margin:6px 0 8px">Get the same automation as a monthly desk.</h2>'
-               f'<p>We set it up, run it and check it every month. You only see what needs your decision.</p></div>'
-               f'<div class="actions">{btn("See the desks", "/services/", "secondary", False)}{btn("Book a scoping call", "/contact/?service=ai-workflow-automation")}</div></div></div></section>')
     rel_links = first(related["blocks"], "ul")
     rel_items = []
     for item in rel_links:
@@ -1259,7 +1198,7 @@ def about():
     note = [
         "Most small businesses I talk to don’t need more software. They need enquiries answered, invoices chased and customers looked after, without someone spending half the day copying things between WhatsApp, email and Tally.",
         "I’m a product designer with an engineering background, and much of my work has been AI software where people and AI agents work side by side. I started JP &amp; Co. to bring that work to businesses that can’t hire a team to build it.",
-        "So we run it for you. A desk is set up inside the tools you already use, we check its work, and anything that needs a decision comes to you. If you’re starting something new, we design and build the system it runs on, and it belongs to you.",
+        "So we do the work for you. AI agents and automation take over the routine inside the tools you already use, we check their work, and anything that needs a decision comes to you. If you’re starting something new, we design and build your product, run it with you, and it belongs to you.",
         "If that sounds like your week, write to me. I read every message.",
     ]
     note_html = (f'<section class="section" aria-labelledby="note-title"><div class="container split founder-split">'
@@ -1269,9 +1208,9 @@ def about():
                  f'<p class="signature"><span class="sig-name">Lakshmi Narayana (Ram)</span><span class="sig-role">Founder &amp; CEO, JP &amp; Co. Technologies</span></p>'
                  f'</div></div></section>')
     promises = [
-        ("You talk to me", "<p>From the first call to the monthly review, you deal with the person who designs and runs your desk.</p>"),
-        ("A written quote first", "<p>Setup and the monthly running are quoted in writing before anything starts.</p>"),
-        ("Your data stays yours", "<p>Desks work in your own accounts, with only the access they need. Code and automations belong to you.</p>"),
+        ("You talk to me", "<p>From the first call to every review, you deal with the person who designs and runs your work.</p>"),
+        ("A written quote first", "<p>The price is fixed in writing before anything starts.</p>"),
+        ("Your data stays yours", "<p>Everything runs in your own accounts, with only the access it needs. Code and automations belong to you.</p>"),
         ("You make the calls", "<p>Anything unusual, costly or uncertain comes to you before it happens.</p>"),
     ]
     promises_html = (f'<section class="section band-dark on-dark" aria-labelledby="promise-title"><div class="container">'
@@ -1294,13 +1233,13 @@ def about():
                   f'<ul class="about-logos" role="list">{"".join(logos)}</ul></div></section>')
     rows = [("Company", "JP &amp; Co. Technologies"), ("Based in", "Hyderabad, India"),
             ("Founder", "Lakshmi Narayana (Ram)"),
-            ("What we do", '<a class="text-link" href="/services/">Lead, collections and customer desks</a> for small businesses, and <a class="text-link" href="/packages/">new apps and systems</a> for new ones'),
+            ("What we do", '<a class="text-link" href="/services/">AI agents and automation</a> for small businesses, and <a class="text-link" href="/packages/">new products</a> for new ones'),
             ("Contact", '<a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>')]
     facts_html = (f'<section class="section section-alt" aria-labelledby="facts-title"><div class="container split">'
                   f'<div>{eyebrow("At a glance")}<h2 id="facts-title">Company facts</h2></div><dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)}</dl></div></section>')
     close = {"h2": "Talk to Ram about your business. Thirty minutes, no obligation.",
              "blocks": [("p", "Tell us where you’re stuck, or what you’re starting. You’ll get a written quote before anything starts."),
-                        ("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
+                        ("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
     main = (page_hero("About", "Small-business AI, run by the person who builds it.",
                       ["JP & Co. Technologies is a Hyderabad company that fixes stuck work in small businesses with AI agents and automation, and builds and runs products for new ones. It is led by its founder, Lakshmi Narayana (Ram)."])
             + note_html + promises_html + proof_html + facts_html + cta_section(close))
@@ -1318,7 +1257,7 @@ def contact():
         ("Location", f'<span>{ICON["pin"]}Hyderabad, Telangana, India</span>'),
     ]
     dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
-    opts = ('<optgroup label="Desks">' + "".join(f'<option value="{n}">{n}</option>' for _, n, *_ in DESKS) + '<option value="A new app or system">A new app or system</option></optgroup>'
+    opts = ('<optgroup label="What you need">' + '<option value="Fix stuck work in my business">Fix stuck work in my business</option><option value="Build something new">Build something new</option></optgroup>'
             + '<optgroup label="Packages">' + "".join(f'<option value="{html.escape(k["name"])}">{html.escape(k["name"])}</option>' for k in PACKAGES) + '</optgroup>'
             + '<optgroup label="Services">' + "".join(f'<option value="{html.escape(n)}">{html.escape(n)}</option>' for _, n in SERVICES) + '</optgroup>'
             + '<option value="Something else">Something else</option>')
@@ -1433,15 +1372,11 @@ def packages_page():
     improve = {"ai-workflow-pilot", "ai-knowledge-assistant", "ai-feature-sprint", "ux-audit"}
     a = [c for c, k in zip(cards, PACKAGES) if k["slug"] in improve]
     b = [c for c, k in zip(cards, PACKAGES) if k["slug"] not in improve]
-    desk_band = (f'<section class="section" aria-labelledby="pkg-desk"><div class="container"><div class="desk-build">'
-                 f'<div><p class="desk-n">Already running a business?</p><h2 id="pkg-desk" class="h3-like" style="color:var(--ivory);margin:6px 0 8px">Most businesses start with a desk, not a project.</h2>'
-                 f'<p>A lead, collections or customer desk that we set up and run for you every month.</p></div>'
-                 f'<div class="actions">{btn("See the desks", "/services/", "secondary", False)}</div></div></div></section>')
     grid = (f'<section class="section section-alt" aria-labelledby="pkg-new"><div class="container">'
             f'{section_head("Build something new", "", "For a new business, product or major feature. Scoped and priced in writing before any code is written, and the code and accounts are yours.", hid="pkg-new")}'
             f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(b)}</ul></div></section>'
             f'<section class="section" aria-labelledby="pkg-improve"><div class="container">'
-            f'{section_head("Fix one thing", "", "A single workflow, feature or product review as a fixed-scope project, when you don’t need a desk running every month.", hid="pkg-improve")}'
+            f'{section_head("Fix one thing", "", "A single workflow, feature or product review as a fixed-scope project.", hid="pkg-improve")}'
             f'<ul class="grid grid-2 pkg-grid" role="list">{"".join(a)}</ul></div></section>')
     how = [("Scoping call", "<p>Thirty minutes to understand the problem, your tools and your data. If a package fits, we say which one.</p>", None),
            ("Written outline", "<p>You get the scope, timeline and fixed price in writing. Nothing starts until you agree to it.</p>", None),
@@ -1456,10 +1391,10 @@ def packages_page():
     fq = {"h2": "Questions about packages", "blocks": []}
     for q, a in PKG_FAQ:
         fq["blocks"] += [("h3", q), ("p", a)]
-    close = {"h2": "Not sure which fits? Tell us the problem and we will suggest one.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
+    close = {"h2": "Not sure which fits? Tell us the problem and we will suggest one.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
     main = (page_hero("Build", "Build something new, or fix one thing.", ["Fixed-scope projects for new apps and systems, AI features and product reviews. Each one has a set scope, a timeline and a price agreed with you in writing before work begins."],
                       ["[Home](https://www.jpandcotech.com/)", "Build"])
-            + desk_band + grid + how_html + faq(fq, alt=True) + cta_section(close))
+            + grid + how_html + faq(fq, alt=True) + cta_section(close))
     return doc("packages/index.html", "/packages/", main)
 
 
@@ -1477,7 +1412,7 @@ GUIDE_UPDATED = {"outsource-mvp-india": "14 December 2026"}
 
 def guide_page(s, src, title):
     crumbs = ["[Home](https://www.jpandcotech.com/)", "[Guides](https://www.jpandcotech.com/guides/)", title]
-    close = cta_section({"h2": "Want a second opinion on your project? Book a scoping call.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]})
+    close = cta_section({"h2": "Want a second opinion on your project? Book a scoping call.", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]})
     return legal(src, f"guides/{s}/index.html", title, eb="Guide", eff=f"Updated {GUIDE_UPDATED.get(s, '3 December 2026')} · By Lakshmi Narayana (Ram)", crumbs=crumbs, after=close)
 
 
