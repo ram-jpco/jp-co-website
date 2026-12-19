@@ -482,15 +482,15 @@ PRODUCT_TAGS = {"comeachieve": ("Branding", "Website", "Learning platform", "Dep
 # A draft shows a visible "Draft" label, so an unapproved quote can never pass as a real one.
 TESTIMONIALS = {
     "comeachieve": {"quote": "JP & Co. built ComeAchieve with us from the start: the brand, the website and the learning platform our learners use. They still run it for us, so we can stay focused on teaching.",
-                    "name": "Rohith Sreeram", "role": "Co-Founder & Executive Director, ComeAchieve", "approved": False},
+                    "name": "Rohith Sreeram", "linkedin": "https://www.linkedin.com/in/rohith-sreeram/", "role": "Co-Founder & Executive Director, ComeAchieve", "approved": False},
     "mee24news": {"quote": "JP & Co. designed and built the Mee24 News app, from the reading experience to video and the e-paper. It is simple for our readers and easy for our team to keep up to date.",
-                  "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
+                  "name": "Raja Sekhar Malireddy", "linkedin": "https://www.linkedin.com/in/malireddyraja/", "role": "Founder and CEO, MeeBuddy", "approved": False},
     "meebuddy": {"quote": "We wanted one app for shopping, services and local jobs in our towns. JP & Co. designed and built it to feel simple for everyone who uses it.",
-                 "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
+                 "name": "Raja Sekhar Malireddy", "linkedin": "https://www.linkedin.com/in/malireddyraja/", "role": "Founder and CEO, MeeBuddy", "approved": False},
     "livebreak": {"quote": "JP & Co. designed and built LiveBreak’s feed, video clips and groups. They understood what we wanted our readers to feel, and delivered it cleanly.",
-                  "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
+                  "name": "Raja Sekhar Malireddy", "linkedin": "https://www.linkedin.com/in/malireddyraja/", "role": "Founder and CEO, MeeBuddy", "approved": False},
     "careercova": {"quote": "JP & Co. brought jobs, career guidance, resume tools and study-abroad support together in one clear app. Working with them was straightforward from start to finish.",
-                   "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
+                   "name": "Raja Sekhar Malireddy", "linkedin": "https://www.linkedin.com/in/malireddyraja/", "role": "Founder and CEO, MeeBuddy", "approved": False},
 }
 
 
@@ -500,9 +500,13 @@ def testimonial_html(slug_, company):
         return ""
     who = t["name"] or "Name and role to come"
     org = t["role"] or company
+    li = t.get("linkedin")
+    name_html = (f'<a class="t-name t-link" href="{li}" target="_blank" rel="noopener noreferrer">{html.escape(who)}'
+                 f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>'
+                 f'<span class="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>') if li else f'<span class="t-name">{html.escape(who)}</span>'
     draft = "" if t["approved"] else '<span class="draft-badge">Draft, awaiting client approval</span>'
     return (f'<figure class="testimonial">{draft}<blockquote><p>{html.escape(t["quote"])}</p></blockquote>'
-            f'<figcaption><span class="t-name">{html.escape(who)}</span><span class="t-company">{html.escape(org)}</span></figcaption></figure>')
+            f'<figcaption>{name_html}<span class="t-company">{html.escape(org)}</span></figcaption></figure>')
 
 
 def partner_section():

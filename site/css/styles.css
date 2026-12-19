@@ -648,6 +648,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .testimonial blockquote p { margin: 0 !important; font-size: 1.0625rem; line-height: 1.5; color: var(--text) !important; letter-spacing: -.005em; }
 .testimonial figcaption { margin-top: 16px; display: flex; flex-direction: column; gap: 2px; font-size: .9375rem; }
 .testimonial .t-name { font-weight: 600; color: var(--text); }
+.testimonial .t-link { position: relative; z-index: 2; align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
+.testimonial .t-link svg { width: 14px; height: 14px; color: #0A66C2; flex: none; }
+.testimonial .t-link:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .22em; }
 .testimonial .t-company { color: var(--muted); }
 .draft-badge { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 500; color: #8a5a00; background: #fff4dc; border: 1px solid #f0d9a6; }
 
