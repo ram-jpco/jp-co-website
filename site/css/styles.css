@@ -1518,3 +1518,21 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
   .tvx li { font-size: clamp(1.125rem, 5.4vw, 2rem); gap: 10px; }
   .tvx-arrow i { width: 9px; height: 9px; }
 }
+
+/* Vision v3.1: the JP monogram sits in the middle of each arrow */
+.tvx-arrow { display: flex; align-items: center; gap: clamp(6px, 1vw, 12px); height: auto; background: none; }
+.tvx-arrow .seg { position: relative; flex: 1; height: 2px; }
+.tvx-arrow .seg-a { background: linear-gradient(90deg, rgb(212 180 131 / .15), rgb(212 180 131 / .8)); transform-origin: left center; }
+.tvx-arrow .seg-b { background: linear-gradient(90deg, rgb(212 180 131 / .8), #D4B483); transform-origin: left center; }
+.tvx-arrow .seg-b i { position: absolute; right: -1px; top: 50%; width: 12px; height: 12px; border-top: 2px solid #D4B483; border-right: 2px solid #D4B483; transform: translateY(-50%) rotate(45deg); }
+.tvx-mono { flex: none; width: clamp(22px, 3.4vw, 52px); height: auto; filter: drop-shadow(0 0 10px rgb(212 180 131 / .35)); }
+@media (max-width: 599.98px) { .tvx-arrow .seg-b i { width: 8px; height: 8px; } }
+/* motion: line to JP, JP appears, line on to the result */
+.tvx-wrap.mo .tvx-arrow { transform: none; opacity: 1; transition: none; }
+.tvx-wrap.mo .tvx-arrow .seg-a, .tvx-wrap.mo .tvx-arrow .seg-b { transform: scaleX(0); transition: transform .5s var(--ease-out); }
+.tvx-wrap.mo .tvx-arrow .seg-a { transition-delay: .3s; }
+.tvx-wrap.mo .tvx-arrow .seg-b { transition-delay: 1.05s; }
+.tvx-wrap.mo .tvx-mono { opacity: 0; transform: scale(.7); transition: opacity .4s var(--ease-out) .7s, transform .5s var(--ease-out) .7s, filter .6s .7s; }
+.tvx-wrap.mo .tvx-we { transition-delay: 1.45s; }
+.tvx-wrap.p0 li:nth-child(1) .seg, .tvx-wrap.p1 li:nth-child(2) .seg { transform: none; }
+.tvx-wrap.p0 li:nth-child(1) .tvx-mono, .tvx-wrap.p1 li:nth-child(2) .tvx-mono { opacity: 1; transform: none; }

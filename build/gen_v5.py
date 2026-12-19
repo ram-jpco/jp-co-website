@@ -815,7 +815,9 @@ def two_visions():
     rows = [("You’re stuck", "We fix"), ("You start", "We run")]
     items = "".join(
         f'<li style="--n:{n}"><span class="tvx-you">{you}</span>'
-        f'<span class="tvx-arrow" aria-hidden="true"><i></i></span>'
+        f'<span class="tvx-arrow" aria-hidden="true"><b class="seg seg-a"></b>'
+        f'<img class="tvx-mono" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" />'
+        f'<b class="seg seg-b"><i></i></b></span>'
         f'<span class="visually-hidden">, </span><span class="tvx-we">{we}</span></li>'
         for n, (you, we) in enumerate(rows))
     return (f'<div class="tv tvx-wrap"><ol class="tvx" role="list">{items}</ol>'

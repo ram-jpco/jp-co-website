@@ -29,8 +29,8 @@
     void box.offsetWidth;
     box.classList.remove('rs');
     later(function () { box.classList.add('p0'); }, 150);
-    later(function () { box.classList.add('p1'); }, 1900);
-    later(function () { if (replay) replay.hidden = false; }, 3700);
+    later(function () { box.classList.add('p1'); }, 2300);
+    later(function () { if (replay) replay.hidden = false; }, 4500);
   }
 
   box.classList.add('mo');
