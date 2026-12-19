@@ -432,3 +432,15 @@
     }
   });
 })();
+
+/* Client logo strip: let anyone pause the scrolling logos (WCAG 2.2.2). */
+(function () {
+  var btn = document.querySelector('[data-proof-toggle]');
+  if (!btn) return;
+  var strip = btn.closest('.proof-strip');
+  btn.addEventListener('click', function () {
+    var paused = strip.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    btn.querySelector('.label').textContent = paused ? 'Play logos' : 'Pause logos';
+  });
+})();

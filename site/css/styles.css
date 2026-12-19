@@ -859,7 +859,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* Reveal on scroll: only once the script has armed it, so nothing stays hidden without JS */
-.vis.is-armed [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--ease-out) var(--d, 0ms), transform 800ms var(--ease-out) var(--d, 0ms); }
+.vis.is-armed [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 500ms var(--ease-out) var(--d, 0ms), transform 500ms var(--ease-out) var(--d, 0ms); }
 .vis.is-armed [data-reveal].is-in { opacity: 1; transform: none; }
 
 @media (min-width: 900px) {
@@ -1572,7 +1572,7 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (max-width: 899.98px) {
   .cap-row { grid-template-columns: 2.25rem minmax(0, 1fr); padding: var(--s-5) 0; }
   .cap-body, .cap-link { grid-column: 2; }
-  .cap-link { margin-top: -8px; }
+  .cap-link { margin-top: -8px; white-space: normal; }
 }
 
 /* ---- Dec 2026 conversion pass: hero proof line, home client work, founder band ---- */
@@ -1584,3 +1584,14 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .home-work .product-grid { margin-top: var(--s-8); }
 .section.vis { padding-bottom: 0; }
 @media (max-width: 720px) { .hero-proof { margin-top: 22px; gap: 8px 16px; font-size: .875rem; } }
+/* Logo strip pause control (WCAG 2.2.2) */
+.proof-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.proof-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .75rem; cursor: pointer; }
+.proof-toggle:hover { border-color: var(--gold); color: var(--ink, inherit); }
+.proof-toggle svg { width: 10px; height: 10px; }
+.proof-toggle .icon-play { display: none; }
+.proof-toggle[aria-pressed="true"] .icon-play { display: inline; }
+.proof-toggle[aria-pressed="true"] .icon-pause { display: none; }
+.proof-strip.is-paused .proof-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .proof-toggle { display: none; } }
+@media (max-width: 720px) { .hero-proof { flex-direction: column; gap: 6px; } }

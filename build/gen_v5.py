@@ -853,7 +853,7 @@ def proof_strip():
     ordered = [p for p in PRODUCTS if len(p) > 5] + [p for p in PRODUCTS if len(p) <= 5]
     names = "".join(item(p) for p in ordered)
     return (f'<section class="proof-strip" aria-label="Clients and partner"><div class="container proof-inner">'
-            f'<div class="proof-clients"><p class="proof-label">Client apps we’ve built</p><div class="proof-viewport"><div class="proof-track"><ul class="proof-names" role="list">{names}</ul>'
+            f'<div class="proof-clients"><div class="proof-top"><p class="proof-label">Client apps we’ve built</p><button class="proof-toggle" type="button" aria-pressed="false" data-proof-toggle>{ICON["pause"]}{ICON["play"]}<span class="label">Pause logos</span></button></div><div class="proof-viewport"><div class="proof-track"><ul class="proof-names" role="list">{names}</ul>'
             f'<ul class="proof-names proof-dup" role="list" aria-hidden="true">{re.sub(r' alt="[^"]*"', ' alt=""', names)}</ul></div></div></div>'
             f'<div class="proof-partner"><p class="proof-label">Core partner</p><a href="https://azlogicsolutions.com/" target="_blank" rel="noopener noreferrer">'
             f'<picture><source srcset="/assets/partners/azlogic-solutions-logo.webp" type="image/webp" /><img src="/assets/partners/azlogic-solutions-logo.png" width="168" height="37" alt="AZLogic Solutions (opens in a new tab)" loading="lazy" decoding="async" /></picture></a></div>'
@@ -898,7 +898,7 @@ def quick_contact():
             f'<div class="field"><label for="contact-details">Where are you stuck, or what would you like to build?{req}</label><textarea id="contact-details" name="details" rows="4" required aria-invalid="false"></textarea></div>'
             f'<div class="honeypot" aria-hidden="true"><label for="contact-hpField">Leave this field empty</label><input id="contact-hpField" name="hpField" type="text" tabindex="-1" autocomplete="off" /></div>'
             f'<p class="form-note">Used only to reply to you. See our <a href="/privacy/">Privacy Policy</a>.</p>'
-            f'<div><button type="submit" class="btn btn-primary"><span class="label">Book a scoping call</span>{ARROW}</button></div>'
+            f'<div><button type="submit" class="btn btn-primary"><span class="label">Request a scoping call</span>{ARROW}</button></div>'
             f'<div class="status" tabindex="-1" aria-live="polite"></div></form></div></div></section>')
 
 
@@ -995,16 +995,18 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">The repetitive work that slows your team down, handled by AI inside the tools you already use, whatever your business. Anything that needs a decision comes to you. Starting something new? We build it and run it with you.</p>
+          <p class="hero-lead enter enter-3">Repetitive work in any business, handled by AI inside the tools you already use. Decisions stay with you. Starting something new? We build it and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
-          <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>Your code, your accounts</li><li>Led by the founder</li></ul>
+          <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>{NUM_WORD.get(len(PRODUCTS), len(PRODUCTS))} client apps live</li><li>Hyderabad, working worldwide</li></ul>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
     how = how_we_work().replace('<span>04</span>How we work', '<span>05</span>How we work')
     contact = quick_contact().replace('<span>05</span>Contact', '<span>06</span>Contact')
-    return doc("index.html", "/", hero + proof_strip() + vision_intro() + capabilities() + home_work() + how
-               + home_founder() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + contact)
+    body = (hero + proof_strip() + vision_intro() + capabilities() + home_work() + how
+            + home_founder() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + contact)
+    body = re.sub(r'<p class="sec-index">.*?</p>', '', body)  # one numbering system: only the process steps keep numbers
+    return doc("index.html", "/", body)
 
 
 HOME_WORK = ("comeachieve", "mee24news", "meebuddy")
@@ -1043,11 +1045,14 @@ CAPS = [
 ]
 
 
+CAP_LINK = {"ai-workflow-automation": "See AI automation", "saas-software-engineering": "See integration and engineering", "product-design-ux": "See design and UX", "product-strategy": "See strategy"}
+
+
 def capabilities():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h3 class="cap-title">{t}</h3>'
         f'<div class="cap-body"><p>{d}</p></div>'
-        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
+        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>{CAP_LINK[sl]}</span>{ARROW}</a></li>'
         for n, t, sl, d in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>03</span>Services</p><h2 id="caps-title">What we do.</h2>'
@@ -1111,7 +1116,7 @@ def services_hub():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h2 class="cap-title h3-like">{t}</h2>'
         f'<div class="cap-body"><p>{d}</p></div>'
-        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
+        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>{CAP_LINK[sl]}</span>{ARROW}</a></li>'
         for n, t, sl, d in CAPS)
     lst = (f'<section class="section caps" aria-label="Services"><div class="container">'
            f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
@@ -1207,7 +1212,7 @@ def founder_card():
         f'<li><picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="40" height="40" alt="" loading="lazy" decoding="async" /></picture>'
         f'<span>{"".join(f'<span class="fr-role">{html.escape(x)}</span>' for x in ((r,) if isinstance(r, str) else r))}<span class="fr-co">{html.escape(c)}</span></span></li>'
         for c, r, b in FOUNDER_ROLES)
-    return ('<aside class="person-card on-dark founder-card" aria-label="Founder">'
+    return ('<div class="person-card on-dark founder-card" role="group" aria-label="Founder">'
             '<picture class="fc-mono"><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
             '<p class="founder-name"><a class="fc-li" href="https://www.linkedin.com/in/uxram" target="_blank" rel="noopener noreferrer">Lakshmi Narayana (Ram)'
             f'{LI_ICON}<span class="visually-hidden"> on LinkedIn (opens in a new tab)</span></a></p>'
@@ -1215,7 +1220,7 @@ def founder_card():
             '<p class="fc-edu"><strong>BTech CSE</strong> RGUKT Nuzvid</p>'
             '<hr class="fc-rule" />'
             f'<ul class="fc-roles" role="list" aria-label="Experience">{roles}</ul>'
-            '<p class="fc-mail"><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></p></aside>')
+            '<p class="fc-mail"><a href="mailto:info@jpandcotech.com">info@jpandcotech.com</a></p></div>')
 
 
 def about():
