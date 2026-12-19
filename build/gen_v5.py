@@ -1211,7 +1211,8 @@ def approach():
 
 # Founder's roles (from his LinkedIn), newest first: (company, role, square icon base)
 FOUNDER_ROLES = [
-    ("EDTEX", "Product Designer", "/assets/experience/edtex-icon"),
+    ("EDTEX", "Product Designer I", "/assets/experience/edtex-icon"),
+    ("AZLogic Solutions", "Chief Operating Officer", "/assets/experience/azlogic-icon"),
     ("TensorGo", "Product Designer", "/assets/experience/tensorgo-icon"),
     ("Mee24 News", "Product Designer", "/assets/experience/mee24news-icon"),
     ("MeeBuddy", "Chief Operating Officer", "/assets/experience/meebuddy-icon"),
