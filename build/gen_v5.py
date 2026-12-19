@@ -889,7 +889,7 @@ def quick_contact():
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
             f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us where you’re stuck, or what you’re starting.</h2>'
             f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we’ll show you what we would fix or how we would build it. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
-            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written quote with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
+            f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call with Ram, our founder.</li><li><span>3</span>A written quote with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'
             f'<div class="form-row"><div class="field"><label for="contact-name">Name{req}</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-invalid="false" /></div>'
@@ -994,12 +994,40 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">Stuck with too many tools? AI agents and automation take over the routine work, and you stay in charge. Starting something new? We build your product and run it with you.</p>
-          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our services", "#capabilities", "secondary", False)}</div>
+          <p class="hero-lead enter enter-3">Leads followed up, payments chased and customer questions answered, inside the tools you already use. Anything that needs a decision comes to you. Starting something new? We build it and run it with you.</p>
+          <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
+          <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>Your code, your accounts</li><li>Led by the founder</li></ul>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
       </section>"""
-    return doc("index.html", "/", hero + proof_strip() + vision_intro() + capabilities() + how_we_work() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + quick_contact())
+    how = how_we_work().replace('<span>04</span>How we work', '<span>05</span>How we work')
+    contact = quick_contact().replace('<span>05</span>Contact', '<span>06</span>Contact')
+    return doc("index.html", "/", hero + proof_strip() + vision_intro() + capabilities() + home_work() + how
+               + home_founder() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + contact)
+
+
+HOME_WORK = ("comeachieve", "mee24news", "meebuddy")
+NUM_WORD = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+
+def home_work():
+    """Proof right after the services: three live client builds, each with a link to the real product."""
+    items = list(enumerate([p for p in PRODUCTS if p[0] in HOME_WORK], 1))
+    items.sort(key=lambda x: HOME_WORK.index(x[1][0]))
+    return (f'<section class="section section-alt home-work" id="work" aria-labelledby="work-title"><div class="container">'
+            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Built for clients. Live today.</h2>'
+            f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we designed and built are in use today, in education, news, local commerce, healthcare, inventory and careers. Each one belongs to the client.</p></div>'
+            f'{arrow_link("See all client work", "/work/", "")}</div>'
+            f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
+
+
+def home_founder():
+    """A short founder note before the FAQ and form: small-firm buyers want to know who they will work with."""
+    return (f'<section class="section band-dark on-dark home-founder" id="founder" aria-labelledby="founder-intro-title"><div class="container split">'
+            f'<div>{eyebrow("Who you work with")}<h2 id="founder-intro-title">You talk to the person who builds it.</h2></div>'
+            f'<div><p class="lead">JP &amp; Co. is led by its founder, Lakshmi Narayana (Ram), a product designer with an engineering background. He leads every project himself, from the first call to handover.</p>'
+            f'<p style="margin-top:16px">Engineering is done with our core partner, AZLogic Solutions, or named specialists. You always know who is doing the work.</p>'
+            f'<div style="margin-top:24px">{arrow_link("Read about the founder", "/about/", "")}</div></div></div></section>')
 
 
 CAPS = [

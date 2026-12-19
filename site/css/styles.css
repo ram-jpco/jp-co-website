@@ -1545,3 +1545,13 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
   .cap-body, .cap-link { grid-column: 2; }
   .cap-link { margin-top: -8px; }
 }
+
+/* ---- Dec 2026 conversion pass: hero proof line, home client work, founder band ---- */
+.hero-proof { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: .9375rem; color: var(--hero-muted); }
+.hero-proof li { display: inline-flex; align-items: center; gap: 8px; }
+.hero-proof li::before { content: ""; width: 14px; height: 14px; flex: none; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4 6.6 11.4 12.6 4.8' fill='none' stroke='%23D4B483' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.home-head-row { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-5) var(--s-8); }
+.home-head-row > div { max-width: 46rem; }
+.home-work .product-grid { margin-top: var(--s-8); }
+.section.vis { padding-bottom: 0; }
+@media (max-width: 720px) { .hero-proof { margin-top: 22px; gap: 8px 16px; font-size: .875rem; } }
