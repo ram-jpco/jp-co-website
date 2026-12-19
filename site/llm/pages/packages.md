@@ -29,7 +29,6 @@ What you get:
 - A handover document and a recorded walkthrough
 - 30 days of fixes after launch
 
-Typical uses: Lead follow-up and CRM updates, invoice and document intake, weekly reporting, support ticket triage.
 
 Enquire: https://www.jpandcotech.com/contact/?package=ai-workflow-pilot
 
@@ -50,7 +49,6 @@ What you get:
 - A test set of real questions, with the results before launch
 - A usage review two weeks after launch
 
-Typical uses: Customer support, internal policy and HR questions, product questions from the sales team.
 
 Enquire: https://www.jpandcotech.com/contact/?package=ai-knowledge-assistant
 
@@ -71,7 +69,6 @@ What you get:
 - An estimate of the running cost per use
 - Handover to your developers, with documentation
 
-Typical uses: Summaries and drafts inside the product, smart search, document extraction, suggested next actions.
 
 Enquire: https://www.jpandcotech.com/contact/?package=ai-feature-sprint
 
@@ -92,7 +89,6 @@ What you get:
 - Redesigned screens for the top issues
 - A 60-minute walkthrough with your team
 
-Typical uses: Onboarding and sign-up, dashboards, checkout and billing, admin and settings screens.
 
 Enquire: https://www.jpandcotech.com/contact/?package=ux-audit
 
@@ -113,7 +109,6 @@ What you get:
 - A one-page MVP scope: what is in and what is out
 - An estimate and a delivery plan
 
-Typical uses: New SaaS products, internal tools, marketplace ideas, AI products.
 
 Enquire: https://www.jpandcotech.com/contact/?package=discovery-sprint
 
@@ -134,7 +129,6 @@ What you get:
 - Deployment, documentation and a list of known limitations
 - 30 days of fixes after launch
 
-Typical uses: B2B SaaS, client portals, booking and scheduling tools, internal operations apps.
 
 Enquire: https://www.jpandcotech.com/contact/?package=mvp-build
 

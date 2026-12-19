@@ -30,7 +30,7 @@ In short: you're stuck, we fix. You start, we run.
 
 Four kinds of work, often combined in one project. For the business you run, we fix stuck work. For the one you're starting, we build it and run it with you.
 
-1. AI Agents & Workflow Automation: agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions. For example, supplier invoices read from email and entered into Tally, with anything over ₹25,000 sent to a person for approval. [Details](https://www.jpandcotech.com/services/ai-workflow-automation/)
+1. AI Agents & Workflow Automation: agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions. [Details](https://www.jpandcotech.com/services/ai-workflow-automation/)
 2. Integration & Software Engineering: connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts. [Details](https://www.jpandcotech.com/services/saas-software-engineering/)
 3. Product Design & UX: interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems. [Details](https://www.jpandcotech.com/services/product-design-ux/)
 4. Product & AI Strategy: where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver. [Details](https://www.jpandcotech.com/services/product-strategy/)
@@ -52,11 +52,11 @@ It depends on how much work is involved and how many of your tools we connect. W
 
 ### What if the AI gets something wrong?
 
-It doesn't act on anything it isn't sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check its work while we run it.
+It doesn't act on anything it isn't sure about. Those cases come to you or our team first, and you set the limits on what needs your approval. We check its work while we run it.
 
 ### Can we start small?
 
-Yes. Most businesses start with one workflow, usually the one closest to money, such as following up leads or payments. Once it pays for itself, we take on the next.
+Yes. We can start with one workflow and add more once it is working for you.
 
 ### Is my data safe?
 
@@ -64,7 +64,7 @@ Everything runs in your own accounts, with only the access it needs. Your data i
 
 ## Tell us where you're stuck, or what you're starting
 
-Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we'll show you what we would fix or how we would build it. Prefer email? Write to info@jpandcotech.com.
+Book a free scoping call. Tell us where work gets stuck today, or what you want to build, and we'll show you what we would fix or how we would build it. Prefer email? Write to info@jpandcotech.com.
 
 1. We reply by email to set up a call.
 2. A 30-minute scoping call about your tools and workflows.

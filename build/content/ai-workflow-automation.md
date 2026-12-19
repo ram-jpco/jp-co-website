@@ -24,7 +24,7 @@ Where we use AI, we design it so people can see what it did, check its output an
 
 ## What the work includes.
 
-Works with Gmail, Outlook, Tally, Zoho, Google Sheets, Slack, Microsoft Teams and WhatsApp, built in n8n, Make, Zapier or code on accounts you own. For example, supplier invoices read from email and entered into Tally, with anything unusual sent to a person to approve.
+Works with Gmail, Outlook, Tally, Zoho, Google Sheets, Slack, Microsoft Teams and WhatsApp, built in n8n, Make, Zapier or code on accounts you own.
 
 [Discuss AI Agents & Workflow Automation](https://www.jpandcotech.com/contact/)
 

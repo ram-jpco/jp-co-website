@@ -16,7 +16,6 @@ PACKAGES = [
             "A handover document and a recorded walkthrough",
             "30 days of fixes after launch",
         ],
-        "examples": "Lead follow-up and CRM updates, invoice and document intake, weekly reporting, support ticket triage.",
         "guide": ("Guide: how much AI workflow automation costs", "/guides/ai-automation-cost/"),
     },
     {
@@ -34,7 +33,6 @@ PACKAGES = [
             "A test set of real questions, with the results before launch",
             "A usage review two weeks after launch",
         ],
-        "examples": "Customer support, internal policy and HR questions, product questions from the sales team.",
     },
     {
         "slug": "ai-feature-sprint",
@@ -51,7 +49,6 @@ PACKAGES = [
             "An estimate of the running cost per use",
             "Handover to your developers, with documentation",
         ],
-        "examples": "Summaries and drafts inside the product, smart search, document extraction, suggested next actions.",
     },
     {
         "slug": "ux-audit",
@@ -68,7 +65,6 @@ PACKAGES = [
             "Redesigned screens for the top issues",
             "A 60-minute walkthrough with your team",
         ],
-        "examples": "Onboarding and sign-up, dashboards, checkout and billing, admin and settings screens.",
     },
     {
         "slug": "discovery-sprint",
@@ -85,7 +81,6 @@ PACKAGES = [
             "A one-page MVP scope: what is in and what is out",
             "An estimate and a delivery plan",
         ],
-        "examples": "New SaaS products, internal tools, marketplace ideas, AI products.",
     },
     {
         "slug": "mvp-build",
@@ -102,7 +97,6 @@ PACKAGES = [
             "Deployment, documentation and a list of known limitations",
             "30 days of fixes after launch",
         ],
-        "examples": "B2B SaaS, client portals, booking and scheduling tools, internal operations apps.",
         "guide": ("Buyer’s checklist: outsourcing MVP development to India", "/guides/outsource-mvp-india/"),
     },
 ]

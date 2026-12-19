@@ -414,10 +414,10 @@ CHECK_QS = [
     "Does it involve copying information between two or more tools?",
     "Is the information mostly digital: emails, forms, PDFs or spreadsheets?",
     "Do the tools involved have integrations or an API? Most CRMs, Google Workspace, Microsoft 365, Shopify and Xero do.",
-    "Would a mistake be caught before it caused real harm, for example by a person checking it?",
+    "Would a mistake be caught before it caused real harm?",
     "Does it take more than three hours a week across the team?",
     "Is there one person who owns the process and can answer questions about it?",
-    "Do delays in this task cost you money or customers, such as slow replies to leads or late invoices?",
+    "Do delays in this task cost you money or customers?",
     "Could you explain the steps to a new hire in under ten minutes?",
 ]
 
@@ -812,12 +812,13 @@ def _tv_list(k):
 
 
 def two_visions():
-    rows = [("You’re stuck", "We fix"), ("You start", "We run")]
+    rows = [("You’re stuck", "Routine work piling up in the tools you already use", "We fix", "AI agents run it. You approve what matters."),
+            ("You start", "An idea, and no team to build it yet", "We run", "Built, launched and run with you")]
     items = "".join(
-        f'<li><span class="tvx-you">{you}</span><b class="seg seg-a" aria-hidden="true"></b>'
+        f'<li><span class="tvx-you"><span class="tvx-k">{you}</span><span class="tvx-s">{ys}</span></span><b class="seg seg-a" aria-hidden="true"></b>'
         f'<b class="seg seg-b" aria-hidden="true"><i></i></b>'
-        f'<span class="visually-hidden">, </span><span class="tvx-we">{we}</span></li>'
-        for you, we in rows)
+        f'<span class="visually-hidden">, </span><span class="tvx-we"><span class="tvx-k">{we}</span><span class="tvx-s">{ws}</span></span></li>'
+        for you, ys, we, ws in rows)
     return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
             f'<span class="tvx-hub"><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." /></span>'
@@ -888,7 +889,7 @@ def quick_contact():
     req = '<span class="req" aria-hidden="true">*</span>'
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
             f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us where you’re stuck, or what you’re starting.</h2>'
-            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we’ll show you what we would fix or how we would build it. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
+            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where work gets stuck today, or what you want to build, and we’ll show you what we would fix or how we would build it. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
             f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call with Ram, our founder.</li><li><span>3</span>A written quote with a fixed price.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'
@@ -994,7 +995,7 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">Leads followed up, payments chased and customer questions answered, inside the tools you already use. Anything that needs a decision comes to you. Starting something new? We build it and run it with you.</p>
+          <p class="hero-lead enter enter-3">The repetitive work that slows your team down, handled by AI inside the tools you already use, whatever your business. Anything that needs a decision comes to you. Starting something new? We build it and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
           <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>Your code, your accounts</li><li>Led by the founder</li></ul>
         </div>
@@ -1032,26 +1033,22 @@ def home_founder():
 
 CAPS = [
     ("01", "AI Agents & Workflow Automation", "ai-workflow-automation",
-     "Agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions.",
-     "Supplier invoices read from email and entered into Tally, with anything over ₹25,000 sent to a person for approval."),
+     "Agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions."),
     ("02", "Integration & Software Engineering", "saas-software-engineering",
-     "Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts.",
-     "Your CRM, billing and support tools working from one customer record instead of three."),
+     "Connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts."),
     ("03", "Product Design & UX", "product-design-ux",
-     "Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems.",
-     "An approval screen your finance team can clear between meetings, on a phone."),
+     "Interfaces for AI-powered products and internal tools that people trust and actually use: audits, flows, prototypes and design systems."),
     ("04", "Product & AI Strategy", "product-strategy",
-     "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver.",
-     "A one-page plan that ranks your automation ideas by effort and payoff."),
+     "Where AI will pay off first in your business, what to leave alone, and a roadmap your team can realistically deliver."),
 ]
 
 
 def capabilities():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h3 class="cap-title">{t}</h3>'
-        f'<div class="cap-body"><p>{d}</p><p class="cap-eg"><span>e.g.</span>{tags}</p></div>'
+        f'<div class="cap-body"><p>{d}</p></div>'
         f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
-        for n, t, sl, d, tags in CAPS)
+        for n, t, sl, d in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>03</span>Services</p><h2 id="caps-title">What we do.</h2>'
             f'<p class="lead">Four kinds of work, often combined in one project. For the business you run, we fix stuck work. For the one you’re starting, we build it and run it with you.</p></div>'
@@ -1062,9 +1059,9 @@ FAQ = [
     ("How much does it cost?",
      "It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts. No surprises later."),
     ("What if the AI gets something wrong?",
-     "It doesn’t act on anything it isn’t sure about. Those cases come to you or our team first, and you set the limits, such as which invoices need your approval. We check its work while we run it."),
+     "It doesn’t act on anything it isn’t sure about. Those cases come to you or our team first, and you set the limits on what needs your approval. We check its work while we run it."),
     ("Can we start small?",
-     "Yes. Most businesses start with one workflow, usually the one closest to money, such as following up leads or payments. Once it pays for itself, we take on the next."),
+     "Yes. We can start with one workflow and add more once it is working for you."),
     ("Is my data safe?",
      "Everything runs in your own accounts, with only the access it needs. Your data is used to do the work and nothing else. Our <a href=\"/privacy/\">Privacy Policy</a> has the details."),
 ]
@@ -1113,9 +1110,9 @@ def services_hub():
                      ["Four kinds of work, often combined in one project. For the business you run, AI agents and automation take over the routine work and you stay in charge. For the business you’re starting, we build your product and run it with you."])
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h2 class="cap-title h3-like">{t}</h2>'
-        f'<div class="cap-body"><p>{d}</p><p class="cap-eg"><span>e.g.</span>{tags}</p></div>'
+        f'<div class="cap-body"><p>{d}</p></div>'
         f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>See the service</span>{ARROW}</a></li>'
-        for n, t, sl, d, tags in CAPS)
+        for n, t, sl, d in CAPS)
     lst = (f'<section class="section caps" aria-label="Services"><div class="container">'
            f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
     how = how_we_work().replace('<p class="sec-index"><span>04</span>How we work</p>', '<p class="sec-index"><span>Next</span>How it runs</p>').replace('section how"', 'section how section-alt"')
@@ -1374,7 +1371,7 @@ def pkg_card(k, full=True):
     items = "".join(f"<li>{inline(x)}</li>" for x in k["includes"]) if full else ""
     body = (f'<p class="pkg-meta"><span>{html.escape(k["time"])}</span></p><p>{inline(k["line"])}</p>'
             + (f'<p class="muted"><strong>For:</strong> {inline(k["for"])}</p><p class="list-title" style="margin-top:20px">What you get</p>'
-               f'<ul class="check-list" role="list" style="margin-top:12px">{items}</ul><p class="muted"><strong>Typical uses:</strong> {inline(k["examples"])}</p>'
+               f'<ul class="check-list" role="list" style="margin-top:12px">{items}</ul>'
                + (f'<p class="muted"><a href="{k["guide"][1]}">{html.escape(k["guide"][0])}</a></p>' if k.get("guide") else "") if full else ""))
     link = (("Ask about this package", f"/contact/?package={k['slug']}", f": {k['name']}") if full
             else ("See what’s included", f"/packages/#{k['slug']}", f"in {k['name']}"))
