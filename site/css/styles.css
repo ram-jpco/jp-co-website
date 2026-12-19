@@ -682,6 +682,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .proof-icon img { height: 36px; border-radius: 8px; }
 .proof-wide img { height: 22px; }
 .proof-logo:hover img { filter: none; opacity: 1; }
+/* ComeAchieve's light gold turns pale in greyscale: full opacity keeps it level with the other logos */
+.proof-logo img[src*="comeachieve"] { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
 
  .proof-logo img { transition: none; } 
@@ -1352,5 +1354,7 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .about-logos > li:hover { background: #FBF6EA; }
 .about-logos picture { display: grid; place-items: center; width: 74%; height: 44px; }
 .about-logos img, .about-logos .proof-icon img, .about-logos .proof-wide img { display: block; width: 100%; height: 44px; max-width: none; object-fit: contain; border-radius: 0; }
-@media (min-width: 600px) { .about-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.about-logos > li:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: auto; min-height: 120px; }
+.about-logos > li:last-child:nth-child(odd) picture { width: 37%; }
+@media (min-width: 600px) { .about-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .about-logos > li:last-child:nth-child(odd) { grid-column: auto; aspect-ratio: 1 / 1; min-height: 0; } .about-logos > li:last-child:nth-child(odd) picture { width: 74%; } }
 .founder-card .founder-name { font-size: 1.625rem; font-weight: 500; color: var(--hero-text); margin: 4px 0 0; }

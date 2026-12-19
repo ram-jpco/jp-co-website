@@ -39,7 +39,7 @@ Lakshmi Narayana (Ram), Founder, JP & Co. Technologies Â· info@jpandcotech.com Â
 
 ## Apps we've designed and built
 
-Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWala, Hospital Hub and AP Dandora: news, shopping, health, inventory and careers apps, each owned by the client. We build with AZLogic Solutions, our core technology partner in Mesa, Arizona. Details on the [work page](https://www.jpandcotech.com/work/).
+ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWala, Hospital Hub and AP Dandora: education, news, shopping, health, inventory and careers apps, each owned by the client. We build with AZLogic Solutions, our core technology partner in Mesa, Arizona. Details on the [work page](https://www.jpandcotech.com/work/).
 
 ## Company facts
 

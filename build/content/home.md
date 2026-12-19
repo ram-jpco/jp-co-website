@@ -33,7 +33,7 @@ Founders, small and mid-sized businesses, and SaaS product teams
 
 **Client apps live**
 
-Eight, in news, local commerce, healthcare, inventory and careers
+Nine, in education, news, local commerce, healthcare, inventory and careers
 
 ## Four services, one team
 

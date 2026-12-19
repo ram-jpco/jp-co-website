@@ -451,6 +451,9 @@ PRODUCTS = [
      "A platform for running hospital and healthcare operations."),
     ("ap-dandora", "AP Dandora", "News app", "AD",
      "A news platform focused on timely regional news and updates from Andhra Pradesh."),
+    ("comeachieve", "ComeAchieve", "Education", "CA",
+     "Full technology partner for ComeAchieve’s upskilling programmes for working engineers: brand identity, website and learning platform, designed, deployed and managed by us.",
+     "https://comeachieve.com/"),
     ("mee24news", "Mee24 News", "News app", "M24",
      "Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper.",
      "https://mee24news.com/"),
@@ -470,7 +473,10 @@ PRODUCT_ICON = {
     "Shopping": '<path d="M5 9h14l-1.5 10h-11Z"/><path d="M9 9a3 3 0 0 1 6 0"/>',
     "Careers": '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6h6v2M4 13h16"/>',
     "Health app": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
+    "Education": '<path d="M2.5 9.5 12 5l9.5 4.5L12 14Z"/><path d="M6.5 11.5V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.5"/><path d="M21.5 9.5V15"/>',
 }
+# What we did for each client (shown as tags on the client cards). Default: Design, Build.
+PRODUCT_TAGS = {"comeachieve": ("Branding", "Website", "Learning platform", "Deploy & manage")}
 
 
 def partner_section():
@@ -483,7 +489,7 @@ def partner_section():
 
 
 APP_ICONS = {"mee24news": "/assets/clients/mee24news-icon"}
-APP_LOGOS = {"careercova": 142, "meebuddy": 187, "livebreak": 154,
+APP_LOGOS = {"comeachieve": 108, "careercova": 142, "meebuddy": 187, "livebreak": 154,
              "andhrapatham": 86, "godownwala": 74, "hospital-hub": 101, "ap-dandora": 84}  # height at 560 px wide
 
 
@@ -506,7 +512,7 @@ def product_cards(items, with_next=True):
             f'<li id="product-{slug_}"><article class="card product-card card-linked">'
             f'<div class="product-media on-dark">{app_media(slug_, name)}</div>'
             f'<div class="product-body"><p class="product-cat">{html.escape(cat)}</p><h3>{html.escape(name)}</h3>'
-            f'<ul class="tag-list" role="list"><li>Design</li><li>Build</li></ul><p>{html.escape(desc)}</p>'
+            f'<ul class="tag-list" role="list">{"".join(f"<li>{html.escape(t)}</li>" for t in PRODUCT_TAGS.get(slug_, ("Design", "Build")))}</ul><p>{html.escape(desc)}</p>'
             + (f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a>' if url
                else arrow_link("Start a similar project", "/contact/?service=saas-software-engineering", f": like {name}"))
             + '</div></article></li>')
@@ -525,7 +531,7 @@ FEATURED = ("meebuddy", "livebreak", "careercova")
 def featured_work():
     items = list(enumerate([p for p in PRODUCTS if p[0] in FEATURED], 1))
     return (f'<section class="section section-alt" id="work" aria-labelledby="work-title"><div class="container">'
-            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. All of them are live and in use today.", ("See all eight apps", "/work/"), "work-title")}'
+            f'{section_head("Selected client work", "Work", "Apps JP & Co. designed and built for clients. All of them are live and in use today.", ("See all nine apps", "/work/"), "work-title")}'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
 
@@ -693,7 +699,8 @@ NB_STEPS = [
     ("build", "Build", "Web, mobile and AI, with tested code"),
     ("launch", "Launch", "Live in your own accounts, ready to grow"),
 ]
-NB_PROOF = [("careercova", "CareerCova", "/assets/clients/careercova-logo", 560, 142),
+NB_PROOF = [("comeachieve", "ComeAchieve", "/assets/clients/comeachieve-logo", 560, 108),
+            ("careercova", "CareerCova", "/assets/clients/careercova-logo", 560, 142),
             ("livebreak", "LiveBreak", "/assets/clients/livebreak-logo", 560, 154),
             ("meebuddy", "MeeBuddy", "/assets/clients/meebuddy-logo", 560, 187),
             ("mee24news", "Mee24 News", "/assets/clients/mee24news-icon", 256, 256)]
@@ -711,7 +718,7 @@ def new_business():
             f'<p class="jr-state nb-state">Starting something new? <em>We build the system it runs on,</em> and it’s yours to own.</p>'
             f'<ol class="nb-cards" role="list" aria-label="How we build a new business system, in four steps">{cards}</ol>'
             f'<div class="nb-proof"><p>Built by us. Live and in use today.</p><ul role="list">{logos}</ul>'
-            f'<a class="nb-more" href="/work/">See all eight apps <span aria-hidden="true">→</span></a></div>'
+            f'<a class="nb-more" href="/work/">See all nine apps <span aria-hidden="true">→</span></a></div>'
             f'<p class="jr-cta nb-cta"><span>Have an idea you want to build?</span> <a href="#contact">Book a scoping call <span aria-hidden="true">→</span></a></p>'
             f'</div>')
 
@@ -847,12 +854,12 @@ def quick_contact():
 
 
 def work_page():
-    shown = ("mee24news", "meebuddy", "livebreak", "careercova")
+    shown = ("comeachieve", "mee24news", "meebuddy", "livebreak", "careercova")
     items = list(enumerate([p for p in PRODUCTS if p[0] in shown], 1))
     grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
-            f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
+            f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=True)}</ul></div></section>')
     close = {"h2": "Want an app like these, or a desk running for you?", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
-    main = (page_hero("Work", "Selected client work", ["A few of the apps we have designed and built for clients in news, local commerce and careers. Each one belongs to the client."])
+    main = (page_hero("Work", "Selected client work", ["A few of the apps and platforms we have designed and built for clients in education, news, local commerce and careers. Each one belongs to the client."])
             + grid + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
 
@@ -1014,7 +1021,7 @@ def desks():
         f'<a class="btn btn-primary desk-btn" href="#contact" data-desk="{name}" aria-label="Ask about the {name.lower()}"><span class="label">Ask about this desk</span>{ARROW}</a></div></li>'
         for i, (k, name, promise, does, you, tools) in enumerate(DESKS, 1))
     build = ('<div class="desk-build"><div><p class="desk-n">For new businesses</p><h3>Starting something new? We build the system it runs on.</h3>'
-             '<p>Web and mobile apps, internal tools and AI features, designed and built by us and owned by you. Eight are live today.</p></div>'
+             '<p>Web and mobile apps, internal tools and AI features, designed and built by us and owned by you. Nine are live today.</p></div>'
              f'<div class="actions">{btn("See the apps we’ve built", "/work/", "secondary", False)}<a class="btn btn-primary" href="#contact" data-desk="a new app or system"><span class="label">Talk about your idea</span>{ARROW}</a></div></div>')
     return (f'<section class="section desks" id="desks" aria-labelledby="desks-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>03</span>Desks</p><h2 id="desks-title">Pick a desk. We run it for you.</h2>'
@@ -1211,7 +1218,7 @@ def about():
             logos.append(f'<li class="proof-logo proof-icon"><picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="36" height="36" alt="{html.escape(nm)}" loading="lazy" decoding="async" /></picture></li>')
     proof_html = (f'<section class="section" aria-labelledby="proof-title"><div class="container split">'
                   f'<div>{eyebrow("Work so far")}<h2 id="proof-title">Apps we’ve designed and built.</h2>'
-                  f'<p class="lead" style="margin-top:20px">News, shopping, health, inventory and careers apps, each owned by the client. We build with AZLogic Solutions, our core technology partner in Mesa, Arizona.</p>'
+                  f'<p class="lead" style="margin-top:20px">Education, news, shopping, health, inventory and careers apps, each owned by the client. We build with AZLogic Solutions, our core technology partner in Mesa, Arizona.</p>'
                   f'<div class="actions" style="margin-top:28px">{btn("See the work", "/work/", "secondary")}</div></div>'
                   f'<ul class="about-logos" role="list">{"".join(logos)}</ul></div></section>')
     rows = [("Company", "JP &amp; Co. Technologies"), ("Based in", "Hyderabad, India"),
