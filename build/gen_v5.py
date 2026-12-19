@@ -820,8 +820,8 @@ def two_visions():
         for you, we in rows)
     return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
-            f'<img class="tvx-hub" src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." />'
-            f'</div><p class="tv-replay-row"><button class="tv-replay" type="button" hidden>Replay</button></p></div>')
+            f'<span class="tvx-hub"><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." /></span>'
+            f'</div></div>')
 
 
 def vision_intro():
