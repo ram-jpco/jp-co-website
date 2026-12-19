@@ -1370,3 +1370,9 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .about-logos > li:last-child:nth-child(odd) picture { width: 37%; }
 @media (min-width: 600px) { .about-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .about-logos > li:last-child:nth-child(odd) { grid-column: auto; aspect-ratio: 1 / 1; min-height: 0; } .about-logos > li:last-child:nth-child(odd) picture { width: 74%; } }
 .founder-card .founder-name { font-size: 1.625rem; font-weight: 500; color: var(--hero-text); margin: 4px 0 0; }
+
+/* Founder experience logos (About page) */
+.founder-exp { margin-top: 40px; }
+.founder-exp-label { margin: 0 0 16px; font-size: .875rem; font-weight: 500; color: var(--muted); }
+.founder-exp-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+.founder-exp-logos img[src*="tensorgo"] { height: 18px; }

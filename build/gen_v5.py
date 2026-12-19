@@ -1209,6 +1209,23 @@ def approach():
     return doc("approach/index.html", "/approach/", page_hero("Approach", p["h1"], p["lead"]) + steps_html + rules_html + cta_section(close))
 
 
+# Companies the founder has worked at (from his LinkedIn), newest first: (name, image base, width, height)
+FOUNDER_EXPERIENCE = [
+    ("EDTEX", "/assets/experience/edtex-logo", 70, 30),
+    ("TensorGo", "/assets/experience/tensorgo-logo", 115, 18),
+    ("Mee24 News", "/assets/clients/mee24news-icon", 36, 36),
+    ("MeeBuddy", "/assets/clients/meebuddy-logo", 90, 30),
+]
+
+
+def founder_experience():
+    items = "".join(
+        f'<li class="proof-logo{" proof-icon" if w == h else ""}"><picture><source srcset="{b}.webp" type="image/webp" />'
+        f'<img src="{b}.png" width="{w}" height="{h}" alt="{html.escape(n)}" loading="lazy" decoding="async" /></picture></li>'
+        for n, b, w, h in FOUNDER_EXPERIENCE)
+    return f'<div class="founder-exp"><p class="founder-exp-label">Where I’ve worked</p><ul class="founder-exp-logos" role="list">{items}</ul></div>'
+
+
 def about():
     card = ('<aside class="person-card on-dark founder-card" aria-label="Founder">'
             '<picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="" loading="lazy" /></picture>'
@@ -1226,6 +1243,7 @@ def about():
                  f'<div class="founder-note">{eyebrow("A note from the founder")}<h2 id="note-title">Why JP&nbsp;&amp;&nbsp;Co. exists.</h2>'
                  f'<div class="prose">{"".join(f"<p>{x}</p>" for x in note)}</div>'
                  f'<p class="signature"><span class="sig-name">Lakshmi Narayana (Ram)</span><span class="sig-role">Founder, JP &amp; Co. Technologies</span></p>'
+                 f'{founder_experience()}'
                  f'</div></div></section>')
     promises = [
         ("You talk to me", "<p>From the first call to the monthly review, you deal with the person who designs and runs your desk.</p>"),
