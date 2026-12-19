@@ -887,8 +887,8 @@ ENDPOINT = "https://script.google.com/macros/s/AKfycbxdpTSaHYemcBLRxAvbVGmW_8usj
 def quick_contact():
     req = '<span class="req" aria-hidden="true">*</span>'
     return (f'<section class="section section-alt" id="contact" aria-labelledby="start-title"><div class="container split">'
-            f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us which desk you need.</h2>'
-            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we’ll show you what a desk would handle. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
+            f'<div><p class="sec-index"><span>05</span>Contact</p><h2 id="start-title">Tell us where you’re stuck, or what you’re starting.</h2>'
+            f'<p class="lead" style="margin-top:20px">Book a free scoping call. Tell us where leads, payments or customer questions slip through today, or what you want to build, and we’ll show you what we would fix or how we would build it. Prefer email? Write to <a class="text-link" href="mailto:info@jpandcotech.com">info@jpandcotech.com</a>.</p>'
             f'<ol class="next-steps" role="list"><li><span>1</span>We reply by email to set up a call.</li><li><span>2</span>A 30-minute scoping call about your tools and workflows.</li><li><span>3</span>A written quote for setup and the monthly running.</li></ol>'f'<div style="margin-top:24px">{arrow_link("Use the full enquiry form", "/contact/", "")}</div></div>'
             f'<div class="form-card"><form class="form" data-contact-form data-project-type="Homepage enquiry" data-endpoint="{ENDPOINT}" action="{ENDPOINT}" method="POST" novalidate aria-labelledby="start-title">'
             f'<p class="form-note" data-required-note>All fields are required.</p>'
@@ -994,7 +994,7 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
-          <p class="hero-lead enter enter-3">We run AI desks for small businesses, inside the tools you already use. You step in only when a decision is yours.</p>
+          <p class="hero-lead enter enter-3">Stuck with too many tools? AI agents and automation take over the routine work, and you stay in charge. Starting something new? We build your product and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See the desks", "#desks", "secondary", False)}</div>
         </div>
         <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>{ICON["pause"]}{ICON["play"]}<span class="label">Pause background animation</span></button>
@@ -1299,10 +1299,10 @@ def about():
     facts_html = (f'<section class="section section-alt" aria-labelledby="facts-title"><div class="container split">'
                   f'<div>{eyebrow("At a glance")}<h2 id="facts-title">Company facts</h2></div><dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)}</dl></div></section>')
     close = {"h2": "Talk to Ram about your business. Thirty minutes, no obligation.",
-             "blocks": [("p", "Tell us which tools you use and where work gets stuck. You’ll get a written quote before anything starts."),
+             "blocks": [("p", "Tell us where you’re stuck, or what you’re starting. You’ll get a written quote before anything starts."),
                         ("links", [("Book a scoping call", "/contact/"), ("See the desks", "/services/")])]}
     main = (page_hero("About", "Small-business AI, run by the person who builds it.",
-                      ["JP & Co. Technologies is a Hyderabad company that runs AI desks for small businesses and builds apps for new ones. It is led by its founder, Lakshmi Narayana (Ram)."])
+                      ["JP & Co. Technologies is a Hyderabad company that fixes stuck work in small businesses with AI agents and automation, and builds and runs products for new ones. It is led by its founder, Lakshmi Narayana (Ram)."])
             + note_html + promises_html + proof_html + facts_html + cta_section(close))
     return doc("about/index.html", "/about/", main)
 

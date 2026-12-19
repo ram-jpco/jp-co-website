@@ -66,6 +66,6 @@ info@jpandcotech.com
 
 ## Bring one workflow. We will map it with you.
 
-Tell us which tools you use and where work gets stuck, and we will set up a 30-minute scoping call.
+Tell us where you’re stuck, or what you’re starting, and we will set up a 30-minute scoping call.
 
 [Book a scoping call](https://www.jpandcotech.com/contact/)

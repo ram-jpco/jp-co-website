@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: Company overview, a note from the founder, commitments and company facts
 
-Content updated: 2026-12-14
+Content updated: 2026-12-20
 
 Source revision: 7f10f5d+local
 
@@ -16,7 +16,7 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 # Small-business AI, run by the person who builds it.
 
-JP & Co. Technologies is a Hyderabad company that runs AI desks for small businesses and builds apps for new ones. It is led by its founder, Lakshmi Narayana (Ram).
+JP & Co. Technologies is a Hyderabad company that fixes stuck work in small businesses with AI agents and automation, and builds and runs products for new ones. It is led by its founder, Lakshmi Narayana (Ram).
 
 ## Why JP & Co. exists (a note from the founder)
 

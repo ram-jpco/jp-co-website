@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: Email, location, LinkedIn and how to send an enquiry
 
-Content updated: 2026-12-09
+Content updated: 2026-12-20
 
 Source revision: 7f10f5d+local
 
@@ -14,9 +14,9 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/company.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
-# Tell us where work gets stuck.
+# Tell us where you’re stuck, or what you’re starting.
 
-Which tools you use, which task takes too long, and roughly how often it happens. We reply by email to set up a 30-minute scoping call.
+Running a business? Tell us which tools you use and which task takes too long. Starting one? Tell us what you want to build. We reply by email to set up a 30-minute scoping call.
 
 ## Email and location
 
