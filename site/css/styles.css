@@ -1595,3 +1595,4 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .proof-strip.is-paused .proof-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .proof-toggle { display: none; } }
 @media (max-width: 720px) { .hero-proof { flex-direction: column; gap: 6px; } }
+.tvx-hub picture { display: contents; }

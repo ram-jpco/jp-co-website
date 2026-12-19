@@ -244,7 +244,7 @@ def head_from(existing_html, extra=""):
     head = re.sub(r'\s*<meta name="color-scheme"[^>]*>', "", head)
     head = re.sub(r"\s*<script>\s*\(function \(\) \{\s*var d = document.documentElement.*?</script>", "", head, flags=re.S)
     head = re.sub(r'\s*<link rel="stylesheet" href="/css/styles.css" />', "", head)
-    head = head.replace('href="/assets/brand/jp-co-lockup-on-dark.webp" />', 'href="/assets/brand/jp-co-lockup-on-light.webp" />')
+    head = head.replace('href="/assets/brand/jp-co-lockup-on-light.webp" />', 'href="/assets/brand/jp-co-lockup-on-dark.webp" />')  # first paint shows the dark-hero logo
     head = re.sub(r'<meta name="theme-color" content="[^"]*" />', '<meta name="theme-color" content="#041229" />\n    <meta name="color-scheme" content="light" />', head)
     theme = ("\n    <script>\n      (function () {\n        var d = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;\n"
              "        try { var c = localStorage.getItem('jp-theme'); d.dataset.theme = (c === 'light' || c === 'dark') ? c : (dark ? 'dark' : 'light'); }\n"
@@ -821,7 +821,7 @@ def two_visions():
         for you, ys, we, ws in rows)
     return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
-            f'<span class="tvx-hub"><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." /></span>'
+            f'<span class="tvx-hub"><picture><source srcset="/assets/brand/jp-monogram-gold.webp" type="image/webp" /><img src="/assets/brand/jp-monogram-gold.png" width="178" height="168" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></span>'
             f'</div></div>')
 
 
@@ -1052,7 +1052,7 @@ def capabilities():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h3 class="cap-title">{t}</h3>'
         f'<div class="cap-body"><p>{d}</p></div>'
-        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>{CAP_LINK[sl]}</span>{ARROW}</a></li>'
+        f'<a class="cap-link" href="/services/{sl}/"><span>{CAP_LINK[sl]}</span>{ARROW}</a></li>'
         for n, t, sl, d in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>03</span>Services</p><h2 id="caps-title">What we do.</h2>'
@@ -1116,7 +1116,7 @@ def services_hub():
     rows = "".join(
         f'<li class="cap-row"><span class="cap-num">{n}</span><h2 class="cap-title h3-like">{t}</h2>'
         f'<div class="cap-body"><p>{d}</p></div>'
-        f'<a class="cap-link" href="/services/{sl}/" aria-label="See the {t} service"><span>{CAP_LINK[sl]}</span>{ARROW}</a></li>'
+        f'<a class="cap-link" href="/services/{sl}/"><span>{CAP_LINK[sl]}</span>{ARROW}</a></li>'
         for n, t, sl, d in CAPS)
     lst = (f'<section class="section caps" aria-label="Services"><div class="container">'
            f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
