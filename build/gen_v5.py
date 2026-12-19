@@ -482,15 +482,15 @@ PRODUCT_TAGS = {"comeachieve": ("Branding", "Website", "Learning platform", "Dep
 # A draft shows a visible "Draft" label, so an unapproved quote can never pass as a real one.
 TESTIMONIALS = {
     "comeachieve": {"quote": "JP & Co. built ComeAchieve with us from the start: the brand, the website and the learning platform our learners use. They still run it for us, so we can stay focused on teaching.",
-                    "name": "", "role": "", "approved": False},
+                    "name": "Rohith Sreeram", "role": "Co-Founder & Executive Director, ComeAchieve", "approved": False},
     "mee24news": {"quote": "JP & Co. designed and built the Mee24 News app, from the reading experience to video and the e-paper. It is simple for our readers and easy for our team to keep up to date.",
-                  "name": "", "role": "", "approved": False},
+                  "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
     "meebuddy": {"quote": "We wanted one app for shopping, services and local jobs in our towns. JP & Co. designed and built it to feel simple for everyone who uses it.",
-                 "name": "", "role": "", "approved": False},
+                 "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
     "livebreak": {"quote": "JP & Co. designed and built LiveBreak’s feed, video clips and groups. They understood what we wanted our readers to feel, and delivered it cleanly.",
-                  "name": "", "role": "", "approved": False},
+                  "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
     "careercova": {"quote": "JP & Co. brought jobs, career guidance, resume tools and study-abroad support together in one clear app. Working with them was straightforward from start to finish.",
-                   "name": "", "role": "", "approved": False},
+                   "name": "Raja Sekhar Malireddy", "role": "Founder and CEO, MeeBuddy", "approved": False},
 }
 
 
@@ -498,10 +498,11 @@ def testimonial_html(slug_, company):
     t = TESTIMONIALS.get(slug_)
     if not t:
         return ""
-    who = ", ".join(x for x in (t["name"], t["role"]) if x) or "Name and role to come"
+    who = t["name"] or "Name and role to come"
+    org = t["role"] or company
     draft = "" if t["approved"] else '<span class="draft-badge">Draft, awaiting client approval</span>'
     return (f'<figure class="testimonial">{draft}<blockquote><p>{html.escape(t["quote"])}</p></blockquote>'
-            f'<figcaption><span class="t-name">{html.escape(who)}</span><span class="t-company">{html.escape(company)}</span></figcaption></figure>')
+            f'<figcaption><span class="t-name">{html.escape(who)}</span><span class="t-company">{html.escape(org)}</span></figcaption></figure>')
 
 
 def partner_section():
