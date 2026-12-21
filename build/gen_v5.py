@@ -822,7 +822,22 @@ def two_visions():
     return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
             f'<span class="tvx-hub"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></span>'
-            f'</div></div>')
+            f'</div>{why_jpco()}</div>')
+
+
+# "Why JP & Co.": four reasons, each one true and checkable
+WHY = [("No rebuild", "We work inside the tools you already use."),
+       ("You stay in charge", "AI does the routine work. You approve the exceptions."),
+       ("One person, start to finish", "You deal with the founder who designs and builds it."),
+       ("Fixed price, yours to keep", "Agreed in writing first. The code and accounts are yours.")]
+
+
+def why_jpco():
+    items = "".join(f'<li><h3>{h}</h3><p>{d}</p></li>' for h, d in WHY)
+    return (f'<div class="why"><h3 class="why-title">Why JP &amp; Co.</h3>'
+            f'<ul class="why-list" role="list">{items}</ul>'
+            f'<p class="why-proof"><span>Nine client apps live, each owned by the client.</span>'
+            f'<a href="/work/">See the work{ARROW}</a></p></div>')
 
 
 def vision_intro():
