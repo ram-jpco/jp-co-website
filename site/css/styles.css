@@ -1859,3 +1859,29 @@ main > .section { padding-block: clamp(80px, 10vw, 136px); }
 #faq-title { font-size: clamp(2.125rem, 3.4vw, 2.875rem); }
 .product-grid .product-media, .product-grid .product-icon-media { text-align: left; place-items: start; justify-items: start; }
 .product-grid .logo-plate, .product-grid .product-media img { margin: 0; display: block; }
+
+/* ============ Clients page (editorial) ============ */
+.cw-label { margin: 0 0 20px; color: #876022; font-size: .875rem; font-weight: 500; }
+.cw-featured { background: #FFFFFF; }
+.cw-feat-grid { display: grid; gap: 56px; }
+@media (min-width: 960px) { .cw-feat-grid { grid-template-columns: 7fr 5fr; gap: 96px; align-items: start; } }
+.cw-featured h2 { font-size: clamp(2.75rem, 6vw, 5rem); font-weight: 400; letter-spacing: -.04em; line-height: 1; margin: 24px 0 24px; }
+.cw-lead { font-size: 1.1875rem; line-height: 1.6; color: var(--muted); max-width: 36rem; margin: 0 0 32px; }
+.cw-logo img { display: block; height: 28px; width: auto; }
+.cw-logo-lg img { height: 40px; }
+.cw-scope { list-style: none; margin: 0; padding: 0; border-top: 1px solid #DCD3BE; }
+.cw-scope li { display: flex; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #DCD3BE; font-size: 1.375rem; letter-spacing: -.015em; color: var(--text); }
+.cw-n { font-size: .8125rem; color: #876022; font-variant-numeric: tabular-nums; min-width: 24px; }
+.cw-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #DCD3BE; }
+.cw-row { display: grid; gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid #DCD3BE; align-items: center; }
+@media (min-width: 900px) { .cw-row { grid-template-columns: 180px 220px 1fr 120px; } }
+.cw-name h3 { margin: 0; font-size: 1.375rem; font-weight: 400; letter-spacing: -.015em; }
+.cw-cat { margin: 4px 0 0; font-size: .8125rem; color: #876022; }
+.cw-desc p { margin: 0; color: var(--muted); line-height: 1.55; }
+.cw-link { justify-self: start; }
+@media (min-width: 900px) { .cw-link { justify-self: end; } }
+.cw-private { font-size: .875rem; color: var(--muted); }
+.partner-band { background: #FFFFFF; }
+.cw-row .cw-logo img[width="128"] { height: 36px; border-radius: 8px; }
+.cw-index.section-alt { background: #FFFFFF; border-top: 1px solid #EFE9DA; }
+.partner-band { background: #F8F5EB; }

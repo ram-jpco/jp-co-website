@@ -16,13 +16,21 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 # Selected client work
 
-A few of the apps and platforms we have designed and built for clients in education, news, local commerce and careers. Each one belongs to the client.
+Nine apps and platforms we have designed and built for clients in education, news, shopping, health, inventory and careers. Each one belongs to the client.
+
+## Featured client: ComeAchieve
+
+What we did: branding, website, learning platform, deploy and manage.
 
 - ComeAchieve (education): Full technology partner for ComeAchieve’s upskilling programmes for working engineers: brand identity, website and learning platform, designed, deployed and managed by JP & Co. https://comeachieve.com/
 - Mee24 News (news app): Telugu news for Andhra Pradesh and Telangana, with national and international stories, video clips and an e-paper. https://mee24news.com/
 - MeeBuddy (shopping): Local shopping, daily needs, services, a farm market and local jobs for towns and villages in Andhra Pradesh. https://meebuddy.com/
 - LiveBreak (news app): A personalised news feed with local and topic feeds, short video clips, groups and reader-submitted stories. https://livebreak.co/
 - CareerCova (careers): Job listings, career guidance, resume and interview tools, and study-abroad support in one place. https://careercova.com/
+- Andhrapatham (news app): A digital news platform for regional news and information, designed for quick reading on mobile.
+- AP Dandora (news app): A news platform focused on timely regional news and updates from Andhra Pradesh.
+- GodownWala (inventory): Stock, orders, billing and day-to-day operations in one place, for businesses that run a godown or warehouse.
+- Hospital Hub (health app): A platform for running hospital and healthcare operations.
 
 ## Core partner
 

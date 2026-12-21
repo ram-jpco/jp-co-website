@@ -913,14 +913,46 @@ def quick_contact():
             f'<div class="status" tabindex="-1" aria-live="polite"></div></form></div></div></section>')
 
 
+def client_logo(slug_, name, h=28):
+    """Small inline logo for the client index (no panel)."""
+    if slug_ in APP_LOGOS:
+        b, w, hh, alt = f"/assets/clients/{slug_}-logo", 560, APP_LOGOS[slug_], f"{name} logo"
+    else:
+        b, w, hh, alt = APP_ICONS[slug_], 128, 128, f"{name} app icon"
+    return (f'<picture><source srcset="{b}.webp" type="image/webp" /><img src="{b}.png" width="{w}" height="{hh}" '
+            f'alt="{html.escape(alt)}" loading="lazy" decoding="async" /></picture>')
+
+
 def work_page():
-    shown = ("comeachieve", "mee24news", "meebuddy", "livebreak", "careercova")
-    items = list(enumerate([p for p in PRODUCTS if p[0] in shown], 1))
-    grid = (f'<section class="section" aria-labelledby="apps-title"><div class="container"><h2 id="apps-title" class="visually-hidden">Client apps</h2>'
-            f'<ul class="grid grid-2 product-grid" role="list">{product_cards(items, with_next=True)}</ul></div></section>')
+    by = {p[0]: p for p in PRODUCTS}
+    slug_, name, cat, mono, desc, *url = by["comeachieve"]
+    scope = PRODUCT_TAGS.get("comeachieve", ())
+    scope_rows = "".join(f'<li><span class="cw-n">{n:02d}</span>{html.escape(t)}</li>' for n, t in enumerate(scope, 1))
+    featured = (f'<section class="section cw-featured" aria-labelledby="cw-feat-title"><div class="container"><div class="cw-feat-grid">'
+                f'<div><p class="cw-label">Featured client · {html.escape(cat)}</p>'
+                f'<div class="cw-logo cw-logo-lg">{client_logo(slug_, name)}</div>'
+                f'<h2 id="cw-feat-title">{html.escape(name)}</h2>'
+                f'{testimonial_html(slug_, name) or f"<p class=\"cw-lead\">{html.escape(desc)}</p>"}'
+                f'<a class="arrow-link" href="{url[0]}" target="_blank" rel="noopener noreferrer">Visit {html.escape(name)}<span class="visually-hidden"> (opens in a new tab)</span>{ARROW}</a></div>'
+                f'<div><p class="cw-label">What we did</p><ol class="cw-scope" role="list">{scope_rows}</ol></div>'
+                f'</div></div></section>')
+    order = ("mee24news", "meebuddy", "livebreak", "careercova", "andhrapatham", "ap-dandora", "godownwala", "hospital-hub")
+    rows = []
+    for sl in order:
+        s_, nm, ct, _m, ds, *u = by[sl]
+        link = (f'<a class="arrow-link" href="{u[0]}" target="_blank" rel="noopener noreferrer">Visit<span class="visually-hidden"> {html.escape(nm)} (opens in a new tab)</span>{ARROW}</a>'
+                if u else '')
+        rows.append(f'<li id="product-{sl}" class="cw-row"><div class="cw-logo">{client_logo(sl, nm)}</div>'
+                    f'<div class="cw-name"><h3>{html.escape(nm)}</h3><p class="cw-cat">{html.escape(ct)}</p></div>'
+                    f'<div class="cw-desc">{testimonial_html(sl, nm) or f"<p>{html.escape(ds)}</p>"}</div>'
+                    f'<div class="cw-link">{link}</div></li>')
+    index = (f'<section class="section section-alt cw-index" aria-labelledby="cw-all-title"><div class="container">'
+             f'<div class="section-head"><div><h2 id="cw-all-title">Every app we’ve built.</h2>'
+             f'<p class="lead">Each one belongs to the client.</p></div></div>'
+             f'<ol class="cw-list" role="list">{"".join(rows)}</ol></div></section>')
     close = {"h2": "Want an app like these, or stuck work fixed?", "blocks": [("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
-    main = (page_hero("Clients", "Selected client work", ["A few of the apps and platforms we have designed and built for clients in education, news, local commerce and careers. Each one belongs to the client."])
-            + grid + partner_section() + cta_section(close))
+    main = (page_hero("Clients", "Selected client work", [f"{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we have designed and built for clients in education, news, shopping, health, inventory and careers. Each one belongs to the client."])
+            + featured + index + partner_section() + cta_section(close))
     return doc("work/index.html", "/work/", main)
 
 
