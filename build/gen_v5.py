@@ -1006,7 +1006,7 @@ def home():
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
           <h1 id="hero-title" class="hero-title enter enter-2"><span>We fix what’s stuck.</span> <span><em>We build what’s next.</em></span></h1>
-          <p class="hero-lead enter enter-3">AI agents take over the routine work inside the tools you already use, and you approve what matters. Starting something new? We build it and run it with you.</p>
+          <p class="hero-lead enter enter-3">AI agents take over the routine work inside the tools you already use, with a human always in the loop. Starting something new? We build it and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
           <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>{NUM_WORD.get(len(PRODUCTS), len(PRODUCTS))} client apps built</li><li>Based in Hyderabad</li></ul>
         </div>
