@@ -1029,7 +1029,7 @@ def home_work():
     items = list(enumerate([p for p in PRODUCTS if p[0] in HOME_WORK], 1))
     items.sort(key=lambda x: HOME_WORK.index(x[1][0]))
     return (f'<section class="section section-alt home-work" id="work" aria-labelledby="work-title"><div class="container">'
-            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Technology partner to growing businesses.</h2>'
+            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Built for clients.</h2>'
             f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we have designed and built for clients in education, news, local commerce, healthcare, inventory and careers, some with AI built in. Each one belongs to the client.</p></div>'
             f'{arrow_link("See all client work", "/work/", "")}</div>'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
