@@ -1761,7 +1761,7 @@ section.section:has(#faq-title) { background: #FFFFFF; border-top: 1px solid #EF
 /* Services: large titles on hairlines, quiet numbers */
 #capabilities .cap-row { padding-block: 32px; }
 #capabilities .cap-title { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
-#capabilities .cap-num { color: #A8916A; }
+#capabilities .cap-num { color: #876022; }
 
 /* Client work: no card chrome; logo, label, name, one line, one link */
 #work .product-card { background: transparent; border: 0; border-top: 1px solid #DCD3BE; border-radius: 0; box-shadow: none; }
@@ -1810,3 +1810,52 @@ section.section:has(#faq-title) { background: #FFFFFF; border-top: 1px solid #EF
 /* Vision block on the same width as every other section */
 #vision .tvx-wrap { padding-inline: 0; }
 #vision .tvx-head, #vision .tvx-stage, #vision .why { max-width: none; width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+
+/* ============================================================
+   Editorial style, site-wide (inner pages match the homepage)
+   ============================================================ */
+.section-alt { background: #F8F5EB; }
+.section-alt .note { background: #FFFDF7; }
+
+/* Light, editorial section headings */
+.section h2:not(.why-title), .cta-section h2 { font-weight: 400; letter-spacing: -.03em; line-height: 1.06; }
+.section .section-head h2, .section > .container > .split h2 { font-size: clamp(2.125rem, 4vw, 3.5rem); }
+.page-hero h1, .hero-title { letter-spacing: -.035em; }
+
+/* Cards become plain columns on hairlines */
+.section .grid .card:not(.product-card) { background: none; border: 0; border-top: 1px solid #DCD3BE; border-radius: 0; box-shadow: none; padding: 24px 0 8px; }
+.section .grid .card:not(.product-card) h3 { font-size: 1.375rem; font-weight: 400; letter-spacing: -.015em; }
+.band-dark .grid .card:not(.product-card) { border-top-color: rgb(212 180 131 / .35); background: none; }
+.section .grid .card:not(.product-card):hover { transform: none; box-shadow: none; }
+
+/* Client grid (Clients page): no card chrome, small logo, label, name, one line, one link */
+.product-grid .product-card { background: transparent; border: 0; border-top: 1px solid #DCD3BE; border-radius: 0; box-shadow: none; }
+.product-grid .product-card:hover { transform: none; box-shadow: none; }
+.product-grid .product-media { aspect-ratio: auto; background: none; border: 0; display: block; padding: 28px 0 0; }
+.product-grid .product-media::after { display: none; }
+.product-grid .product-icon-media { display: block; background: none; }
+.product-grid .logo-plate { background: none; box-shadow: none; padding: 0; width: auto; border-radius: 0; display: inline-block; }
+.product-grid .product-icon-media img { width: auto; height: 40px; max-height: 40px; border-radius: 10px; box-shadow: none; object-fit: contain; }
+.product-grid .logo-plate img { height: 30px; max-height: 30px; border-radius: 0; }
+.product-grid .product-media-next img { height: 40px; width: auto; }
+.product-grid .product-body { padding: 20px 0 8px; }
+.product-grid .product-card h3 { font-size: 1.75rem; font-weight: 400; letter-spacing: -.02em; }
+.product-grid .tag-list { display: none; }
+
+/* Closing call to action: ivory band, big light headline */
+.cta-section { background: #F8F5EB; padding-block: clamp(88px, 11vw, 144px); }
+.cta-section .cta-box { border: 0; background: none; box-shadow: none; }
+.cta-section h2 { font-size: clamp(2.25rem, 4.2vw, 3.75rem); }
+
+/* More air between sections on inner pages */
+main > .section { padding-block: clamp(80px, 10vw, 136px); }
+/* Editorial fixes, round 2 */
+.cta-section, .cta-section.section-alt { background: #FFFFFF; border-top: 1px solid #EFE9DA; }
+.section > .container > .split h2 { font-size: clamp(2.125rem, 3.4vw, 2.875rem); }
+.product-grid .product-card { padding-top: 28px; }
+.product-grid .product-media { padding-top: 0; }
+.cta-section .cta-box::before { display: none; }
+.product-grid .product-icon-media, .product-grid .product-media-next { position: static; inset: auto; height: auto; min-height: 0; display: block; }
+#faq-title { font-size: clamp(2.125rem, 3.4vw, 2.875rem); }
+.product-grid .product-media, .product-grid .product-icon-media { text-align: left; place-items: start; justify-items: start; }
+.product-grid .logo-plate, .product-grid .product-media img { margin: 0; display: block; }
