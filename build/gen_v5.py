@@ -1278,7 +1278,7 @@ def about():
     close = {"h2": "Talk to Ram about your business. Thirty minutes, no obligation.",
              "blocks": [("p", "Tell us where you’re stuck, or what you’re starting. You’ll get a written quote before anything starts."),
                         ("links", [("Book a scoping call", "/contact/"), ("See our services", "/services/")])]}
-    main = (page_hero("About", "Small-business AI, run by the person who builds it.",
+    main = (page_hero("About", "Small-business AI, led by the person you talk to.",
                       ["JP & Co. Technologies is a Hyderabad company that fixes stuck work in small businesses with AI agents and automation, and builds and runs products for new ones. It is led by its founder, Lakshmi Narayana (Ram)."])
             + note_html + promises_html + proof_html + facts_html + cta_section(close))
     return doc("about/index.html", "/about/", main)

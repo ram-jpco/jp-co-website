@@ -14,7 +14,7 @@ Maintenance owner: Lakshmi Narayana (Ram), JP & Co. Technologies
 
 [Topic map](https://www.jpandcotech.com/llm/topics/company.md) · [Complete scoped map](https://www.jpandcotech.com/sitemap.md)
 
-# Small-business AI, run by the person who builds it.
+# Small-business AI, led by the person you talk to.
 
 JP & Co. Technologies is a Hyderabad company that fixes stuck work in small businesses with AI agents and automation, and builds and runs products for new ones. It is led by its founder, Lakshmi Narayana (Ram).
 
