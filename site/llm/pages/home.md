@@ -11,7 +11,7 @@ Content updated: 2026-12-21
 Source revision: homepage vision and services update, December 2026
 
 
-# AI automation for the business you already run.
+# AI that runs the business you have, and builds the one you’re starting.
 
 Stuck with too many tools? AI agents and automation take over the routine work, and you stay in charge. Starting something new? We build your product and run it with you.
 

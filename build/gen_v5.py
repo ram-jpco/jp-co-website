@@ -1005,7 +1005,7 @@ def home():
         <video id="hero-video" class="hero-media" aria-hidden="true" hidden muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
-          <h1 id="hero-title" class="hero-title enter enter-2"><span>AI automation for</span> <span>the business you</span> <span><em>already run.</em></span></h1>
+          <h1 id="hero-title" class="hero-title enter enter-2"><span>AI that runs the business</span> <span>you have, and builds</span> <span><em>the one you’re starting.</em></span></h1>
           <p class="hero-lead enter enter-3">Repetitive work in any business, handled by AI inside the tools you already use. Decisions stay with you. Starting something new? We build it and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
           <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>{NUM_WORD.get(len(PRODUCTS), len(PRODUCTS))} client apps built</li><li>Based in Hyderabad</li></ul>
