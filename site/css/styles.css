@@ -1728,3 +1728,61 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (max-width: 600px) {
   .hero-title span { white-space: normal; }
 }
+
+/* ============================================================
+   Editorial homepage (Dec 2026): calm full-width bands, big
+   light headlines, one line and one text link per block,
+   hairlines instead of boxes. Same words, same sections.
+   ============================================================ */
+#vision, #capabilities, #work, #process, #contact, #faq-title { scroll-margin-top: 96px; }
+#vision.section, #capabilities.section, #work.section, #process.section, #contact.section,
+section.section:has(#faq-title) { padding-block: clamp(88px, 11vw, 152px); }
+
+/* Bands: ivory, white, ivory, white, navy, white, ivory */
+#vision.section { background: #FFFDF7; }
+#capabilities.section { background: #FFFFFF; }
+#work.section { background: #F8F5EB; }
+#process.section { background: #FFFFFF; }
+section.section:has(#faq-title) { background: #FFFFFF; border-top: 1px solid #EFE9DA; }
+#contact.section { background: #F8F5EB; }
+
+/* Big, light, editorial headlines */
+#vision h2, #capabilities h2, #work h2, #process h2, #founder h2, #faq-title, #start-title {
+  font-weight: 400; letter-spacing: -.035em; line-height: 1.04; font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+}
+#capabilities .lead, #work .lead, #process .home-head p { max-width: 34rem; }
+
+/* Why JP & Co.: plain columns on hairlines, no boxes */
+#vision .why .why-list { gap: 0 40px; }
+#vision .why .why-list > li { background: none; border: 0; border-top: 1px solid #E3DBC8; border-radius: 0; box-shadow: none; padding: 24px 0 8px; }
+#vision .why .why-a { font-size: 1.25rem; line-height: 1.35; font-weight: 400; letter-spacing: -.01em; }
+#vision .why .why-title { font-weight: 400; letter-spacing: -.02em; }
+
+/* Services: large titles on hairlines, quiet numbers */
+#capabilities .cap-row { padding-block: 32px; }
+#capabilities .cap-title { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+#capabilities .cap-num { color: #A8916A; }
+
+/* Client work: no card chrome; logo, label, name, one line, one link */
+#work .product-card { background: transparent; border: 0; border-top: 1px solid #DCD3BE; border-radius: 0; box-shadow: none; }
+#work .product-card:hover { transform: none; box-shadow: none; }
+#work .product-media { aspect-ratio: auto; background: none; border: 0; place-items: start; padding: 28px 0 0; }
+#work .product-media::after { display: none; }
+#work .product-icon-media { display: block; }
+#work .logo-plate { background: none; box-shadow: none; padding: 0; width: auto; border-radius: 0; display: block; }
+#work .product-icon-media img { width: auto !important; height: 40px !important; max-height: 40px; border-radius: 10px; box-shadow: none; object-fit: contain; }
+#work .logo-plate img { height: 32px !important; border-radius: 0; }
+#work .product-body { padding: 20px 0 0; }
+#work .product-card h3 { font-size: 1.75rem; font-weight: 400; letter-spacing: -.02em; }
+#work .tag-list { display: none; }
+
+/* Process: larger step names */
+#process .how-step h3 { font-size: 1.75rem; font-weight: 400; letter-spacing: -.02em; }
+
+/* Founder band: more air */
+#founder.section { padding-block: clamp(96px, 12vw, 168px); }
+/* Editorial fixes */
+#vision.section { padding-block: 0; }
+#work .product-media { display: none; }
+#work .product-body { padding-top: 28px; }
+#founder h2, #start-title { font-size: clamp(2.25rem, 3.8vw, 3.5rem); }
