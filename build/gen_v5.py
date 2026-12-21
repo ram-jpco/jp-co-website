@@ -828,7 +828,7 @@ def two_visions():
 WHY = [("Will I have to change my tools?", "No. We connect to the tools you already use.", "Tally, WhatsApp, Gmail, Google Sheets"),
        ("Will the AI make decisions on its own?", "Never. A human is always in the loop.", ""),
        ("Who will I actually deal with?", "The founder, from the first call to launch.", '<a href="/about/">Lakshmi Narayana (Ram)</a>'),
-       ("Will the price change? Who owns it?", "Fixed in writing before we start. Code and accounts are in your name.", "Written quote before any work begins")]
+       ("What happens after launch?", "We stay. We run it, fix it and keep improving it.", "")]
 
 
 def why_jpco():
