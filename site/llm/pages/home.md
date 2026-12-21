@@ -21,7 +21,7 @@ Client apps we've built: ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCov
 
 ## Our vision: we fix what’s stuck, we build what’s next
 
-- You're stuck (routine work piling up in the tools you already use): we fix. AI agents run it, and you approve what matters.
+- You're stuck (routine work piling up in the tools you already use): we fix. Follow-ups, data entry and reports, handled inside your tools.
 - You start (an idea, and no team to build it yet): we build. Built, launched and run with you.
 
 ## Why JP & Co.
@@ -35,7 +35,7 @@ ComeAchieve: brand, website and learning platform, designed, launched and still 
 
 ## What we do
 
-Four kinds of work, often combined in one project. For the business you run, we fix stuck work. For the one you're starting, we build it and run it with you.
+Four kinds of work, often combined in one project.
 
 1. AI Agents & Workflow Automation: agents that read, sort, decide and act inside your email, ERP, CRM and sheets. The routine runs on its own, and people approve the exceptions. [Details](https://www.jpandcotech.com/services/ai-workflow-automation/)
 2. Integration & Software Engineering: connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts. [Details](https://www.jpandcotech.com/services/saas-software-engineering/)
@@ -56,10 +56,6 @@ A fixed price in writing before anything starts. [See the full process](https://
 ### How much does it cost?
 
 It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts.
-
-### What if the AI gets something wrong?
-
-You set the limits. Anything outside them goes to a person before it is acted on, and we review the output while we run it.
 
 ### Can we start small?
 

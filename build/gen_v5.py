@@ -812,7 +812,7 @@ def _tv_list(k):
 
 
 def two_visions():
-    rows = [("You’re stuck", "Routine work piling up in the tools you already use", "We fix", "AI agents run it. You approve what matters."),
+    rows = [("You’re stuck", "Routine work piling up in the tools you already use", "We fix", "Follow-ups, data entry and reports, handled inside your tools."),
             ("You start", "An idea, and no team to build it yet", "We build", "Built, launched and run with you")]
     items = "".join(
         f'<li><span class="tvx-you"><span class="tvx-k">{you}</span><span class="tvx-s">{ys}</span></span><b class="seg seg-a" aria-hidden="true"></b>'
@@ -1029,8 +1029,8 @@ def home_work():
     items = list(enumerate([p for p in PRODUCTS if p[0] in HOME_WORK], 1))
     items.sort(key=lambda x: HOME_WORK.index(x[1][0]))
     return (f'<section class="section section-alt home-work" id="work" aria-labelledby="work-title"><div class="container">'
-            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Built for clients.</h2>'
-            f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we have designed and built for clients in education, news, local commerce, healthcare, inventory and careers. Each one belongs to the client.</p></div>'
+            f'<div class="home-head home-head-row"><div><p class="sec-index"><span>04</span>Client work</p><h2 id="work-title">Technology partner to growing businesses.</h2>'
+            f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we have designed and built for clients in education, news, local commerce, healthcare, inventory and careers, some with AI built in. Each one belongs to the client.</p></div>'
             f'{arrow_link("See all client work", "/work/", "")}</div>'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
 
@@ -1038,7 +1038,7 @@ def home_work():
 def home_founder():
     """A short founder note before the FAQ and form: small-firm buyers want to know who they will work with."""
     return (f'<section class="section band-dark on-dark home-founder" id="founder" aria-labelledby="founder-intro-title"><div class="container split">'
-            f'<div>{eyebrow("Who you work with")}<h2 id="founder-intro-title">You talk to the person who builds it.</h2></div>'
+            f'<div>{eyebrow("Who you work with")}<h2 id="founder-intro-title">You talk to the person who leads it.</h2></div>'
             f'<div><p class="lead">JP &amp; Co. is led by its founder, Lakshmi Narayana (Ram), a product designer with an engineering background. He leads every project himself, from the first call to handover.</p>'
             f'<p style="margin-top:16px">Engineering is done with our core partner, AZLogic Solutions, or named specialists. You always know who is doing the work.</p>'
             f'<div style="margin-top:24px">{arrow_link("Read about the founder", "/about/", "")}</div></div></div></section>')
@@ -1067,15 +1067,13 @@ def capabilities():
         for n, t, sl, d in CAPS)
     return (f'<section class="section caps" id="capabilities" aria-labelledby="caps-title"><div class="container">'
             f'<div class="home-head"><p class="sec-index"><span>03</span>Services</p><h2 id="caps-title">What we do.</h2>'
-            f'<p class="lead">Four kinds of work, often combined in one project. For the business you run, we fix stuck work. For the one you’re starting, we build it and run it with you.</p></div>'
+            f'<p class="lead">Four kinds of work, often combined in one project.</p></div>'
             f'<ol class="cap-list" role="list">{rows}</ol></div></section>')
 
 
 FAQ = [
     ("How much does it cost?",
      "It depends on how much work is involved and how many of your tools we connect. We quote a fixed price in writing after a 30-minute call, before anything starts."),
-    ("What if the AI gets something wrong?",
-     "You set the limits. Anything outside them goes to a person before it is acted on, and we review the output while we run it."),
     ("Can we start small?",
      "Yes. We can start with one workflow and add more once it is working for you."),
     ("Is my data safe?",
