@@ -6,7 +6,7 @@ Locale: en-IN
 
 Purpose: What JP & Co. does, our vision, our services, how a project runs and how to get in touch
 
-Content updated: 2026-12-20
+Content updated: 2026-12-21
 
 Source revision: homepage vision and services update, December 2026
 
@@ -21,10 +21,17 @@ Client apps we've built: ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCov
 
 ## Our vision: run it smarter, or start it right
 
-- For the business you run: AI agents and automation take over the routine work. You stay in charge.
-- For the business you're starting: we build your product with AI agents and automation built in from day one.
+- You're stuck (routine work piling up in the tools you already use): we fix. AI agents run it, and you approve what matters.
+- You start (an idea, and no team to build it yet): we run. Built, launched and run with you.
 
-In short: you're stuck, we fix. You start, we run.
+## Why JP & Co.
+
+- Will I have to change my tools? No. We connect to the tools you already use.
+- Will the AI make decisions on its own? Never. A human is always in the loop.
+- Who will I actually deal with? The founder, from the first call to launch.
+- What happens after launch? We stay. We run it, fix it and keep improving it.
+
+ComeAchieve: brand, website and learning platform, designed, launched and still run by JP & Co. [See the work](https://www.jpandcotech.com/work/)
 
 ## What we do
 

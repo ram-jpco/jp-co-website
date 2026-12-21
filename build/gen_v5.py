@@ -819,7 +819,9 @@ def two_visions():
         f'<b class="seg seg-b" aria-hidden="true"><i></i></b>'
         f'<span class="visually-hidden">, </span><span class="tvx-we"><span class="tvx-k">{we}</span><span class="tvx-s">{ws}</span></span></li>'
         for you, ys, we, ws in rows)
-    return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
+    head = ('<div class="tvx-head"><p class="sec-index"><span>02</span>Our vision</p>'
+            '<h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>')
+    return (f'<div class="tv tvx-wrap">{head}<div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
             f'</div>{why_jpco()}</div>')
 
@@ -833,20 +835,15 @@ WHY = [("Will I have to change my tools?", "No. We connect to the tools you alre
 
 def why_jpco():
     items = "".join(f'<li><p class="why-q">“{q}”</p><p class="why-a">{a}</p></li>' for q, a, _ in WHY)
-    return (f'<div class="why"><h3 class="why-title">Why JP &amp; Co.</h3>'
+    return (f'<div class="why"><h3 class="why-title">Why JP&nbsp;&amp;&nbsp;Co.</h3>'
             f'<ul class="why-list" role="list">{items}</ul>'
             f'<p class="why-proof"><span><strong>ComeAchieve:</strong> brand, website and learning platform, designed, launched and still run by us.</span>'
             f'<a href="/work/#product-comeachieve">See the work{ARROW}</a></p></div>')
 
 
 def vision_intro():
+    # One navy block: headline, the two statements, then "Why JP & Co."
     return (f'<section class="section vis" id="vision" aria-labelledby="vision-title"><div class="container">'
-            f'<div class="vis-head">'
-            f'<div data-reveal><p class="sec-index"><span>02</span>Our vision</p><h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>'
-            f'<ul class="vis-copy vis-lines" role="list" data-reveal style="--d:120ms">'
-            f'<li><p class="vis-line-label">For the business you run</p><p class="vis-line">AI agents and automation take over the routine work. You stay in charge.</p></li>'
-            f'<li><p class="vis-line-label">For the business you’re starting</p><p class="vis-line">We build your product with AI agents and automation built in from day one.</p></li>'
-            f'</ul></div>'
             f'<div class="vis-art" data-reveal style="--d:80ms">{two_visions()}</div>'
             f'</div></section>')
 

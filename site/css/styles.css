@@ -1677,3 +1677,26 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .why-proof a:hover svg { transform: translateX(3px); }
 @media (max-width: 1023.98px) { .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599.98px) { .why-list { grid-template-columns: minmax(0, 1fr); } .why-list li { padding: 16px 18px 18px; } }
+
+/* ---- Vision as one navy block: headline, statements, Why JP & Co. on one width ---- */
+.vis { padding-top: 0; padding-bottom: 0; }
+.vis .vis-art { margin-top: 0; }
+.tvx-wrap { --vw: 1120px; padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 112px); }
+.tvx-head, .tvx-wrap .tvx-stage, .tvx-wrap .why { max-width: var(--vw); margin-inline: auto; }
+.tvx-head { margin-bottom: clamp(36px, 5vw, 64px); }
+.tvx-head .sec-index { color: rgb(195 212 230 / .7); }
+.tvx-head .sec-index span { color: #D4B483; }
+.tvx-head .sec-index::after { background: rgb(212 180 131 / .3); }
+.tvx-head h2 { margin: 16px 0 0; color: var(--ivory); font-size: clamp(2.125rem, 4vw, 3.5rem); line-height: 1.06; letter-spacing: -.025em; }
+.tvx-wrap .why { margin-top: clamp(56px, 7vw, 88px); }
+.why-title { margin: 0 0 clamp(20px, 2.6vw, 28px) !important; font-size: clamp(1.5rem, 2.2vw, 1.875rem) !important; line-height: 1.15; font-weight: 600; color: var(--ivory) !important; letter-spacing: -.015em; }
+.why-list li { padding: 22px 22px 24px; }
+.why-proof { padding-top: clamp(18px, 2.4vw, 24px); border-top: 1px solid rgb(173 197 222 / .12); }
+@media (max-width: 599.98px) {
+  .tvx-wrap { padding-top: 56px; padding-bottom: 56px; }
+  .tvx-head { margin-bottom: 28px; }
+  .tvx-wrap .why { margin-top: 44px; }
+}
+#vision .tvx-head, #vision .tvx-stage, #vision .why { max-width: var(--vw); margin-inline: auto; }
+#vision .tvx-head h2 { margin-top: 0; }
+@media (max-width: 767.98px) { #vision .tvx-wrap { padding-top: 56px; padding-bottom: 56px; } }
