@@ -821,23 +821,22 @@ def two_visions():
         for you, ys, we, ws in rows)
     return (f'<div class="tv tvx-wrap"><div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
-            f'<span class="tvx-hub"><picture><source srcset="/assets/brand/jp-co-lockup-on-dark.webp" type="image/webp" /><img src="/assets/brand/jp-co-lockup-on-dark.png" width="468" height="128" alt="JP &amp; Co." loading="lazy" decoding="async" /></picture></span>'
             f'</div>{why_jpco()}</div>')
 
 
-# "Why JP & Co.": four reasons, each one true and checkable
-WHY = [("No rebuild", "We work inside the tools you already use."),
-       ("You stay in charge", "AI does the routine work. You approve the exceptions."),
-       ("One person, start to finish", "You deal with the founder who designs and builds it."),
-       ("Fixed price, yours to keep", "Agreed in writing first. The code and accounts are yours.")]
+# "Why JP & Co.": the four questions owners ask first, each answered with something checkable
+WHY = [("Will I have to change my tools?", "No. We connect to the tools you already use.", "Tally, WhatsApp, Gmail, Google Sheets"),
+       ("What if the AI gets it wrong?", "Nothing unusual goes out without you. You set the limits.", "e.g. invoices over ₹25,000 wait for your OK"),
+       ("Who will I actually deal with?", "The founder, from the first call to launch.", '<a href="/about/">Lakshmi Narayana (Ram)</a>'),
+       ("Will the price change? Who owns it?", "Fixed in writing before we start. Code and accounts are in your name.", "Written quote before any work begins")]
 
 
 def why_jpco():
-    items = "".join(f'<li><h3>{h}</h3><p>{d}</p></li>' for h, d in WHY)
+    items = "".join(f'<li><p class="why-q">“{q}”</p><p class="why-a">{a}</p><p class="why-p">{pr}</p></li>' for q, a, pr in WHY)
     return (f'<div class="why"><h3 class="why-title">Why JP &amp; Co.</h3>'
             f'<ul class="why-list" role="list">{items}</ul>'
-            f'<p class="why-proof"><span>Nine client apps live, each owned by the client.</span>'
-            f'<a href="/work/">See the work{ARROW}</a></p></div>')
+            f'<p class="why-proof"><span><strong>ComeAchieve:</strong> brand, website and learning platform, designed, launched and still run by us.</span>'
+            f'<a href="/work/#product-comeachieve">See the work{ARROW}</a></p></div>')
 
 
 def vision_intro():
