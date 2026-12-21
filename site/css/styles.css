@@ -1665,7 +1665,7 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 .why-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .why-list li { display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: 14px; background: rgb(4 18 41 / .5); border: 1px solid rgb(173 197 222 / .14); }
 .why-q { margin: 0 0 10px; font-size: .9375rem; line-height: 1.4; color: #9FB3C8; }
-.why-a { margin: 0 0 16px; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; color: var(--ivory); }
+.why-a { margin: 0; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; color: var(--ivory); }
 .why-p { margin: auto 0 0; padding-top: 12px; border-top: 1px solid rgb(212 180 131 / .22); font-size: .8125rem; line-height: 1.45; color: #D4B483; }
 .why-p a { color: #D4B483; text-decoration: underline; text-decoration-color: rgb(212 180 131 / .5); text-underline-offset: .2em; }
 .why-p a:hover { color: var(--ivory); }

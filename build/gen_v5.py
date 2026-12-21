@@ -832,7 +832,7 @@ WHY = [("Will I have to change my tools?", "No. We connect to the tools you alre
 
 
 def why_jpco():
-    items = "".join(f'<li><p class="why-q">“{q}”</p><p class="why-a">{a}</p><p class="why-p">{pr}</p></li>' for q, a, pr in WHY)
+    items = "".join(f'<li><p class="why-q">“{q}”</p><p class="why-a">{a}</p></li>' for q, a, _ in WHY)
     return (f'<div class="why"><h3 class="why-title">Why JP &amp; Co.</h3>'
             f'<ul class="why-list" role="list">{items}</ul>'
             f'<p class="why-proof"><span><strong>ComeAchieve:</strong> brand, website and learning platform, designed, launched and still run by us.</span>'
