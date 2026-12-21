@@ -826,7 +826,7 @@ def two_visions():
 
 # "Why JP & Co.": the four questions owners ask first, each answered with something checkable
 WHY = [("Will I have to change my tools?", "No. We connect to the tools you already use.", "Tally, WhatsApp, Gmail, Google Sheets"),
-       ("What if the AI gets it wrong?", "A person is always in the loop. We check the work, and anything unusual waits for you.", "e.g. invoices over ₹25,000 wait for your OK"),
+       ("What if the AI gets it wrong?", "A person is always in the loop. We check the work, and anything unusual waits for you.", "Payments, refunds and complaints always reach a person first"),
        ("Who will I actually deal with?", "The founder, from the first call to launch.", '<a href="/about/">Lakshmi Narayana (Ram)</a>'),
        ("Will the price change? Who owns it?", "Fixed in writing before we start. Code and accounts are in your name.", "Written quote before any work begins")]
 
