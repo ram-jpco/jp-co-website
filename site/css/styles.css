@@ -1786,3 +1786,23 @@ section.section:has(#faq-title) { background: #FFFFFF; border-top: 1px solid #EF
 #work .product-media { display: none; }
 #work .product-body { padding-top: 28px; }
 #founder h2, #start-title { font-size: clamp(2.25rem, 3.8vw, 3.5rem); }
+
+/* McKinsey-style jump links under the hero */
+.jump-nav { background: #041229; border-top: 1px solid rgb(173 197 222 / .14); }
+.jump-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 36px; }
+.jump-nav a { display: inline-block; padding: 18px 0; color: #C9D2DD; text-decoration: none; font-size: .9375rem; border-bottom: 2px solid transparent; }
+.jump-nav a:hover, .jump-nav a:focus-visible { color: #FFFFFF; border-bottom-color: var(--gold); }
+@media (max-width: 599.98px) {
+  .jump-nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 24px; scrollbar-width: none; }
+  .jump-nav ul::-webkit-scrollbar { display: none; }
+  .jump-nav a { white-space: nowrap; padding: 14px 0; }
+}
+
+/* McKinsey-style featured client + stacked list */
+@media (min-width: 960px) {
+  #work .product-grid { grid-template-columns: 7fr 5fr; column-gap: 64px; row-gap: 0; }
+  #work .product-grid > li:first-child { grid-row: span 2; }
+  #work .product-grid > li:first-child h3 { font-size: clamp(2.25rem, 3.4vw, 3rem); line-height: 1.08; }
+  #work .product-grid > li:first-child .product-body > p:not(.product-cat) { font-size: 1.125rem; max-width: 34rem; }
+  #work .product-grid > li:not(:first-child) .product-body { padding-bottom: 28px; }
+}

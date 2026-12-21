@@ -1014,7 +1014,7 @@ def home():
       </section>"""
     how = how_we_work().replace('<span>04</span>How we work', '<span>05</span>How we work')
     contact = quick_contact().replace('<span>05</span>Contact', '<span>06</span>Contact')
-    body = (hero + proof_strip() + vision_intro() + capabilities() + home_work() + how
+    body = (hero + jump_nav() + proof_strip() + vision_intro() + capabilities() + home_work() + how
             + home_founder() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + contact)
     body = re.sub(r'<p class="sec-index">.*?</p>', '', body)  # one numbering system: only the process steps keep numbers
     return doc("index.html", "/", body)
@@ -1022,6 +1022,15 @@ def home():
 
 HOME_WORK = ("comeachieve", "mee24news", "meebuddy")
 NUM_WORD = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+
+def jump_nav():
+    """A row of in-page links under the hero, so visitors can jump straight to what they came for."""
+    links = [("What we do", "#capabilities"), ("Clients", "#work"), ("How a project runs", "#process"),
+             ("Questions", "#faq-title"), ("Book a call", "#contact")]
+    items = "".join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
+    return (f'<nav class="jump-nav" aria-label="On this page"><div class="container">'
+            f'<ul role="list">{items}</ul></div></nav>')
 
 
 def home_work():
