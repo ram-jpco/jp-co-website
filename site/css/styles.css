@@ -1723,3 +1723,8 @@ body:not(:has(.hero, .page-hero)) main { padding-top: var(--header-h); }
 @media (max-width: 767.98px) {
   #vision .tvx .seg-b { background: linear-gradient(180deg, rgb(184 146 82 / .25), #B89252); }
 }
+
+/* Hero headline: allow lines to wrap on phones */
+@media (max-width: 600px) {
+  .hero-title span { white-space: normal; }
+}

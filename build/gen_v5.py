@@ -813,14 +813,14 @@ def _tv_list(k):
 
 def two_visions():
     rows = [("You’re stuck", "Routine work piling up in the tools you already use", "We fix", "AI agents run it. You approve what matters."),
-            ("You start", "An idea, and no team to build it yet", "We run", "Built, launched and run with you")]
+            ("You start", "An idea, and no team to build it yet", "We build", "Built, launched and run with you")]
     items = "".join(
         f'<li><span class="tvx-you"><span class="tvx-k">{you}</span><span class="tvx-s">{ys}</span></span><b class="seg seg-a" aria-hidden="true"></b>'
         f'<b class="seg seg-b" aria-hidden="true"><i></i></b>'
         f'<span class="visually-hidden">, </span><span class="tvx-we"><span class="tvx-k">{we}</span><span class="tvx-s">{ws}</span></span></li>'
         for you, ys, we, ws in rows)
     head = ('<div class="tvx-head"><p class="sec-index"><span>02</span>Our vision</p>'
-            '<h2 id="vision-title">Run it smarter.<br />Or start it right.</h2></div>')
+            '<h2 id="vision-title">We fix what’s stuck.<br />We build what’s next.</h2></div>')
     return (f'<div class="tv tvx-wrap">{head}<div class="tvx-stage">'
             f'<ol class="tvx" role="list">{items}</ol>'
             f'</div>{why_jpco()}</div>')
@@ -1005,8 +1005,8 @@ def home():
         <video id="hero-video" class="hero-media" aria-hidden="true" hidden muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
                poster="/assets/hero/jp-co-hero-wave-poster.webp" data-src="/assets/hero/jp-co-hero-wave-720p.mp4" width="1920" height="1080"></video>
         <div class="container hero-content">
-          <h1 id="hero-title" class="hero-title enter enter-2"><span>We fix what’s stuck.</span> <span><em>We build what’s next.</em></span></h1>
-          <p class="hero-lead enter enter-3">AI agents take over the routine work inside the tools you already use, with a human always in the loop. Starting something new? We build it and run it with you.</p>
+          <h1 id="hero-title" class="hero-title enter enter-2"><span>Routine work, handled by AI.</span> <span><em>You stay in charge.</em></span></h1>
+          <p class="hero-lead enter enter-3">AI agents work inside the tools you already use, and a human approves what matters. Starting something new? We build it and run it with you.</p>
           <div class="actions enter enter-4">{btn("Book a scoping call", "#contact")}{btn("See our work", "#work", "secondary", False)}</div>
           <ul class="hero-proof enter enter-4" role="list"><li>Fixed price in writing</li><li>{NUM_WORD.get(len(PRODUCTS), len(PRODUCTS))} client apps built</li><li>Based in Hyderabad</li></ul>
         </div>

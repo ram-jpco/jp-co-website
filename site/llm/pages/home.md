@@ -11,18 +11,18 @@ Content updated: 2026-12-21
 Source revision: homepage vision and services update, December 2026
 
 
-# We fix what’s stuck. We build what’s next.
+# Routine work, handled by AI. You stay in charge.
 
-Stuck with too many tools? AI agents and automation take over the routine work, and you stay in charge. Starting something new? We build your product and run it with you.
+AI agents work inside the tools you already use, and a human approves what matters. Starting something new? We build it and run it with you.
 
 [Book a scoping call](https://www.jpandcotech.com/#contact) · [See our services](https://www.jpandcotech.com/services/)
 
 Client apps we've built: ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCova, Andhrapatham, GodownWala, Hospital Hub and AP Dandora. Core partner: AZLogic Solutions.
 
-## Our vision: run it smarter, or start it right
+## Our vision: we fix what’s stuck, we build what’s next
 
 - You're stuck (routine work piling up in the tools you already use): we fix. AI agents run it, and you approve what matters.
-- You start (an idea, and no team to build it yet): we run. Built, launched and run with you.
+- You start (an idea, and no team to build it yet): we build. Built, launched and run with you.
 
 ## Why JP & Co.
 
