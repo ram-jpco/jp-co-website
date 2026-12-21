@@ -31,8 +31,6 @@ Client apps we've built: ComeAchieve, Mee24 News, MeeBuddy, LiveBreak, CareerCov
 - Who will I actually deal with? The founder, from the first call to launch.
 - What happens after launch? We stay. We run it, fix it and keep improving it.
 
-ComeAchieve: brand, website and learning platform, designed, launched and still run by JP & Co. [See the work](https://www.jpandcotech.com/work/)
-
 ## What we do
 
 Four kinds of work, often combined in one project.
@@ -41,6 +39,14 @@ Four kinds of work, often combined in one project.
 2. Integration & Software Engineering: connectors and internal tools that tie your existing systems together, plus MVPs and SaaS when you need something new. Readable, documented code in your own accounts. [Details](https://www.jpandcotech.com/services/saas-software-engineering/)
 3. Product Design & UX: interfaces for AI-powered products and internal tools: audits, flows, prototypes and design systems. [Details](https://www.jpandcotech.com/services/product-design-ux/)
 4. Product & AI Strategy: where AI will pay off first in your business, what to leave alone, and a roadmap your team can deliver. [Details](https://www.jpandcotech.com/services/product-strategy/)
+
+## Client story: we built ComeAchieve, and we still run it
+
+- The brief: upskilling programmes for working engineers needed a brand, a website and a learning platform.
+- What we did: designed the brand, built the website and the learning platform, and launched them.
+- Today: we still run it, with updates, fixes and improvements as the programmes grow.
+
+[See the work](https://www.jpandcotech.com/work/#product-comeachieve)
 
 ## How a project runs
 
