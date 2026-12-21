@@ -1041,13 +1041,17 @@ STORY_BEATS = [
 
 
 def home_story():
-    """One client story told in type only: headline on the left, three beats on the right."""
+    """One client story told in type, with one real screen: proof without photos."""
     beats = "".join(f'<li><p class="story-k">{k}</p><p class="story-v">{v}</p></li>' for k, v in STORY_BEATS)
     return (f'<section class="section band-dark on-dark home-story" aria-labelledby="story-title"><div class="container">'
             f'<div class="story-grid"><div class="story-text">{eyebrow("Client story")}'
             f'<h2 id="story-title">We built ComeAchieve.<br /><em>We still run it.</em></h2>'
-            f'<div class="story-link">{arrow_link("See the work", "/work/#product-comeachieve", "")}</div></div>'
-            f'<ol class="story-beats" role="list">{beats}</ol></div></div></section>')
+            f'<ol class="story-beats" role="list">{beats}</ol>'
+            f'{arrow_link("See the work", "/work/#product-comeachieve", "")}</div>'
+            f'<figure class="story-shot"><div class="story-frame"><span class="story-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<picture><source srcset="/assets/work/comeachieve-site.webp" type="image/webp" />'
+            f'<img src="/assets/work/comeachieve-site.jpg" width="1200" height="750" alt="The ComeAchieve website homepage, designed and built by JP &amp; Co." loading="lazy" decoding="async" /></picture></div>'
+            f'<figcaption>comeachieve.com</figcaption></figure></div></div></section>')
 
 
 def home_founder():
