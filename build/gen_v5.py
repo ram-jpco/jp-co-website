@@ -836,7 +836,9 @@ WHY = [("Will I have to change my tools?", "No. We connect to the tools you alre
 def why_jpco():
     items = "".join(f'<li><p class="why-q">“{q}”</p><p class="why-a">{a}</p></li>' for q, a, _ in WHY)
     return (f'<div class="why"><h3 class="why-title">Why JP&nbsp;&amp;&nbsp;Co.</h3>'
-            f'<ul class="why-list" role="list">{items}</ul></div>')
+            f'<ul class="why-list" role="list">{items}</ul>'
+            f'<p class="why-proof"><span><strong>ComeAchieve:</strong> brand, website and learning platform, designed, launched and still run by us.</span>'
+            f'<a href="/work/#product-comeachieve">See the work{ARROW}</a></p></div>')
 
 
 def vision_intro():
@@ -1012,7 +1014,7 @@ def home():
       </section>"""
     how = how_we_work().replace('<span>04</span>How we work', '<span>05</span>How we work')
     contact = quick_contact().replace('<span>05</span>Contact', '<span>06</span>Contact')
-    body = (hero + proof_strip() + vision_intro() + capabilities() + home_work() + home_story() + how
+    body = (hero + proof_strip() + vision_intro() + capabilities() + home_work() + how
             + home_founder() + faq_list(FAQ[:4], "Before you book a call.", alt=False) + contact)
     body = re.sub(r'<p class="sec-index">.*?</p>', '', body)  # one numbering system: only the process steps keep numbers
     return doc("index.html", "/", body)
@@ -1031,27 +1033,6 @@ def home_work():
             f'<p class="lead">{NUM_WORD.get(len(PRODUCTS), str(len(PRODUCTS)))} apps and platforms we have designed and built for clients in education, news, local commerce, healthcare, inventory and careers, some with AI built in. Each one belongs to the client.</p></div>'
             f'{arrow_link("See all client work", "/work/", "")}</div>'
             f'<ul class="grid grid-3 product-grid" role="list">{product_cards(items, with_next=False)}</ul></div></section>')
-
-
-STORY_BEATS = [
-    ("The brief", "Upskilling programmes for working engineers needed a brand, a website and a learning platform."),
-    ("What we did", "Designed the brand, built the website and the learning platform, and launched them."),
-    ("Today", "We still run it: updates, fixes and improvements as the programmes grow."),
-]
-
-
-def home_story():
-    """One client story told in type, with one real screen: proof without photos."""
-    beats = "".join(f'<li><p class="story-k">{k}</p><p class="story-v">{v}</p></li>' for k, v in STORY_BEATS)
-    return (f'<section class="section band-dark on-dark home-story" aria-labelledby="story-title"><div class="container">'
-            f'<div class="story-grid"><div class="story-text">{eyebrow("Client story")}'
-            f'<h2 id="story-title">We built ComeAchieve.<br /><em>We still run it.</em></h2>'
-            f'<ol class="story-beats" role="list">{beats}</ol>'
-            f'{arrow_link("See the work", "/work/#product-comeachieve", "")}</div>'
-            f'<figure class="story-shot"><div class="story-frame"><span class="story-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
-            f'<picture><source srcset="/assets/work/comeachieve-site.webp" type="image/webp" />'
-            f'<img src="/assets/work/comeachieve-site.jpg" width="1200" height="750" alt="The ComeAchieve website homepage, designed and built by JP &amp; Co." loading="lazy" decoding="async" /></picture></div>'
-            f'<figcaption>comeachieve.com</figcaption></figure></div></div></section>')
 
 
 def home_founder():
