@@ -1806,3 +1806,7 @@ section.section:has(#faq-title) { background: #FFFFFF; border-top: 1px solid #EF
   #work .product-grid > li:first-child .product-body > p:not(.product-cat) { font-size: 1.125rem; max-width: 34rem; }
   #work .product-grid > li:not(:first-child) .product-body { padding-bottom: 28px; }
 }
+
+/* Vision block on the same width as every other section */
+#vision .tvx-wrap { padding-inline: 0; }
+#vision .tvx-head, #vision .tvx-stage, #vision .why { max-width: none; width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
