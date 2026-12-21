@@ -11,7 +11,7 @@ Content updated: 2026-12-21
 Source revision: homepage vision and services update, December 2026
 
 
-# Routine work, handled by AI. You stay in charge.
+# Your business on autopilot. Your hands still on the wheel.
 
 AI agents work inside the tools you already use, and a human approves what matters. Starting something new? We build it and run it with you.
 
